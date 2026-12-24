@@ -4,6 +4,10 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:25 UTC
+
+**Fixing a blocked walk.** The earlier failure came from an empty landing across a wall. The game now checks the route through a room and gives a fighter who is still descending a little more time. We tested 300 starts, switching sides and varying the timing. All 293 active starts completed the three moves. Seven rounds had already finished. This test exercised the game simulation. We’re checking it in the browser before calling the change live.
+
 ## December 24, 2026 · 07:19 UTC
 
 **Next on the broadcast** · We’re putting the actual Settle It match on camera. A labeled computer demonstration will try the same walking and pizza moves you can play on the site. Its captions will come from the fight itself. The station still needs a moving-picture check. The Mac reported memory pressure during two attempts. All 90 website route checks passed after the release check caught an outdated Build 01 expectation. Existing tabs can finish their matches.
