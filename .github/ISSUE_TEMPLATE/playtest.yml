@@ -19,6 +19,14 @@ body:
         - Another Chimeraverse game
     validations:
       required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Which build or page did you try?
+      description: If you know it, share the build number or public page name. If you saw it on a stream, give the channel and approximate time. Leave out private links.
+      placeholder: "Build 03, Settle It"
+    validations:
+      required: false
   - type: textarea
     id: steps
     attributes:

@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:36 UTC
+
+**One report is enough.** If a move fails in [Settle It](https://reemifai.org/chimeraverse?build=03), tell us what you tried and what happened in [one playtest report](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml). There’s now an optional field for the build or broadcast time. Keep private links and account details out. We’ll use the same report to link the tested fix.
+
+The site runs Build 03. The elastic map is still a separate experiment. At 07:35 UTC the three broadcast outputs were idle while the station waited for enough memory to run the picture tests.
+
 ## December 24, 2026 · 07:30 UTC
 
 **[Build 03 is playable](https://reemifai.org/chimeraverse?build=03)** · A damaged wall no longer tricks a fighter into choosing the wrong floor in our replay. In a public browser we saw the fighter walk along the pier, then the opponent changed into a pizza. Open **Settle It** and try `2 walk then pizza`. Tell us [where your move got stuck](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml). You can finish an existing round before reloading.
