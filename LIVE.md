@@ -29,6 +29,12 @@ Try the [Places example](kits/places/START.md). Put two lights at 45% and 50.2% 
 | Workshop | [Nine starter kits](https://github.com/DrealR/chimeraverse-workshop/releases/tag/v0.1.0) are available. New tests found cases the first release missed, including a tap that picks a farther light if it appears first. Fixes are being checked. |
 | Full source | Planned for December 25 at midnight Eastern, 05:00 UTC. The browser game can be played before then. |
 
+## Reporting a move · December 24, 07:04 UTC
+
+**“Chimera, I typed walk but it grabbed.”** In a local Wishes test, the helper took a step. The player was describing a mistake. We're testing whether the helper can keep the report intact, ask what the player expected and leave a plain “walk” to the game. This is separate from the Settle It controls in Build 01.
+
+On the chessboard, a pinned piece can slide along its line. A sideways push must stop. The written pin rule allowed two answers in 975 cases even though the game chose correctly. The revised rules now give one answer in all 262,144 cases across four checks. Rebuilding the tables is still ahead.
+
 ## Names and motion · December 24, 06:57 UTC
 
 A call to `/İx` was reaching a Chimera named `İ` and swallowing the last letter. The local fix keeps that message whole. All seven name checks passed. The picture reader also caught missing frames and rejected a test when only the finest of three views showed a flash. The moving cloth still needs a complete browser check. These are local results.
