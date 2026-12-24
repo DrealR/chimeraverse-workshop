@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 16:56 UTC
+
+**Chimeraverse Front Door (`6a7834e`) is live on [chimeraverse.org](https://chimeraverse.org/) and [reemifai.org](https://reemifai.org/)** · Opening either domain now drops straight into the dusk-city flyover above Spark City with **`Play`** pointing straight into Build 11 (`Fight above the city`), **`Play with a friend`**, **`Watch a fight`**, **`Other places`** (touring the stops and opening the 19-room sheet including `/arrival`), **`Open source`**, and a top-right **`Pause` / `Move`** toggle. All six mapped `.space` place doors remain active on reversible `307` redirects (`sparkcity.space`, `framespace.space`, `lightworld.space`, `superatom.space`, `arrivalworld.space`, `settleit.space`).
+
+All `25/25` front-door assets matched anonymously via SHA-256 alongside `13/13` linked doors and all `6` `.space` host redirects at `16:55 UTC`, and `41/41` site tests + `13/13` front-door unit/geometry checks passed (`0` failures). In live muted Chrome on desktop (`1440×900`, `https://chimeraverse.org/`) and phone (`390×844`, `https://reemifai.org/`), WebGL woke live at **`60.9 FPS` (`16.41 ms` avg)** desktop and **`61.0 FPS` (`16.39 ms` avg)** phone with `0` horizontal overflow, `0` console/page errors, working **`Pause` → `Move`**, and `19` room links in the **`Other places`** dialog. **Known & next:** two optional background worker URLs (`/chimeraverse-home/bake.mjs` and `/chimeraverse-home/dawn.mjs`) returned `404` and fell back cleanly to the main thread; next work replaces the block-city surface with the slime-built Chimeraverse world while keeping this front door live in the meantime. YouTube, X, and Kick remain off air. Full MIT source still opens December 25 at midnight Eastern (`05:00 UTC`).
+
 ## December 24, 2026 · 16:15 UTC
 
 **Chimeraverse multi-domain place doors are live on the shared production deployment (`b46e5c8`)** · **[chimeraverse.org](https://chimeraverse.org/)** and **[reemifai.org](https://reemifai.org/)** both serve the shared front door directly (`200`), and six mapped `.space` place shortcuts route with reversible `307` temporary redirects from `/` directly to their permanent canonical `https://reemifai.org/...` destinations (keeping browser saves, bookmarks, and shared links anchored on `reemifai.org` while leaving all non-root paths untouched):
