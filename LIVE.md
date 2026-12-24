@@ -4,6 +4,10 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:02 UTC
+
+**Settle It picked the wrong move.** We reproduced the problem in Build 01. Typing “down” through the game menu chose a beam. Typing “walk” chose a grab. The menu guessed a move from unfamiliar text and the pretend crowd could overrule it. The correction under way gives the local player control, shows the action being attempted and explains when the game cannot carry it out. The station camera is being fitted separately.
+
 ## December 24, 2026 · 06:58 UTC
 
 **[Build 01 is playable](https://reemifai.org/chimeraverse).** All 40 game files matched the release and 90 site checks passed. In Chrome we flew as Aster, started a fight with two players on one keyboard, and picked a side in Settle It. Its extra crowd is simulated. Each mode returned to the same menu.
