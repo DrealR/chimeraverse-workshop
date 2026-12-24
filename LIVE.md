@@ -1,8 +1,14 @@
 # Chimeraverse · Play and follow the build
 
-**[Play all three modes](https://reemifai.org/chimeraverse)** · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
+**[Enter Chimeraverse](https://reemifai.org/)** · **[Play all three modes](https://reemifai.org/chimeraverse)** · [The Arrival](https://reemifai.org/arrival) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
+
+## December 24, 2026 · 14:34 UTC
+
+**[Chimeraverse Home is live at reemifai.org](https://reemifai.org/)** · The front door at `https://reemifai.org/` is now **Chimeraverse** by **ReemifAI** (with the original **[The Arrival](https://reemifai.org/arrival)** constellation and all **19 open rooms + 72 forming stars** preserved both overhead and at `/arrival`, and **Build 06–09** intact at `/chimeraverse`). Stand on Spark City avenue looking up past the central **Tall Lamp Spire (`[0, 0, 0]`)** at Build 09's live doors and the Arrival sky, accelerate with **`Boost`** (`Shift` / PS5 **`R2`**), fly directly **Ground → Orbit → Another Place** (`Fly here` / `O` / PS5 **`Triangle`**, with immediate manual steering override on any key or stick), or click the central Tall Lamp (`E` / PS5 **`Square`**) to stamp a synthetic preset mark as Visitor 1 and revise as Visitor 2 with both preserved locally across reload.
+
+Live anonymous readback matched all bundle SHA-256 digests (`/` `cf2b6dabb050a16c...`, `home.css`, `home.js`), `/arrival`, `/arrival/sky.json` (`91` stars / `19` open), `play-06`, and `play-09`, and all 1,827 website tests passed. In live public Chrome on `https://reemifai.org/` at 14:34 UTC, measured initial Time-to-Interactive was **`12.5 ms`**, first-input latency **`10.8 ms`**, average frame **`16.6 ms`** (60 FPS), boosted ground displacement **`43.6 m`** in `650 ms`, direct Ground → Orbit (`966 m`) → Spark City travel cleanly surrendered on manual input, and Zero Artifact Visitor 1 + Visitor 2 marks persisted across reload (`0` console/page errors, `0` HUD collisions across desktop `1280×800` and phone `390×844`, WCAG 2.3.1 max flash delta `0.0000`). Audio remains silent by default; YouTube, X and Kick remain off air; full MIT source opens December 25 at midnight Eastern (05:00 UTC).
 
 ## December 24, 2026 · 13:01 UTC
 
