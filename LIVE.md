@@ -4,6 +4,10 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:15 UTC
+
+**Testing Build 02.** We replayed a three-step command across 100 matches. Two rounds had already ended. Of 98 active fights, 97 landed, walked on solid ground and changed the opponent’s form. In the remaining fight a damaged building trapped the fighter. The game tells you when that happens. We’re checking the version with visible steps, accurate computer labels and a clear response to unknown instructions before it goes on the site.
+
 ## December 24, 2026 · 07:09 UTC
 
 **The new text control completed a sequence in a test match.** The old move picker failed the replay. With the fix, the requested side lands on an intact part of the harbour, walks and changes the other fighter’s form for eight seconds. The first browser check exposed a colour problem with that form. We are fixing the lighting. Unrecognized directions now stay in the field with a hint. The revised local match has one player and a computer rival. Build 01 is still the public version.
