@@ -1,5 +1,7 @@
 # Chimeraverse Workshop
 
+**[Play and follow the build](LIVE.md)** · [Solo](https://reemifai.org/fight) · [Two players](https://reemifai.org/fight/two)
+
 A player splits into two 40 kg halves. They reunite. Can an old half sneak back in and turn an 80 kg player into a 120 kg player?
 
 That bug was real. The [Pair kit](kits/pair/START.md) shows how we caught it. This workshop opens nine small parts of Chimeraverse so you can try a rule, find a case we missed or send a fix.
