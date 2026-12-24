@@ -4,6 +4,18 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 16:15 UTC
+
+**Chimeraverse multi-domain place doors are live on the shared production deployment (`b46e5c8`)** · **[chimeraverse.org](https://chimeraverse.org/)** and **[reemifai.org](https://reemifai.org/)** both serve the shared front door directly (`200`), and six mapped `.space` place shortcuts route with reversible `307` temporary redirects from `/` directly to their permanent canonical `https://reemifai.org/...` destinations (keeping browser saves, bookmarks, and shared links anchored on `reemifai.org` while leaving all non-root paths untouched):
+- **[sparkcity.space](https://sparkcity.space/)** → `307` → `https://reemifai.org/chimeraverse/play-11/fight/index.html` (**Fight above Spark City**)
+- **[framespace.space](https://framespace.space/)** → `307` → `https://reemifai.org/chimeraverse/play-11/world/index.html` (**Step into Chimeraverse · Light World v2**)
+- **[lightworld.space](https://lightworld.space/)** → `307` → `https://reemifai.org/chimeraverse/play-11/world/index.html` (**Step into Chimeraverse · Light World v2**)
+- **[superatom.space](https://superatom.space/)** → `307` → `https://reemifai.org/matrix/canvas/index.html` (**The Matrix · Super Atom Canvas**)
+- **[arrivalworld.space](https://arrivalworld.space/)** → `307` → `https://reemifai.org/arrival` (**The Arrival**)
+- **[settleit.space](https://settleit.space/)** → `307` → `https://reemifai.org/chimeraverse/play-11/settle/index.html?type=1` (**Settle It · Chimera**)
+
+All `14/14` anonymous HTTPS checks (all 8 hosts, `settleit.space/?type=2`, and non-root path preservation across `/arrival`, `/chimeraverse`, and `/chimeraverse-home/home.{css,js}`) and all `8/8` live muted Chrome walks (`0` 4xx/5xx responses, `0` console/page errors, live canvases rendered on every host) passed at 16:14 UTC alongside `41/41` routing/Next config/Chimeraverse site tests and `6/6` Super Atom places tests (`12/12` Rattle mutants caught). YouTube, X, and Kick remain off air. Full MIT source still opens December 25 at midnight Eastern (05:00 UTC).
+
 ## December 24, 2026 · 15:58 UTC
 
 **[Build 11 is playable](https://reemifai.org/chimeraverse?build=11)** (and linked directly from **[Chimeraverse Home](https://reemifai.org/)**) · **Fast Light World v2 Free POV, Supersonic Boost, Immediate Zoom & Snappy Place Entry** plus explicit homepage asset links:
