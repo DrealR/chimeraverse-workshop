@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:30 UTC
+
+**[Build 03 is playable](https://reemifai.org/chimeraverse?build=03)** · A damaged wall no longer tricks a fighter into choosing the wrong floor in our replay. In a public browser we saw the fighter walk along the pier, then the opponent changed into a pizza. Open **Settle It** and try `2 walk then pizza`. Tell us [where your move got stuck](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml). You can finish an existing round before reloading.
+
+All 40 game files matched twice, and 90 website routes passed. YouTube, X and Kick were idle at 07:30 UTC. The local station needs a stable moving picture before it can carry this match. The first full game source opens at midnight Eastern on December 25.
+
 ## December 24, 2026 · 07:25 UTC
 
 **Fixing a blocked walk.** The earlier failure came from an empty landing across a wall. The game now checks the route through a room and gives a fighter who is still descending a little more time. We tested 300 starts, switching sides and varying the timing. All 293 active starts completed the three moves. Seven rounds had already finished. This test exercised the game simulation. We’re checking it in the browser before calling the change live.
