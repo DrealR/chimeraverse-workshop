@@ -1,8 +1,14 @@
 # Chimeraverse · Play and follow the build
 
-[Play solo](https://reemifai.org/fight) · [Play with a friend on one keyboard](https://reemifai.org/fight/two) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
+**[Play all three modes](https://reemifai.org/chimeraverse)** · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
+
+## December 24, 2026 · 06:58 UTC
+
+**[Build 01 is playable](https://reemifai.org/chimeraverse).** All 40 game files matched the release and 90 site checks passed. In Chrome we flew as Aster, started a fight with two players on one keyboard, and picked a side in Settle It. Its extra crowd is simulated. Each mode returned to the same menu.
+
+The next step is putting a computer match from this build on the station. The three broadcasts are still off. The game's feedback link opens a form for the mode you tried.
 
 ## December 24, 2026 · 06:53 UTC
 

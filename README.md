@@ -1,6 +1,6 @@
 # Chimeraverse Workshop
 
-**[Play and follow the build](LIVE.md)** · [Solo](https://reemifai.org/fight) · [Two players](https://reemifai.org/fight/two)
+**[Play Chimeraverse](https://reemifai.org/chimeraverse)** · [Follow the build](LIVE.md) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
 
 A player splits into two 40 kg halves. They reunite. Can an old half sneak back in and turn an 80 kg player into a 120 kg player?
 
