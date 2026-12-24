@@ -19,6 +19,12 @@ Try the [Places example](kits/places/START.md). Put two lights at 45% and 50.2% 
 | Workshop | [Nine starter kits](https://github.com/DrealR/chimeraverse-workshop/releases/tag/v0.1.0) are available. New tests found cases the first release missed, including a tap that picks a farther light if it appears first. Fixes are being checked. |
 | Full source | Planned for December 25 at midnight Eastern, 05:00 UTC. The browser game can be played before then. |
 
+## Names and motion · December 24, 06:57 UTC
+
+A call to `/İx` was reaching a Chimera named `İ` and swallowing the last letter. The local fix keeps that message whole. All seven name checks passed. The picture reader also caught missing frames and rejected a test when only the finest of three views showed a flash. The moving cloth still needs a complete browser check. These are local results.
+
+Next we're testing Rattle on a pinned chess piece. Can the written rule distinguish a push along the pin from one across it? [Give us a move to try](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml).
+
 ## Release checks · December 24, 06:53 UTC
 
 The goal is to open the source at the start of Christmas in New York. Five tests caught a clock set eight hours late. After correcting it, all 164 local release checks passed. A rehearsal stayed closed at 04:59:59 UTC and opened once at 05:00:00 UTC on December 25. The real release still needs setup and verification.
