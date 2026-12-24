@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "wishes",
+  "keeper": "Skiff",
+  "entry": "support/wishes.mjs",
+  "tests": [
+    "support/wishes.test.mjs",
+    "support/goals.test.mjs",
+    "support/counts.test.mjs"
+  ],
+  "rule": "support/rattle",
+  "files": {
+    "support/wishes.mjs": "0dabccae435c1708bda13e5733785ee98a09163d2185dd7197b88ae96a9c94e8",
+    "support/wishes.test.mjs": "97473f9a5988fda426ab6dcb27a57f56d174e3913de28d0e28f30d997c68a5df",
+    "support/goals.test.mjs": "9e3afbdb70a5685f51099aeb2b9ff071a142d92e94347fffa83dd25cd03d29a7",
+    "support/counts.test.mjs": "729665107e309b5d5ab184b322d9cd4df6e032ffac5806f938861147c1a23f23",
+    "laws/wish.mjs": "a3976819b4f785fcb577e02b970c6c0056c670afdb42528bc1990ab9fd2d0666",
+    "laws/wish.json": "a8e080ffc1d33ebdbb792643e9e081016dd8c83f077931357c25d6acb43e2caf",
+    "support/rattle/cases.mjs": "285a33761433252c446f2f5961bdcef1b50d4e6778984823011fb773e493c378",
+    "support/rattle/laws.mjs": "3f97cae969523901fe25311233c276466a01a0854c0da567a946e87e71a2175b",
+    "support/rattle/src/lib.rt": "c9a76fbee6130906463f71f4ae83a5abcbb0ae32336c7dc6bfaf4ac25a2f6501",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "f114b777ea6a7ea1b98b94250b25bc0cd571aa9024990625d46becda699e7ea1",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "places",
+  "keeper": "Chai",
+  "entry": "app/shell/wishes/landmark.mjs",
+  "tests": [
+    "support/landmark.test.mjs"
+  ],
+  "rule": "app/shell/wishes/bridge",
+  "files": {
+    "app/shell/wishes/landmark.mjs": "e64440a954c2223afe70d0f546baabc61a9aef8c07080c2a84b79fe4d386d568",
+    "support/landmark.test.mjs": "140072b82fb20ea538d7c300a2cf67d82752d8068bcf50d6e1fc9f76e1dee3ab",
+    "app/shell/wishes/bridge/cases.mjs": "ba5aca6196747514ea5126885cd41430f15cf56a022b1e8a5c2f878a6a7e2556",
+    "app/shell/wishes/bridge/laws.mjs": "51822b37e3b7e6c99e2cccc143ddaa805ba08f175080b82415e59648ac431238",
+    "app/shell/wishes/bridge/src/lib.rt": "253dd052943fdd12ca643a55ef0a4ef391b07752b1216309732bcc9fe7656e1e",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "396beb17ea46e9c94b517a68d43ebd24e2cc9f3491518a3180a9c23bb55ec5da",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

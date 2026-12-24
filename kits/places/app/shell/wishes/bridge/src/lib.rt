@@ -1,0 +1,39 @@
+// One stone per item through twenty. On a larger collection only light
+// an entire twentieth. An absent or impossible total earns no stones.
+#[total]
+pub fn crossed(have: u8, want: u8) -> u8
+    ensures bound { result ≤ 20 }
+    ensures no_target { want ≡ 0 → result ≡ 0 }
+    ensures invalid { want < have → result ≡ 0 }
+    ensures one_each { want ≤ 20 → have ≤ want → result ≡ have }
+    ensures whole { 20 ≤ want → have ≡ want → result ≡ 20 }
+    ensures partial { have < want → result < 20 }
+{
+    if want == 0 || have > want { 0 } else {
+        if want <= 20 { have } else {
+            ((have as u16) * 20 / (want as u16)) as u8
+        }
+    }
+}
+
+// A full bridge or a proposed fix alone cannot close the marker.
+// Only the room's confirmed phase does. Other kinds have no marker.
+#[total]
+pub fn mended(kind: u8, phase: u8) -> u8
+    ensures bit { result ≤ 1 }
+    ensures stray { kind > 1 → result ≡ 0 }
+    ensures pending { phase ≠ 3 → result ≡ 0 }
+    ensures accepted { kind ≤ 1 → phase ≡ 3 → result ≡ 1 }
+{
+    if kind <= 1 && phase == 3 { 1 } else { 0 }
+}
+
+// The player can point to either edge. 255 is reserved for no reading.
+#[total]
+pub fn pointed(x: u8, y: u8) -> u8
+    ensures no_x { x ≡ 255 → result ≡ 0 }
+    ensures no_y { y ≡ 255 → result ≡ 0 }
+    ensures two_axes { x < 255 → y < 255 → result ≡ 1 }
+{
+    if x == 255 || y == 255 { 0 } else { 1 }
+}

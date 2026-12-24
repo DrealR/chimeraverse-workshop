@@ -1,0 +1,78 @@
+// Distance, relative size and space in a crowded field.
+// Keeper: Chai.
+// 1) tie_pull: family pull strength toward the focused thing, attenuated cleanly by tree depth gap.
+// 2) step_gap: writing-like breathing room (line < paragraph < page < outside) plus crowding pressure.
+// 3) node_scale: fisheye visual scale byte (192 = focus, 64..191 = family, 48 = background; never 0 so nothing hides).
+
+// Effective pull toward focused item (0..255):
+//   tie == 0                       -> 0 (outside items step back, never pulled)
+//   tie > 0 && depth_gap == 0      -> tie (same level keeps full tie)
+//   tie > 0 && depth_gap == 1      -> max(1, tie - tie / 4)
+//   tie > 0 && depth_gap >= 2      -> max(1, tie / 2)
+#[total]
+pub fn tie_pull(tie: u8, depth_gap: u8) -> u8
+    ensures unrelated { tie ≡ 0 → result ≡ 0 }
+    ensures same_depth { tie > 0 → depth_gap ≡ 0 → result ≡ tie }
+    ensures near_depth_min { tie ≡ 1 → depth_gap ≡ 1 → result ≡ 1 }
+    ensures near_depth { tie ≥ 2 → depth_gap ≡ 1 → result ≡ tie - tie / 4 }
+    ensures far_depth_min { tie > 0 → tie ≤ 2 → depth_gap ≥ 2 → result ≡ 1 }
+    ensures far_depth { tie ≥ 3 → depth_gap ≥ 2 → result ≡ tie / 2 }
+{
+    if tie == 0 {
+        0
+    } else if depth_gap == 0 {
+        tie
+    } else if depth_gap == 1 {
+        if tie == 1 { 1 } else { tie - tie / 4 }
+    } else if tie <= 2 {
+        1
+    } else {
+        tie / 2
+    }
+}
+
+// Group gap margin by writing step (0=line, 1=paragraph, 2=page, >=3=outside) + crowding/4:
+//   step_level == 0 -> 8 + crowding / 4
+//   step_level == 1 -> 24 + crowding / 4
+//   step_level == 2 -> 48 + crowding / 4
+//   step_level >= 3 -> 72 + crowding / 4
+#[total]
+pub fn step_gap(step_level: u8, crowding: u8) -> u8
+    ensures line_step { step_level ≡ 0 → result ≡ 8 + crowding / 4 }
+    ensures paragraph_step { step_level ≡ 1 → result ≡ 24 + crowding / 4 }
+    ensures page_step { step_level ≡ 2 → result ≡ 48 + crowding / 4 }
+    ensures outer_step { step_level ≥ 3 → result ≡ 72 + crowding / 4 }
+    ensures min_gap { result ≥ 8 }
+    ensures max_gap { result ≤ 135 }
+{
+    if step_level == 0 {
+        8 + crowding / 4
+    } else if step_level == 1 {
+        24 + crowding / 4
+    } else if step_level == 2 {
+        48 + crowding / 4
+    } else {
+        72 + crowding / 4
+    }
+}
+
+// Visual scale byte (divide by 128 for multiplier; always >= 48 so nothing is hidden or deleted):
+//   focus_flag > 0                 -> 192 (1.5x focused)
+//   focus_flag == 0 && tie == 0    -> 48  (0.375x stepped back, still visible)
+//   focus_flag == 0 && tie > 0     -> 64 + tie / 2 (64..191, monotone in tie, strictly < 192)
+#[total]
+pub fn node_scale(focus_flag: u8, tie: u8) -> u8
+    ensures focused { focus_flag > 0 → result ≡ 192 }
+    ensures background { focus_flag ≡ 0 → tie ≡ 0 → result ≡ 48 }
+    ensures family { focus_flag ≡ 0 → tie > 0 → result ≡ 64 + tie / 2 }
+    ensures visible_floor { result ≥ 48 }
+    ensures focus_ceiling { result ≤ 192 }
+{
+    if focus_flag > 0 {
+        192
+    } else if tie == 0 {
+        48
+    } else {
+        64 + tie / 2
+    }
+}

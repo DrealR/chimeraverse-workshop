@@ -1,0 +1,45 @@
+// Six independent observations and the number already helping. The maker is not a helper.
+#[total]
+pub fn join_wish(facts: u8, seats: u8) -> u8
+    ensures hold { facts ≠ 63 → result ≡ 0 }
+    ensures limit { 2 ≤ seats → result ≡ 0 }
+    ensures first { facts ≡ 63 → seats ≡ 0 → result ≡ 1 }
+    ensures second { facts ≡ 63 → seats ≡ 1 → result ≡ 2 }
+    ensures cap { result ≤ 2 }
+{
+    if facts != 63 || seats >= 2 { 0 } else { seats + 1 }
+}
+
+// Phase 2 means the answer reached the maker. Role 1 is the maker.
+#[total]
+pub fn fulfilled(phase: u8, role: u8) -> u8
+    ensures pending { phase ≠ 2 → result ≡ 0 }
+    ensures maker { role ≠ 1 → result ≡ 0 }
+    ensures yes { phase ≡ 2 → role ≡ 1 → result ≡ 1 }
+{
+    if phase == 2 && role == 1 { 1 } else { 0 }
+}
+
+// The owner can correct either way. Only an exact, nonzero target lets a
+// counted goal reach review. A review is still distinct from confirmation.
+#[total]
+pub fn goal_count(have: u8, want: u8) -> u8
+    ensures empty { want ≡ 0 → result ≡ 0 }
+    ensures over { want < have → result ≡ 0 }
+    ensures short { have < want → result ≡ 1 }
+    ensures full { 0 < want → have ≡ want → result ≡ 2 }
+{
+    if want == 0 || have > want { 0 } else if have == want { 2 } else { 1 }
+}
+
+// A seat is free only when the wish is shared and open. The count of
+// pending offers is independent. Neither number gives anyone a seat.
+#[total]
+pub fn take_offers(free: u8, pending: u8) -> u8
+    ensures no_seat { free ≡ 0 → result ≡ 0 }
+    ensures too_many { 2 < free → result ≡ 0 }
+    ensures full_line { 32 ≤ pending → result ≡ 0 }
+    ensures possible { 0 < free → free ≤ 2 → pending < 32 → result ≡ 1 }
+{
+    if free > 0 && free <= 2 && pending < 32 { 1 } else { 0 }
+}

@@ -1,0 +1,14 @@
+// Bits of evidence: two for the current door, one for a whole chain.
+// The host supplies the assertions. No string, guessed name or file can prove a door.
+#[total]
+pub fn welcome(named: u8, evidence: u8) -> u8
+    ensures no_name { named ≠ 1 → result ≡ 0 }
+    ensures unknown { 3 < evidence → result ≡ 0 }
+    ensures hello { named ≡ 1 → evidence < 2 → result ≡ 1 }
+    ensures stop { named ≡ 1 → evidence ≡ 2 → result ≡ 2 }
+    ensures home { named ≡ 1 → evidence ≡ 3 → result ≡ 3 }
+    ensures only { result ≡ 3 → named ≡ 1 }
+    ensures both { result ≡ 3 → evidence ≡ 3 }
+{
+    if named != 1 || evidence > 3 { 0 } else if evidence < 2 { 1 } else { evidence }
+}

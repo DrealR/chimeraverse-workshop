@@ -1,0 +1,12 @@
+// Order in the first byte: same split, opposite halves, different names,
+// compatible material, same home, conserved shares. Second byte: one yes per side.
+#[total]
+pub fn reunite(facts: u8, voices: u8) -> u8
+    ensures yes { facts ≡ 63 → voices ≡ 3 → result ≡ 1 }
+    ensures apart { facts ≠ 63 → result ≡ 0 }
+    ensures both { voices ≠ 3 → result ≡ 0 }
+    ensures only_shares { result ≡ 1 → facts ≡ 63 }
+    ensures only_voices { result ≡ 1 → voices ≡ 3 }
+{
+    if facts == 63 && voices == 3 { 1 } else { 0 }
+}

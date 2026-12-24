@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "lens",
+  "keeper": "Chai",
+  "entry": "attention-space/second-look.mjs",
+  "tests": [
+    "attention-space/second-look.test.mjs"
+  ],
+  "rule": "attention-space/look",
+  "files": {
+    "attention-space/second-look.mjs": "1f976abcc0f30a33b0784045e1b57c55c6b2d8ac3cee4634eac792a52d4f40a6",
+    "attention-space/second-look.test.mjs": "b1d824da657c12648f7baf01def8781ecaa39e4d26aebc02c0aa2327565569ac",
+    "attention-space/look/cases.mjs": "2863ef5acfe317077dd46f8b568732cc985fdb339a2ed6ed5eaef8584aec91b7",
+    "attention-space/look/laws.mjs": "d42324dee4e5315bbef5b3b71bbd029230d88802cdd8a294d09728df2df2ee17",
+    "attention-space/look/src/lib.rt": "2907cfa129000b5de0b0c471a4166ecb484428f1837a26c8776a63f973be6d76",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "6fb542fdb540756d6d971448da6a8f5ccbfa0898f4b4f26e442fea656e8a7707",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

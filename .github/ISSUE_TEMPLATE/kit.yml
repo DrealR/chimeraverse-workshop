@@ -1,0 +1,42 @@
+name: Kit finding
+description: Show the smallest input that breaks a rule or makes a kit hard to use.
+title: "[Kit] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use made-up examples. Everything you put here is public. Share a short reproduction instead of a full log.
+  - type: dropdown
+    id: kit
+    attributes:
+      label: Which kit?
+      options:
+        - pair
+        - wishes
+        - words
+        - places
+        - lens
+        - welcome
+        - focus
+        - body
+        - fit
+        - Setup or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Smallest input and steps to reproduce
+      placeholder: Split one player, rejoin the two halves, then try to add an old half.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What should have happened, and what did you see?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kit version or commit and Node version

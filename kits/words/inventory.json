@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "words",
+  "keeper": "Chai",
+  "entry": "app/shell/wishes/conversation.mjs",
+  "tests": [
+    "support/conversation.test.mjs"
+  ],
+  "rule": "app/shell/wishes/speech",
+  "files": {
+    "app/shell/wishes/conversation.mjs": "e877736b8654f6491d0bdf5d0ab227ed0b8ffc90f14e700142ec5b96e641d4c8",
+    "support/conversation.test.mjs": "c6232c10d3a1e0c37bed1f84c880f19a97acf341dc12085ed1fdc55d984b0219",
+    "app/shell/wishes/company.mjs": "e798ab1520375e7d965d391ccb0f6d644d1ccdc80fac2b6b17eb9d2d9ac2d909",
+    "app/shell/wishes/movement.mjs": "744483d14fbdbf4b49ac1741204a6dceae36bd3650fa470b71d24bcdeaf25aa2",
+    "app/shell/wishes/quantity.mjs": "8cd1b00de42e8e68331c9991b51159a8c0823e78d7cc2483f71873f333d9921f",
+    "app/shell/wishes/route.mjs": "9e4a20ba5ea2e7c32af4b4cb7b3d4d34de86c84c2753c4c9edb0e01a180eb5a6",
+    "app/shell/wishes/speech/cases.mjs": "dd5a950e1bc08f8706db7ef0f920c366d9d0697d62d9b095df47c360f6e63fc2",
+    "app/shell/wishes/speech/laws.mjs": "e0408900dd5b2b644dc7b720d54bb3f93ebc4e61916d9f4fcca4a2b40e4e0cbb",
+    "app/shell/wishes/speech/src/lib.rt": "e26cf753caacad16658526298d34e146971995531cb80e94473acc7c740be6af",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "3a4b0fedbed68e0f55aa8e361f7914cfce531635d893b286a3374c031eaff346",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

@@ -1,0 +1,37 @@
+name: Playtest feedback
+description: Tell us where a move felt wrong, a screen got confusing, or the fight broke.
+title: "[Playtest] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for playing! This report will be public. Leave out personal information, account details and private messages.
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where were you playing?
+      options:
+        - Fight above Spark City
+        - Two players on one screen
+        - Another Chimeraverse game
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: A short sequence of moves is enough. Tell us if it happened more than once.
+      placeholder: I held the beam button, turned toward the tower and let go.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Device, browser and controls
+      placeholder: Phone, Safari, touch

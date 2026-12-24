@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "fit",
+  "keeper": "Mei",
+  "entry": "lantern/print/dimensions.mjs",
+  "tests": [
+    "lantern/print/fit.test.mjs"
+  ],
+  "rule": "lantern/print/fit",
+  "files": {
+    "lantern/print/dimensions.mjs": "4685ff36ab1062638f652aa024eea6522a01a32be9ad360ce8dcc2efbb8fdb1b",
+    "lantern/print/fit.test.mjs": "22bb0cb2253e04640dd4ef1815d5995d5b8484329e6ef7da45b8eb6cc3956f1f",
+    "shared/names.mjs": "f02597039e0abb47f2602b38b37bd934591cea1dfd0966aa1f09523340bce7b2",
+    "lantern/print/fit/cases.mjs": "85b963f626c6f48dacdb27ec341badf9eab6e616c1a3aea6a17745d505e3d9ee",
+    "lantern/print/fit/laws.mjs": "cf43b20edba3c3d820d0048412adb790b2c5b2d07c4c645027e6690818e7131d",
+    "lantern/print/fit/src/lib.rt": "b7a395c2e41291b72009934e09d775f6960b16188725d7b7d14c1ffd80c8cc11",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "5e9472fea0e3ac7f99b072f33f31a524c8137fa378f2f6cbf7c975790a65568b",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

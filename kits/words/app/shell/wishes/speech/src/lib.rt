@@ -1,0 +1,118 @@
+// A light leaves a private conversation only through the last, explicit choice.
+// A recognized phrase in title or detail position never acts as that choice.
+#[total]
+pub fn post_wish(facts: u8, reply: u8) -> u8
+    ensures outside { facts ≠ 31 → result ≡ 0 }
+    ensures nothing { reply ≠ 1 → result ≡ 0 }
+    ensures send { facts ≡ 31 → reply ≡ 1 → result ≡ 1 }
+{
+    if facts == 31 && reply == 1 { 1 } else { 0 }
+}
+
+// If the helper is active, show one body per accepted seat. No avatars from
+// the number of people who have read, asked or offered.
+#[total]
+pub fn helpers(accepted: u8, in_room: u8) -> u8
+    ensures hidden { in_room ≠ 1 → result ≡ 0 }
+    ensures full { 2 < accepted → result ≡ 0 }
+    ensures count { in_room ≡ 1 → accepted ≤ 2 → result ≡ accepted }
+{
+    if in_room != 1 || accepted > 2 { 0 } else { accepted }
+}
+
+// A conversation may offer a way out only to the person who owns that
+// choice. Maker, admitted helper, waiting visitor. The journal is final.
+#[total]
+pub fn step_back(role: u8, choice: u8) -> u8
+    ensures stranger { 3 < role → result ≡ 0 }
+    ensures alone { role ≡ 0 → result ≡ 0 }
+    ensures maker { role ≡ 1 → choice ≡ 1 → result ≡ 1 }
+    ensures release { role ≡ 1 → choice ≡ 2 → result ≡ 2 }
+    ensures capacity { role ≡ 1 → choice ≡ 3 → result ≡ 3 }
+    ensures no_choice { role ≡ 1 → choice ≡ 0 → result ≡ 0 }
+    ensures no_exit { role ≡ 1 → 3 < choice → result ≡ 0 }
+    ensures no_control { role ≡ 2 → choice ≠ 4 → result ≡ 0 }
+    ensures no_seat { role ≡ 3 → choice ≠ 5 → result ≡ 0 }
+    ensures accepted { role ≡ 2 → choice ≡ 4 → result ≡ 4 }
+    ensures waiting { role ≡ 3 → choice ≡ 5 → result ≡ 5 }
+{
+    if role == 1 && choice >= 1 && choice <= 3 { choice }
+    else if role == 2 && choice == 4 { 4 }
+    else if role == 3 && choice == 5 { 5 }
+    else { 0 }
+}
+
+// Only one match in a four-light view can be chosen. Opening reads the
+// current room again. Being able to name a light never grants a seat.
+#[total]
+pub fn pick_light(place: u8, matches: u8) -> u8
+    ensures crowded { matches ≠ 1 → result ≡ 0 }
+    ensures beyond { 4 < place → result ≡ 0 }
+    ensures choice { matches ≡ 1 → place ≤ 4 → result ≡ place }
+{
+    if matches == 1 && place <= 4 { place } else { 0 }
+}
+
+// The same sentence can be a door or somebody's words. Mode 1 is a fresh
+// conversation. Mode 2 is the follow-up to "I need help", before the kind
+// is known. Other slots are for content. Intents 1..6 are need, offer,
+// offered, mine, report and wish. This rule cannot publish a wish.
+#[total]
+pub fn hear_intent(intent: u8, mode: u8) -> u8
+    ensures outside { 6 < intent → result ≡ 0 }
+    ensures content { mode ≠ 1 → mode ≠ 2 → result ≡ 0 }
+    ensures opening { mode ≡ 1 → intent ≤ 6 → result ≡ intent }
+    ensures question { mode ≡ 2 → intent < 5 → result ≡ 0 }
+    ensures kind { mode ≡ 2 → 4 < intent → intent ≤ 6 → result ≡ intent }
+{
+    if intent > 6 { 0 }
+    else if mode == 1 || (mode == 2 && intent >= 5) { intent }
+    else { 0 }
+}
+
+// A separate choice can leave the shore for Two players only if the
+// game was offered (bit 0) and is still available (bit 1).
+#[total]
+pub fn play_pair(doors: u8, answer: u8) -> u8
+    ensures missing { doors ≠ 3 → result ≡ 0 }
+    ensures no { answer ≠ 1 → result ≡ 0 }
+    ensures agreed { doors ≡ 3 → answer ≡ 1 → result ≡ 1 }
+{
+    if doors == 3 && answer == 1 { 1 } else { 0 }
+}
+
+// Can the shore go back to a game? Bits are full game, frame and
+// invitation from the game. A temporary guest never inherits its owner.
+// 0 stays here, 1 goes to the full game, 2 speaks to the game frame.
+#[total]
+pub fn game_door(place: u8, guest: u8) -> u8
+    ensures away { guest ≠ 0 → result ≡ 0 }
+    ensures stay { place ≠ 1 → place ≠ 5 → place ≠ 7 → result ≡ 0 }
+    ensures main { guest ≡ 0 → place ≡ 1 → result ≡ 1 }
+    ensures unframed { guest ≡ 0 → place ≡ 5 → result ≡ 1 }
+    ensures parent { guest ≡ 0 → place ≡ 7 → result ≡ 2 }
+{
+    if guest != 0 { 0 }
+    else if place == 7 { 2 }
+    else if place == 1 || place == 5 { 1 }
+    else { 0 }
+}
+
+// A question about company can offer a choice. It never admits a person.
+// 1 maker, 2 helper, 3 offered, 4 visitor. Room 1 private, 2 single free,
+// 3 single taken, 4 double with space, 5 double full. 0 is unavailable.
+#[total]
+pub fn help_here(role: u8, room: u8) -> u8
+    ensures other { role ≠ 1 → role ≠ 4 → result ≡ 0 }
+    ensures private { role ≡ 1 → room ≡ 1 → result ≡ 1 }
+    ensures one_more { role ≡ 1 → 2 ≤ room → room ≤ 3 → result ≡ 2 }
+    ensures quiet { role ≡ 1 → room ≡ 0 → result ≡ 0 }
+    ensures enough { role ≡ 1 → 3 < room → result ≡ 0 }
+    ensures solo { role ≡ 4 → room ≡ 2 → result ≡ 3 }
+    ensures pair { role ≡ 4 → room ≡ 4 → result ≡ 3 }
+    ensures wait_for_room { role ≡ 4 → room ≠ 2 → room ≠ 4 → result ≡ 0 }
+{
+    if role == 1 {
+        if room == 1 { 1 } else if room == 2 || room == 3 { 2 } else { 0 }
+    } else if role == 4 && (room == 2 || room == 4) { 3 } else { 0 }
+}

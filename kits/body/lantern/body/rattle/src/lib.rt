@@ -1,0 +1,10 @@
+// A colour channel written as a whole byte and eight fractional bits.
+// Round half up without wrapping white around to black.
+#[total]
+pub fn shade(whole: u8, fraction: u8) -> u8
+    ensures white { whole ≡ 255 → result ≡ 255 }
+    ensures low { fraction < 128 → result ≡ whole }
+    ensures high { whole < 255 → fraction ≥ 128 → result ≡ whole + 1 }
+{
+    if whole == 255 || fraction < 128 { whole } else { whole + 1 }
+}

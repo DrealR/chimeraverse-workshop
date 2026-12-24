@@ -1,0 +1,24 @@
+// Whole mm envelope of a stationary square fan. Result in tenths of a mm.
+// The inputs do not certify the hardware, wiring, fasteners or printer.
+#[total]
+pub fn fit(side: u8, depth: u8) -> u8
+    ensures narrow { side < 30 → result ≡ 0 }
+    ensures wide { side > 42 → result ≡ 0 }
+    ensures thin { depth < 6 → result ≡ 0 }
+    ensures thick { depth > 18 → result ≡ 0 }
+    ensures height { side ≥ 30 → side ≤ 42 → depth ≥ 6 → depth ≤ 18 → result ≡ 5 * depth + 30 }
+{
+    if side < 30 || side > 42 || depth < 6 || depth > 18 { 0 } else { 5 * depth + 30 }
+}
+
+// A 256 mm square with 5 mm clear on each side.
+#[total]
+pub fn bed(x: u8, y: u8) -> u8
+    ensures empty_x { x ≡ 0 → result ≡ 0 }
+    ensures empty_y { y ≡ 0 → result ≡ 0 }
+    ensures wide { x > 246 → result ≡ 0 }
+    ensures long { y > 246 → result ≡ 0 }
+    ensures fits { x > 0 → y > 0 → x ≤ 246 → y ≤ 246 → result ≡ 1 }
+{
+    if x == 0 || y == 0 || x > 246 || y > 246 { 0 } else { 1 }
+}

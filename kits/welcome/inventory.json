@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "welcome",
+  "keeper": "Chai",
+  "entry": "hut/sound-plate/greeting.mjs",
+  "tests": [
+    "hut/sound-plate/greeting.test.mjs"
+  ],
+  "rule": "hut/sound-plate/rattle",
+  "files": {
+    "hut/sound-plate/greeting.mjs": "effdd40453064b2a1c6205346ba48a94c65c85c77b3ded57dd9a4c4b1955a973",
+    "hut/sound-plate/greeting.test.mjs": "9ca0f0ae4ea2eaa4fd3f1ebb9a98d86595c916f60cfb232f13ec7aaf8fc98d31",
+    "hut/sound-plate/rattle/cases.mjs": "11e0b56b43fbcec928bdc88b9ea58f385247134c1f883ba1583f0c8341e91fcc",
+    "hut/sound-plate/rattle/laws.mjs": "6924d3ef909e070031ea7332e0ff044ef985c5c32e92a74bbdd2b42ffcc86bfa",
+    "hut/sound-plate/rattle/src/lib.rt": "0d97cff3d524aa3bc9f9aac4060b0d3929d57a30b7d2b7e5a7a00b68795fb806",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "17f0252501d60ed208a08a166d3560882ecde8b26b74ee79dc5dba124e136c76",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

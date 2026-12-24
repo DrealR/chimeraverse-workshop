@@ -1,0 +1,34 @@
+{
+  "version": "chimera.wish/1",
+  "family": "Tide",
+  "media": {
+    "voice": {"name":"Reed","check":"Play back the missing word or rest."},
+    "text": {"name":"Quill","check":"Compare the meaning of both lines."},
+    "stream": {"name":"Ripple","check":"Check this question on the same public player."},
+    "image": {"name":"Iris","check":"Find the intended frame and its smallest mark."},
+    "handoff": {"name":"Loom","check":"Try the handoff using only the parts that arrived."},
+    "play": {"name":"Skiff","check":"Replay the same move at the same instant."}
+  },
+  "aims": {
+    "answer":"Get an answer",
+    "notice":"Be noticed",
+    "meaning":"Keep the intended meaning",
+    "idea":"Carry an idea to the next person",
+    "repair":"Make the missing part work",
+    "together":"Keep both sides in play"
+  },
+  "phases": {
+    "waiting":"Waiting for a reply",
+    "offered":"Reply offered",
+    "reached":"Arrival checked",
+    "missed":"Try another way",
+    "verified":"Help confirmed"
+  },
+  "moves": {
+    "waiting":{"offer":["helper","offered"],"miss":["origin","missed"]},
+    "offered":{"arrive":["witness","reached"],"lost":["witness","missed"],"miss":["origin","missed"],"replace":["helper","offered"]},
+    "reached":{"confirm":["origin","verified"],"miss":["origin","missed"],"replace":["helper","offered"]},
+    "missed":{"offer":["helper","offered"]},
+    "verified":{"reopen":["origin","missed"]}
+  }
+}

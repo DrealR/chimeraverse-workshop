@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "body",
+  "keeper": "Mei",
+  "entry": "lantern/body/body.mjs",
+  "tests": [
+    "lantern/body/body.test.mjs"
+  ],
+  "rule": "lantern/body/rattle",
+  "files": {
+    "lantern/body/body.mjs": "a3b6f1b9830c513333ce9fd1f60c0d55bbb520033b13d99893e89e50f8459339",
+    "lantern/body/body.test.mjs": "a4bc447a5f2a59b964813e4463e6232c3951b2b24709c18fa3f54fdb7c5a0d5e",
+    "shared/names.mjs": "f02597039e0abb47f2602b38b37bd934591cea1dfd0966aa1f09523340bce7b2",
+    "mirror-drum/flock.mjs": "41cd4ab421f34f2c27089a40c768a1706f1adfb58b5a9a0e4d4ad3f6af51497a",
+    "lantern/body/plan.mjs": "9c0f9b204587a8f69f33110ba6ae5599991e088a678eb4b20ed7cd6266eb61a0",
+    "lantern/body/rattle/cases.mjs": "0dffa9146231a1d84d50ade72f47ac371ffa3f61010b35797c4b63a3fd63c12a",
+    "lantern/body/rattle/laws.mjs": "0db1da3bbe186201dbcc11668221529b1e009da7a226251fd3d2d6da9c48e52c",
+    "lantern/body/rattle/src/lib.rt": "0053e9ab5543e0c797079eef263453b5e38d649e2229f92eed679eb169fec1d5",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "ebdd502bb55d6b68e55aa6b7827ceb47e9661aea22f14924efdd95d5a0453d75",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "pair",
+  "keeper": "Chai",
+  "entry": "pair/pair.mjs",
+  "tests": [
+    "pair/family.test.mjs"
+  ],
+  "rule": "pair/rattle",
+  "files": {
+    "pair/pair.mjs": "ac5fd4eb91a9c1c4e50bde0c647f958af5f2a4430514f49d7e0d2b50fcaadb9c",
+    "pair/family.test.mjs": "3c44fa0dfcb9161703cf2ddaa3d282ddd89375bc1e84d08af90bbe2fad149cc6",
+    "powers/powers.mjs": "4b9fcbf55b1de76d6b2d3861e57c1279e0a792f9a1ad5f436db1f9d111cfc9ab",
+    "pair/rattle/cases.mjs": "7b4e1eb6122a0939572a8b3660b9136c12edbac767ef9c6c8fbc64f4f649fcb9",
+    "pair/rattle/laws.mjs": "f33b6218b641c372666cf992f61b3c95b7f596cd62b098cce3b9c1e61a41381d",
+    "pair/rattle/src/lib.rt": "8ab08ff9758a3d45d2cf5e5ece1684bdccddffbdc1890efc55c69cbc4483cfc6",
+    "laws/rattle/compile.mjs": "6311d10f9457f7fb855db7001c362af969162d88b060c5398f3b1c93acbcce4a",
+    "check.mjs": "082d621f5e0e03ef2063f03664eceee4c53813f6063bb5b8d65d629e4966a75f",
+    "replay.mjs": "93e3d2088906d0ac52f0a601e6d108c93c165b26720c87ab00a037333108bab4",
+    "START.md": "ee1db368e6fa065f7366710ce25a6029f1ea332fcb2a92dad03d97244195cd74",
+    "RESULT.md": "52bcde4a2b5d51d752422b320ea91257980f593a41ebd2f1b86ae3532c5a8174",
+    "LICENSE": "2bb7db4bf06167f92c456378dff1e2e3270821ad1fbab917424ed7d3d8a7d27c"
+  }
+}

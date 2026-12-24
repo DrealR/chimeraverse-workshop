@@ -1,0 +1,11 @@
+// The view can only advance if the chosen identity occurs once, the tick is exact,
+// the saved point agrees and the person still wants to look.
+#[total]
+pub fn revisit(facts: u8, step: u8) -> u8
+    ensures missing { facts ≠ 15 → result ≡ 0 }
+    ensures unknown { 5 < step → result ≡ 0 }
+    ensures view { facts ≡ 15 → step ≤ 5 → result ≡ step }
+    ensures bound { result ≤ 5 }
+{
+    if facts != 15 || step > 5 { 0 } else { step }
+}
