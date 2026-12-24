@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 08:12 UTC
+
+**Staged practice build** A desktop browser put a run in the queue while the fighter finished a strike. The request appeared at frame 177 and the fighter had landed and run by frame 316. We also fixed an earlier move erasing a newer spelling suggestion. Nearby swings need a collision event to count as a blade clash. Phone-width and round-change checks are in progress.
+
+**Broadcast test** All 5,400 frames across three sample clips passed the station’s flash checks. The largest light change covered 21.32% of the measured area. These samples cover three minutes. The broadcast is still off while we check speed, the return to the previous show and the 20-minute run.
+
 ## December 24, 2026 · 08:03 UTC
 
 **In testing** One tap selects a fighter in Settle It. On desktop and in a touch browser at 390 × 844, both sides landed and ran from a short sentence. Switching, handing control back to the computer and refusing a misspelled move also worked. The next checks cover keeping a side through a round change and dropping stale errors. These tests used isolated practice matches. There is no shared player count.
