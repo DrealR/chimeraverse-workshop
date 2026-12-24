@@ -4,6 +4,10 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:19 UTC
+
+**Next on the broadcast** · We’re putting the actual Settle It match on camera. A labeled computer demonstration will try the same walking and pizza moves you can play on the site. Its captions will come from the fight itself. The station still needs a moving-picture check. The Mac reported memory pressure during two attempts. All 90 website route checks passed after the release check caught an outdated Build 01 expectation. Existing tabs can finish their matches.
+
 ## December 24, 2026 · 07:17 UTC
 
 **[Play Build 02](https://reemifai.org/chimeraverse?build=02)** · Open Settle It and send `2 walk then pizza`. In a live browser check, Side 2 landed on a pier and walked, then Side 1 turned into a pizza. The form lasts eight game seconds. You can also type a longer direction using the supported actions. An unsupported command stayed in the box with a suggestion. Both the full command and the error were checked on the public site. All 40 browser files matched the tested build.
