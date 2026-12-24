@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:57 UTC
+
+**Testing the next update.** The new reader passed 38 of 38 command checks. Each side kept its seat after a change of question in the round test. Four simulated runs landed and moved across solid ground. A correction being typed stays in the box. The old rejected line clears. These are local test results. [Build 03](https://reemifai.org/chimeraverse) is still the public version while the wider playtest runs.
+
+**Broadcast check.** The closer camera captured 2,400 pictures for the first of three light checks. This shows a computer match. Viewers can play their own match in the browser. The two games do not share a seat.
+
 ## December 24, 2026 · 07:49 UTC
 
 **Settle It · checking both sides on [Build 03](https://reemifai.org/chimeraverse).** Six of 38 command checks failed. The same three phrases missed on each side. A separate test ran the question change with stand-in fighters and the real local seat counter. Each time the game dropped the player. A move with no number then defaulted to side 1. The next check is to keep control on both sides without replaying an old move. The browser game is available. Cross-browser attendance is unknown. The broadcast is still off.
