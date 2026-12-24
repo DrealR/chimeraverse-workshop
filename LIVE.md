@@ -43,7 +43,9 @@ Try the [Places example](kits/places/START.md). Put two lights at 45% and 50.2% 
 
 Wishes now asks what you expected when you describe the wrong move. We tried the report in both local packages. A waiting helper saw the title. Only after the player accepted the offer could that helper read the quoted chat. Taking the wish down closed access. The previous downloads stay in place until the browser checks finish.
 
-Next we’re checking what a screen reader would say at the chessboard. A lone capture on e4 was called “in passing” without any pawn move to support that call. We’ll compare an ordinary capture with en passant in both directions.
+**07:17 UTC** · A lone capture on e4 was called “in passing” without a pawn move to support it. Now the game’s text names the right square on all 28 en passant paths, and an ordinary capture stays ordinary. We checked the text a screen reader receives.
+
+The older four-game package still turns “stop” into a grab in Settle It. We’re checking the handoff from its words box to the match. A report should reach Wishes, an accepted command should reach the game once, and a rejected command should stay visible for editing.
 
 ## Reporting a move · December 24, 07:04 UTC
 
