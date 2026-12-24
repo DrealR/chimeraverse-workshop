@@ -4,6 +4,10 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:49 UTC
+
+**Settle It · checking both sides on [Build 03](https://reemifai.org/chimeraverse).** Six of 38 command checks failed. The same three phrases missed on each side. A separate test ran the question change with stand-in fighters and the real local seat counter. Each time the game dropped the player. A move with no number then defaulted to side 1. The next check is to keep control on both sides without replaying an old move. The browser game is available. Cross-browser attendance is unknown. The broadcast is still off.
+
 ## December 24, 2026 · 07:40 UTC
 
 **What the current match understands.** In [Build 03](https://reemifai.org/chimeraverse?build=03), Settle It can miss two instructions spoken together. The round also drops your side when the question changes. We reproduced the parser error. Until it’s fixed, use `1 run` for a landing and a walk, and choose your side again at the next question. A separate running speed isn’t available yet.
