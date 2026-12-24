@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 10:28 UTC
+
+**[Build 06 is playable](https://reemifai.org/chimeraverse?build=06)** · **Crisp View** is now on by default across **Fight above the city**, **Two players**, and **Settle It** (with a one-tap **Crisp view** toggle in **Fight above the city** and **Settle It** so you can switch between razor-sharp city silhouettes and the softer cinematic blur anytime). High-speed climbs in **Fight above the city** also add smooth relativistic directional flattening alongside Doppler color shift. In **Step into Chimeraverse** (Light World v2), boxy pixel-square transitions are replaced with smooth five/seven-petal crystal spiral diffusion, a rotating Lantern mirror crown sits at the center, the three game doors wear real world pictures, and rewinding (`Time < 0`) eases smoothly into a dimmed violet replay glow.
+
+All 67 game files matched anonymously at 10:28 UTC (`manifest d19d9adf3c14...`), and all 1,825 website tests passed. Real Chrome checks measured peak whole-screen luminance change of `0.0173` (Light World desktop), `0.0226` (Light World phone reduced motion), `0.0471` (Fight Crisp View desktop), and `0.0536` (Fight Crisp View phone), with zero errors. In live public Chrome at 10:28 UTC, **Step into Chimeraverse** diffused `frost` into `frost-far` and stepped straight into **Fight above the city** with **Crisp view** active (`0` errors). Diffusion remains a local stand-in blend; any words or pictures you add stay on your device. YouTube, X and Kick remain off air. Full MIT source still opens December 25 at midnight Eastern (05:00 UTC).
+
 ## December 24, 2026 · 09:44 UTC
 
 **[Build 05 is playable](https://reemifai.org/chimeraverse?build=05)** · Open **Step into Chimeraverse** right at the top of the front screen, press **Diffuse**, type words or drop local pictures into the spinning light space, then jump straight into **Settle It** (or any mode) from inside the world. All Build 04 Settle It controls (`1 run stop flying`, typo hints, confirmed-contact clash queuing) remain intact.
