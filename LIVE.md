@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 08:03 UTC
+
+**In testing** One tap selects a fighter in Settle It. On desktop and in a touch browser at 390 × 844, both sides landed and ran from a short sentence. Switching, handing control back to the computer and refusing a misspelled move also worked. The next checks cover keeping a side through a round change and dropping stale errors. These tests used isolated practice matches. There is no shared player count.
+
+**Off air** The first 80 seconds and a separate 30-second sample passed the station’s flash checks. The final sample, speed, return and 20-minute run are still ahead.
+
 ## December 24, 2026 · 07:57 UTC
 
 **Testing the next update.** The new reader passed 38 of 38 command checks. Each side kept its seat after a change of question in the round test. Four simulated runs landed and moved across solid ground. A correction being typed stays in the box. The old rejected line clears. These are local test results. [Build 03](https://reemifai.org/chimeraverse) is still the public version while the wider playtest runs.
