@@ -59,7 +59,7 @@ Wishes now asks what you expected when you describe the wrong move. We tried the
 
 **07:17 UTC** · A lone capture on e4 was called “in passing” without a pawn move to support it. Now the game’s text names the right square on all 28 en passant paths, and an ordinary capture stays ordinary. We checked the text a screen reader receives.
 
-The older four-game package still turns “stop” into a grab in Settle It. We’re checking the handoff from its words box to the match. A report should reach Wishes, an accepted command should reach the game once, and a rejected command should stay visible for editing.
+**07:29 UTC** · The old four-game download could turn “stop” into a grab. The new local copy sends your words to the Build 03 match once. A rejected move stays ready to edit. A report goes to Wishes. Across both downloads, 293 automated checks passed. We also caught a broken worker in a deliberately damaged copy. Next we need to see “2 walk then pizza” work from the downloaded game’s own menu. You can [report a different result](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml).
 
 ## Reporting a move · December 24, 07:04 UTC
 
