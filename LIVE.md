@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 09:31 UTC
+
+**[Build 04 is playable](https://reemifai.org/chimeraverse?build=04)** · Open **Settle It**, tap **Play side 1** (or type `1`), and try `1 run stop flying` or `1 beem`. Your chosen side stays yours across round changes, a queued move stays alive through confirmed beam, blade, or grapple contact instead of timing out mid-clash, and a misspelling offers a hint without firing the wrong move.
+
+All 42 game files matched anonymously at 09:31 UTC, and all 1,824 website tests passed. Across 20 full fight simulations (normal and run series) and 38 command checks, every run completed with zero misses, including long beam clashes. In live public Chrome at 09:31 UTC, Side 1 landed and ran across solid ground (`Side 1 · 2/2 · Ran across solid ground`) and `beem` stayed editable with `Did you mean "beam"?`. Each match runs locally in your tab; computer opponents are labeled, and spectator or stream counts are unknown. YouTube, X and Kick remain off air. Full source still opens December 25 at midnight Eastern (05:00 UTC).
+
 ## December 24, 2026 · 08:12 UTC
 
 **Staged practice build** A desktop browser put a run in the queue while the fighter finished a strike. The request appeared at frame 177 and the fighter had landed and run by frame 316. We also fixed an earlier move erasing a newer spelling suggestion. Nearby swings need a collision event to count as a blade clash. Phone-width and round-change checks are in progress.
