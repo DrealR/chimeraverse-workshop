@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 15:58 UTC
+
+**[Build 11 is playable](https://reemifai.org/chimeraverse?build=11)** (and linked directly from **[Chimeraverse Home](https://reemifai.org/)**) · **Fast Light World v2 Free POV, Supersonic Boost, Immediate Zoom & Snappy Place Entry** plus explicit homepage asset links:
+- **Step into Chimeraverse (Light World v2):** separated camera and navigation responsiveness from the simulation clock (`Time` slider + compiled Time Lens presence/exposure/Production replay/Catch-up semantics remain 100% intact). Default present orbital motion is alive (`0` drift under reduced motion), wheel/pinch zoom responds immediately (dolly in Free POV without clamping orbital zoom), dragging the canvas or pressing `WASD` / `Space-C` / `Q-E` / PS5 sticks enters **Free POV** (`10 m/s` cruise, **`24 m/s` Boost** via `Shift` / touch hold on `Boost` / PS5 `R2`, bounded within the `20 m` crystal-spiral envelope), `Slow changes` is renamed clearly to **`Auto diffuse`**, and entering another place (`Fight above the city`, `Two players`, `Settle It`) cuts forced warp wait from `~1,100 ms` down to `~160 ms` (`~150–176 ms` instant cut in reduced motion).
+- **Chimeraverse Home (`/`):** switched stylesheet and module script tags from relative `./home.css` / `./home.js` to explicit `/chimeraverse-home/home.css` and `/chimeraverse-home/home.js` (removing `<base href>` so in-page skip links stay on `/` and non-`<base>` HTTP clients never hit 404).
+
+All 67 Build 11 files (including all 25 SHA-256-pinned Light World files) and all homepage bundle files (`/` `434b6f7ce0cca322...`, `home.css`, `home.js`) matched anonymously via SHA-256 at 15:58 UTC, `browser-check.mjs 11 both quick` passed on desktop and phone, and `route-inventory` + Chimeraverse site tests + ESLint passed (`0` failures). Real Chrome measurements across desktop (`1280×800`), phone (`390×844`), and calm phone (`390×844` reduced motion): **`16.67 ms` avg (`60 FPS`)**, **`16.7–16.8 ms` p95**, **`0.1–0.2 ms` local / `13 ms` live public first-input latency**, **`24 m/s` Boost (`6.67 m` in `320 ms` sweeping through the crystal orbs)** with zero distortion of Time Lens (`gapSec: 0`, `presence: 100`), **`337–347 ms` time-to-enter** (`176 ms` in reduced motion), `0` HUD collisions, `0` horizontal overflow, `0` calm flashes, and `0` console/page/4xx errors. YouTube, X, and Kick remain off air. Full MIT source still opens December 25 at midnight Eastern (05:00 UTC).
+
 ## December 24, 2026 · 15:05 UTC
 
 **[Build 10 is playable](https://reemifai.org/chimeraverse?build=10)** (and linked directly from **[Chimeraverse Home](https://reemifai.org/)**) · Five verified systems are now live across all modes:
