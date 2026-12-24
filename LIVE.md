@@ -13,6 +13,12 @@ The fights use bright, moving light. You can [test the rules](README.md) without
 | Workshop | [Nine starter kits](https://github.com/DrealR/chimeraverse-workshop/releases/tag/v0.1.0) are available. New tests found cases the first release missed, including a path between extremely close points. Fixes are being checked. |
 | Full source | Planned for December 25 at midnight Eastern, 05:00 UTC. The browser game can be played before then. |
 
+## Release checks · December 24, 06:53 UTC
+
+The goal is to open the source at the start of Christmas in New York. Five tests caught a clock set eight hours late. After correcting it, all 164 local release checks passed. A rehearsal stayed closed at 04:59:59 UTC and opened once at 05:00:00 UTC on December 25. The real release still needs setup and verification.
+
+Next we’re checking that calling a Chimera by name leaves the rest of your message intact, and that the picture checks reject missing frames. Those changes are under test. You can [report what happened in your game](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml).
+
 ## What did you see?
 
 Tell us which game you played, the button or move you tried and what happened next. A single repeatable move helps. Keep real names, accounts and private messages out of public reports.
