@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:09 UTC
+
+**The new text control completed a sequence in a test match.** The old move picker failed the replay. With the fix, the requested side lands on an intact part of the harbour, walks and changes the other fighter’s form for eight seconds. The first browser check exposed a colour problem with that form. We are fixing the lighting. Unrecognized directions now stay in the field with a hint. The revised local match has one player and a computer rival. Build 01 is still the public version.
+
+The camera can compile the same harbour and two fighters for the station. A low-memory warning has held up the separate recording tests. No broadcast is confirmed.
+
 ## December 24, 2026 · 07:02 UTC
 
 **Settle It picked the wrong move.** We reproduced the problem in Build 01. Typing “down” through the game menu chose a beam. Typing “walk” chose a grab. The menu guessed a move from unfamiliar text and the pretend crowd could overrule it. The correction under way gives the local player control, shows the action being attempted and explains when the game cannot carry it out. The station camera is being fitted separately.
