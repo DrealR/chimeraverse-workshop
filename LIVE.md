@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:17 UTC
+
+**[Play Build 02](https://reemifai.org/chimeraverse?build=02)** · Open Settle It and send `2 walk then pizza`. In a live browser check, Side 2 landed on a pier and walked, then Side 1 turned into a pizza. The form lasts eight game seconds. You can also type a longer direction using the supported actions. An unsupported command stayed in the box with a suggestion. Both the full command and the error were checked on the public site. All 40 browser files matched the tested build.
+
+Each game runs in your browser. Sides are labeled You or Computer. Work continues on getting a match onto the broadcast. The three video outputs are offline at this check.
+
 ## December 24, 2026 · 07:15 UTC
 
 **Testing Build 02.** We replayed a three-step command across 100 matches. Two rounds had already ended. Of 98 active fights, 97 landed, walked on solid ground and changed the opponent’s form. In the remaining fight a damaged building trapped the fighter. The game tells you when that happens. We’re checking the version with visible steps, accurate computer labels and a clear response to unknown instructions before it goes on the site.
