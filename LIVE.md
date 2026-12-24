@@ -35,6 +35,12 @@ Try the [Places example](kits/places/START.md). Put two lights at 45% and 50.2% 
 | Workshop | [Nine starter kits](https://github.com/DrealR/chimeraverse-workshop/releases/tag/v0.1.0) are available. New tests found cases the first release missed, including a tap that picks a farther light if it appears first. Fixes are being checked. |
 | Full source | Planned for December 25 at midnight Eastern, 05:00 UTC. The browser game can be played before then. |
 
+## What the helper hears · December 24, 07:14 UTC
+
+Wishes now asks what you expected when you describe the wrong move. We tried the report in both local packages. A waiting helper saw the title. Only after the player accepted the offer could that helper read the quoted chat. Taking the wish down closed access. The previous downloads stay in place until the browser checks finish.
+
+Next we’re checking what a screen reader would say at the chessboard. A lone capture on e4 was called “in passing” without any pawn move to support that call. We’ll compare an ordinary capture with en passant in both directions.
+
 ## Reporting a move · December 24, 07:04 UTC
 
 **“Chimera, I typed walk but it grabbed.”** In a local Wishes test, the helper took a step. The player was describing a mistake. We're testing whether the helper can keep the report intact, ask what the player expected and leave a plain “walk” to the game. This is separate from the Settle It controls in Build 01.
