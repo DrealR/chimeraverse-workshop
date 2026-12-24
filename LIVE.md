@@ -1,8 +1,14 @@
 # Chimeraverse · Play and follow the build
 
-**[Enter Chimeraverse](https://reemifai.org/)** · **[Play all three modes](https://reemifai.org/chimeraverse)** · [The Arrival](https://reemifai.org/arrival) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
+**[Enter Chimeraverse](https://chimeraverse.org/)** · **[Play all three modes](https://chimeraverse.org/chimeraverse)** · [The Arrival](https://chimeraverse.org/arrival) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
+
+## December 24, 2026 · 18:27 UTC
+
+**Canonical [chimeraverse.org](https://chimeraverse.org/) routing, preserved two-host same-origin storage, honest same-screen label, and Maker Solar System law (`2407d67` / `bacd6f31e7`)** · Visitors only need **[chimeraverse.org](https://chimeraverse.org/)** as the public front door; legacy **[reemifai.org](https://reemifai.org/)** links stay live and unredirected so returning visitors keep same-origin navigation and browser storage untouched. All six mapped temporary `.space` arrival shortcuts now issue reversible `307` redirects directly to their canonical `https://chimeraverse.org/...` destinations (`sparkcity.space`, `framespace.space`, `lightworld.space`, `superatom.space`, `arrivalworld.space`, `settleit.space`), and the front-door two-player link is clearly labeled **`Play with a friend (same screen)`** (with portrait phone grid spacing and screen-reader new-tab notice on the work log).
+
+In the underlying place registry (`places/`), five compiled `#[total]` Rattle laws (`place_state`, `remap_safety`, `observer_altitude`, `origin_guard`, `solar_link`) were verified across **`327,680` pairs** (`31/31` negative-control mutants caught, `AnTT unchecked`), enforcing same-origin preservation, banning silent cross-origin storage migration or disguised third-party links, linking every new maker project into that maker's solar system from day one, and resolving spoken nicknames safely. Live anonymous HTTPS verified `200` on `chimeraverse.org` and `reemifai.org` plus all `6/6` `.space` `307 → https://chimeraverse.org/...` redirects; live muted Chrome verified desktop (`1440×900`, `0` overflow, `0` nav overlaps, `0` errors) and phone (`390×844`) across both `chimeraverse.org` and `reemifai.org` with same-origin navigation and `localStorage` preservation confirmed on each origin. YouTube, X, and Kick remain off air. Full MIT source still opens December 25 at midnight Eastern (`05:00 UTC`).
 
 ## December 24, 2026 · 16:56 UTC
 
