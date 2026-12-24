@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 09:44 UTC
+
+**[Build 05 is playable](https://reemifai.org/chimeraverse?build=05)** · Open **Step into Chimeraverse** right at the top of the front screen, press **Diffuse**, type words or drop local pictures into the spinning light space, then jump straight into **Settle It** (or any mode) from inside the world. All Build 04 Settle It controls (`1 run stop flying`, typo hints, confirmed-contact clash queuing) remain intact.
+
+All 67 game files (including the 25 Light World files and 20 pictures) matched anonymously at 09:44 UTC, and all 1,825 website tests passed. In real Chrome flash checks (including `Diffuse` at `Time = 4` and reduced motion on phone width), measured peak whole-screen luminance change was `0.0183` (desktop) and `0.0289` (phone reduced motion), with pulse locked at 1.6 Hz and silenced under reduced motion or `Time = 0`. In live public Chrome at 09:44 UTC, **Step into Chimeraverse** opened all three parts (`Fight above the city`, `Two players`, `Settle It`), diffused `frost` into `tide-dusk`, and entered Settle It with zero errors. Diffusion is a local stand-in blend; any words or pictures you add stay on your device. YouTube, X and Kick remain off air. Full source still opens December 25 at midnight Eastern (05:00 UTC).
+
 ## December 24, 2026 · 09:31 UTC
 
 **[Build 04 is playable](https://reemifai.org/chimeraverse?build=04)** · Open **Settle It**, tap **Play side 1** (or type `1`), and try `1 run stop flying` or `1 beem`. Your chosen side stays yours across round changes, a queued move stays alive through confirmed beam, blade, or grapple contact instead of timing out mid-clash, and a misspelling offers a hint without firing the wrong move.
