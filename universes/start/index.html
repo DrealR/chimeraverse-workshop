@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Slime</title>
+<style>html,body{margin:0;height:100%;background:#071018;color:#e9fff9;font:600 17px/1.4 system-ui}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}main{position:fixed;left:24px;bottom:22px}h1{margin:0;font-size:34px}p{margin:4px 0 12px}button{font:inherit;padding:10px 18px;border:0;border-radius:22px;background:#e9fff9;color:#071018}main>*:not(button){pointer-events:none}</style>
+<canvas aria-hidden="true"></canvas><main><h1></h1><p aria-live="polite"></p><button>Split the biggest</button></main>
+<script type="module">
+import {split,join,size,total} from './slime.mjs'
+const place=await (await fetch('./place.json')).json(),c=document.querySelector('canvas'),g=c.getContext('2d'),say=document.querySelector('p'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+document.title=document.querySelector('h1').textContent=place.name
+let slimes=[{x:0,y:0,vx:0,vy:0,amount:9000,age:0}],w,h,last=''
+const fit=()=>{const d=Math.min(devicePixelRatio,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,w/2*d,h/2*d)};addEventListener('resize',fit);fit()
+const cut=s=>{if(s)slimes=slimes.flatMap(o=>o===s?split(o):[o])}
+document.querySelector('button').onclick=()=>cut([...slimes].sort((a,b)=>b.amount-a.amount)[0])
+c.onclick=e=>cut(slimes.find(s=>Math.hypot(e.clientX-w/2-s.x,e.clientY-h/2-s.y)<size(s)*1.1))
+const step=()=>{
+  slimes=slimes.map(s=>{const pull=s.age>90?.0009:0,vx=(s.vx-s.x*pull)*.985,vy=(s.vy-s.y*pull+(calm?0:Math.sin(s.age/40+s.amount)*.012))*.985;return {...s,vx,vy,x:s.x+vx,y:s.y+vy,age:s.age+1}})
+  for(let i=0;i<slimes.length;i++)for(let j=i+1;j<slimes.length;j++){const a=slimes[i],b=slimes[j];if(a.age>150&&b.age>150&&Math.hypot(a.x-b.x,a.y-b.y)<(size(a)+size(b))*.6){slimes=[...slimes.filter(s=>s!==a&&s!==b),join(a,b)];return}}
+}
+const draw=()=>{
+  g.clearRect(-w/2,-h/2,w,h);g.globalCompositeOperation='lighter'
+  for(const s of slimes){const r=size(s),wob=calm?0:Math.sin(s.age/18)*.05
+    g.save();g.translate(s.x,s.y);g.scale(1+wob,1-wob)
+    const skin=g.createRadialGradient(0,0,r*.1,0,0,r*1.15);skin.addColorStop(0,'#fff');skin.addColorStop(.14,'#ffe9a8');skin.addColorStop(.3,place.color+'66');skin.addColorStop(.82,place.color+'99');skin.addColorStop(1,place.color+'00')
+    g.fillStyle=skin;g.beginPath();g.arc(0,0,r*1.15,0,7);g.fill();g.restore()}
+  const now=`${slimes.length} slime${slimes.length>1?'s':''}, ${total(slimes)} drops. Click one.`;if(now!==last)say.textContent=last=now
+}
+const run=()=>{step();draw();requestAnimationFrame(run)};run()
+</script></html>

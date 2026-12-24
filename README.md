@@ -10,6 +10,10 @@ That bug was real. The [Pair kit](kits/pair/START.md) shows how we caught it. Th
 
 The browser game has bright, fast-moving effects. You can try every kit below without opening the game.
 
+## Build your own universe
+
+Tell your AI agent: **"Read [AGENTS.md](AGENTS.md) and help me build my universe."** You start with one slime that splits, joins and never loses a drop. Make it a game, a room, a song or a joke. Every version is kept, so anything can be taken back.
+
 ## Try one in a minute
 
 Download [Pair](https://github.com/DrealR/chimeraverse-workshop/releases/download/v0.1.0/pair.zip), unzip it and open a terminal in the folder containing `check.mjs`. With Node 24 or newer, run
