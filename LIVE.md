@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 07:40 UTC
+
+**What the current match understands.** In [Build 03](https://reemifai.org/chimeraverse?build=03), Settle It can miss two instructions spoken together. The round also drops your side when the question changes. We reproduced the parser error. Until it’s fixed, use `1 run` for a landing and a walk, and choose your side again at the next question. A separate running speed isn’t available yet.
+
+The match runs in your browser. A computer plays each unclaimed side. We can’t measure total players or spectators from those labels. The new broadcast camera showed a computer match in a private test. Memory pressure stopped the run after 14 seconds of saved pictures. All three outputs were idle at 07:38 UTC.
+
 ## December 24, 2026 · 07:36 UTC
 
 **One report is enough.** If a move fails in [Settle It](https://reemifai.org/chimeraverse?build=03), tell us what you tried and what happened in [one playtest report](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml). There’s now an optional field for the build or broadcast time. Keep private links and account details out. We’ll use the same report to link the tested fix.
