@@ -4,13 +4,19 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 24, 2026 · 06:53 UTC
+
+**Three games in one place.** The browser build now includes Fight above the city, Two players and Settle It. It passed 46 checks on the pages and their routes. The site build succeeded. A public visit and a check of each game are next. The broadcast is still off.
+
+Try the [Places example](kits/places/START.md). Put two lights at 45% and 50.2% of a 400-pixel-wide room, both halfway down. Tap the exact centre. The first version can choose the light 20 pixels away over the light less than one pixel away. The fix needs to work in both orders.
+
 ## December 24, 2026 · 06:48 UTC
 
 | Where | What you can check |
 | --- | --- |
 | Play | The solo and two-player pages answered at 06:46 UTC. A single entrance for both games and Settle It is in progress. |
 | Broadcast | Off at the last station check. The current game is being prepared for the broadcast. A public picture will be checked separately for each channel. |
-| Workshop | [Nine starter kits](https://github.com/DrealR/chimeraverse-workshop/releases/tag/v0.1.0) are available. New tests found cases the first release missed, including a path between extremely close points. Fixes are being checked. |
+| Workshop | [Nine starter kits](https://github.com/DrealR/chimeraverse-workshop/releases/tag/v0.1.0) are available. New tests found cases the first release missed, including a tap that picks a farther light if it appears first. Fixes are being checked. |
 | Full source | Planned for December 25 at midnight Eastern, 05:00 UTC. The browser game can be played before then. |
 
 ## Release checks · December 24, 06:53 UTC

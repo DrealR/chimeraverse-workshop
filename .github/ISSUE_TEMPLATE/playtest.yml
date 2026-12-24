@@ -13,6 +13,9 @@ body:
       options:
         - Fight above Spark City
         - Two players on one screen
+        - Settle It
+        - Chimeraverse home and accessibility controls
+        - Watching the broadcast
         - Another Chimeraverse game
     validations:
       required: true
