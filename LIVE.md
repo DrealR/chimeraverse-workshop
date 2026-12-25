@@ -1,8 +1,12 @@
 # Chimeraverse · Play and follow the build
 
-**[Enter Chimeraverse](https://chimeraverse.org/)** · **[Play all three modes](https://chimeraverse.org/chimeraverse)** · [The Arrival](https://chimeraverse.org/arrival) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
+**[Enter Chimeraverse](https://chimeraverse.org/)** · **[Play all three modes](https://chimeraverse.org/chimeraverse)** · **[Open source (MIT)](https://github.com/DrealR/chimeraverse)** · **[Build with your own AI](https://github.com/DrealR/chimeraverse-workshop/blob/main/AGENTS.md)** · [The Arrival](https://chimeraverse.org/arrival) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
+
+## December 25, 2026 · 05:02 UTC (Christmas Midnight Eastern)
+
+**[Chimeraverse full source is now open under the MIT License](https://github.com/DrealR/chimeraverse)** (`976636c`, `431/431` files verified on anonymous public clone) · Published at midnight Eastern (`05:02:51 UTC`) as promised, alongside **[Open source: build with your own AI](https://github.com/DrealR/chimeraverse-workshop/blob/main/AGENTS.md)** in this workshop. Both links are live on **[chimeraverse.org](https://chimeraverse.org/)**, **[chimeraverse.org/chimeraverse](https://chimeraverse.org/chimeraverse)**, **[reemifai.org](https://reemifai.org/)**, and **[reemifai.org/chimeraverse](https://reemifai.org/chimeraverse)** (`DrealR/reemy` `890bcd3`, `39/39` site & manifest tests passing, zero private words/keys/paths, `fight/music/` still `404` publicly, YouTube/X/Kick off air).
 
 ## December 25, 2026 · 02:35 UTC
 
