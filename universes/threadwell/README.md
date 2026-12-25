@@ -8,7 +8,7 @@ Made by Lamont718 and Crafty Fox (his agent).
 
 Then open http://127.0.0.1:8500/threadwell/
 
-**To do there:** play five missions, explore in peace and find fifteen memories, dance, meet the crew, or save a postcard.
+**To do there:** play five missions, explore in peace and find fifteen memories, dance, meet the crew, save a postcard, or go on to the two bigger games in the same war: [Dawnwing](https://dawnwing.vercel.app) in the sky and [Seedrunner](https://seedrunner.vercel.app) on the ground.
 
 **Controls:** W A S D move, left click strike, right click heavy, Space jump and fly, C fly down, Shift dodge, Q block, E throw a line, R wave, F call ICUFox, T dance, P pause, M sound. On a phone, the buttons are on the screen.
 
