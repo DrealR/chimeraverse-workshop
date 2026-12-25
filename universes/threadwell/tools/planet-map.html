@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Planet map maker</title>
+<!-- Works out the planet's land and clouds and hands them to tools/planet-map.mjs. Only needed if you change the land. It is slow on purpose: that is why the game ships the finished pictures. -->
+<script type="module">
+import {T} from '../kit.mjs'
+const SOLID = `float hs(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+1.),f.x),f.y),f.z);}
+float f3(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n3(p);p=p*2.03+vec3(3.1,1.7,5.3);a*=.5;}return s/.984;}`
+const gl = new T.WebGLRenderer, small = false, cam = new T.PerspectiveCamera
+  // the land is worked out once, onto a flat map, then wrapped
+  const W = small ? 1024 : 2048, map = new T.WebGLRenderTarget(W, W / 2, {type: T.HalfFloatType, depthBuffer: false, wrapS: T.RepeatWrapping}); { const s = new T.Scene, m = new T.ShaderMaterial({depthTest: false, vertexShader: 'varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `${SOLID}
+varying vec2 q;void main(){float a=(q.x-.5)*6.28318,b=(q.y-.5)*3.14159;vec3 d=vec3(cos(b)*sin(a),sin(b),cos(b)*cos(a));vec3 w=vec3(f3(d*1.6+4.),f3(d*1.6+9.),f3(d*1.6+17.))-.5;
+float c=f3(d*1.55+w*1.5+2.),r=1.-abs(2.*f3(d*4.2+w*2.)-1.),h=c+smoothstep(.5,.66,c)*(r-.55)*.42+(f3(d*15.)-.5)*.07;
+float k=1.-abs(2.*n3(d*13.+w*9.)-1.),k2=1.-abs(2.*n3(d*31.+w*12.)-1.);float cr=max(smoothstep(.93,1.,k),smoothstep(.92,1.,k2)*.6);
+vec3 e=d*2.1+(vec3(f3(d*2.6+31.),f3(d*2.6+41.),f3(d*2.6+51.))-.5)*2.4;e.y*=1.9;gl_FragColor=vec4(h,cr,f3(e+7.),f3(d*7.+60.));}`}); const q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; s.add(q); gl.setRenderTarget(map); gl.render(s, cam); gl.setRenderTarget(null); m.dispose() }
+const f = new Uint16Array(W * W / 2 * 4); gl.readRenderTargetPixels(map, 0, 0, W, W / 2, f); window.done = Array.from({length: 4}, (_, k) => { const o = new Float32Array(W * W / 2); for (let i = 0; i < o.length; i++) o[i] = T.DataUtils.fromHalfFloat(f[i * 4 + k]); return o }); window.size = W
+</script>
