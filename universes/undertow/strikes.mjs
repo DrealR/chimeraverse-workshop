@@ -5,9 +5,9 @@ export const RATE = 44100
 const maker = seed => { let s = seed * 7919 % 2147483647 || 1; for (let i = 0; i < 5; i++) s = s * 16807 % 2147483647; return () => (s = s * 16807 % 2147483647) / 2147483647 }
 const {sin, cos, exp, tanh, PI, min, max, abs, pow, floor} = Math
 // noise through a filter that can move while it plays
-const filt = () => { let lo = 0, bd = 0; return (x, f, q) => { const k = 2 * sin(PI * min(f, 9000) / RATE); let hi = 0; for (let i = 0; i < 2; i++) { hi = x - lo - q * bd; bd += k * .5 * hi; lo += k * .5 * bd } return [lo, bd, hi] } }
+const filt = () => { let lo = 0, bd = 0, was = -1, k = 0; return (x, f, q) => { if (f !== was) { was = f; k = 2 * sin(PI * min(f, 9000) / RATE) } let hi = 0; for (let i = 0; i < 2; i++) { hi = x - lo - q * bd; bd += k * .5 * hi; lo += k * .5 * bd } return [lo, bd, hi] } }
 // one plate: rings at f, dead after d seconds
-const plate = (f, d, g) => { const R = exp(-1 / (d * RATE)), a = 2 * R * cos(2 * PI * f / RATE), b = -R * R, k = g * (1 - R) * sin(2 * PI * f / RATE) * 26; let y1 = 0, y2 = 0; return x => { const y = x * k + a * y1 + b * y2; y2 = y1; y1 = y; return y } }
+const plate = (f, d, g) => { const R = exp(-1 / (d * RATE)), a = 2 * R * cos(2 * PI * f / RATE), b = -R * R, k = g * (1 - R) * sin(2 * PI * f / RATE) * 26; return [k, a, b] }
 const finish = (o, drive, peak = .95) => { let dc = 0, m = 0; for (let i = 0; i < o.length; i++) { const x = tanh(o[i] * drive); dc += (x - dc) * .0016; o[i] = x - dc; m = max(m, abs(o[i])) } const n = o.length, tail = min(n, RATE * .12); for (let i = 0; i < n; i++) o[i] *= peak / m * min(1, i / 24) * min(1, (n - i) / tail); return o }
 // the walls answer: a few late, dull copies, so one hit runs into the next instead of standing alone
 const walls = (o, r, k) => { let lp = 0; for (const [t, g] of [[.029, .34], [.047, .28], [.071, .24], [.113, .2], [.171, .15]]) { const d = floor(t * (.9 + r() * .2) * RATE); lp = 0; for (let i = o.length - 1; i >= d; i--) { lp += (o[i - d] - lp) * .3; o[i] += lp * g * k } } return o }
@@ -19,9 +19,9 @@ const impact = (seed, {len, size, thump, crush, boom, metal, spark, debris, low 
   const rack = Array.from({length: 30}, (_, i) => plate((210 + 4300 * pow((i + r()) / 30, 1.5)) * (1.1 - size * .3), (.0035 + r() * .0055) * (1 + size * .9), (.6 + r() * .8) / (1 + i * .03)))
   // plates do not break all at once: a handful of cracks close together, then stragglers
   const cracks = [0]; for (let i = 0; i < 7 + size * 13; i++) cracks.push(-Math.log(1 - r() * .97) * (.018 + size * .05)); if (debris) for (let i = 0; i < 5 + debris * 26; i++) cracks.push(.12 + pow(r(), 1.5) * len * .75)
-  const at = cracks.sort((x, y) => x - y).map((t, i) => [floor(t * RATE), t < .1 ? .55 + r() * .6 : (.08 + r() * .22) * debris * (1 - t / len)]); let next = 0, push = 0, zap = 0
+  const at = cracks.sort((x, y) => x - y).map((t, i) => [floor(t * RATE), t < .1 ? .55 + r() * .6 : (.08 + r() * .22) * debris * (1 - t / len)]); const N = rack.length, K = new Float64Array(N), A = new Float64Array(N), B = new Float64Array(N), Y1 = new Float64Array(N), Y2 = new Float64Array(N); rack.forEach((p, i) => { [K[i], A[i], B[i]] = p }); let next = 0, push = 0, zap = 0, quiet = 0
   for (let i = 0; i < n; i++) { const t = i / RATE, x = r() * 2 - 1; while (next < at.length && at[next][0] <= i) push += at[next++][1]; push *= .9935
-    const grit = x * push; let m = 0; for (const p of rack) m += p(grit)
+    const grit = x * push; let m = 0; if (push > 1e-5) quiet = 0; else quiet++; if (quiet < 4000) for (let j = 0; j < N; j++) { const v = grit * K[j] + A[j] * Y1[j] + B[j] * Y2[j]; Y2[j] = Y1[j]; Y1[j] = v; m += v }
     let y = (sin(w1 * i) + .7 * sin(w2 * i + .4)) * thump * exp(-t / long) * min(1, t / .0025)
     y += x * thump * .9 * exp(-t / .006)
     y += a(grit, (5200 - size * 1500) * bright, .8)[0] * crush * 2.2 + e(grit, 3000 * bright, .8)[2] * crush * .8 + m * metal * 1.5
