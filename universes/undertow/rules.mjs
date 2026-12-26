@@ -18,6 +18,7 @@ export const MOVES = {
   a1: {long: .46, hit: [.13], next: .24, dmg: 8, arc: [-38, -145, 130, 0], then: 'a2', air: 1},
   a2: {long: .46, hit: [.13], next: .24, dmg: 8, arc: [34, 145, -135, 0], then: 'a3', air: 1},
   a3: {long: .74, hit: [.14, .28, .42], next: .5, dmg: 7, arc: [-88, -150, 90, 2], then: 'a1', air: 1, big: 1},
+  counter: {long: .56, hit: [.17], next: .34, dmg: 44, arc: [-14, -150, 140, 1], then: 'a1', air: 1, big: 1},
   plunge: {long: 9, hit: [], next: 9, dmg: 26, arc: [-90, 60, 60, 0], air: 1, big: 1},
   ram: {long: .5, hit: [.14, .24], next: .3, dmg: 12, arc: [-12, -120, 130, 1], then: 'a2', air: 1, big: 1},
   drill: {long: .92, hit: [.12, .22, .32, .42, .52], next: .7, dmg: 15, arc: [-4, -8, 8, 0], then: 'l1', big: 1},
@@ -62,16 +63,19 @@ export const TANKS = [[-5.6, 2.6, -1.2], [5.6, 2.6, -1.2], [0, 5.6, -4]], tankAt
 export const targets = g => { const out = [], b = g.boss; for (const q of g.foes) out.push({kind: q.kind, q, r: q.kind === 'walker' ? 1.9 : 1, p: q.kind === 'walker' ? V(q.p.x, q.p.y + (q.act === 'kneel' || q.act === 'stuck' ? 1.8 : 3), q.p.z) : q.p}); if (g.phase === 'boss') b.tanks.forEach((hp, i) => hp > 0 && out.push({kind: 'tank', i, r: 2, p: tankAt(g, i)})); if (g.phase === 'final') out.push({kind: 'core', r: 2.6, p: coreAt(g)}); g.mission?.targets(g, out); return out }
 const same = (a, b) => a && b && a.kind === b.kind && a.i === b.i && a.q === b.q, chest = h => V(h.p.x, h.p.y + 1.2, h.p.z)
 
-export const spawn = (g, kind, p, more = {}) => { const hp = HP[kind] * (1 + g.tier * .12), q = {kind, p, v: V(), yaw: Math.atan2(g.hero.p.x - p.x, g.hero.p.z - p.z), pitch: 0, hp, full: hp, act: 'swim', at: 0, id: g.nid++, slot: g.rnd() * 6.283, lift: (g.rnd() - .5) * 9, far: 11 + g.rnd() * 8, lit: 0, legs: 0, roll: 0, wait: 1.5 + g.rnd() * 3, ...more}; if (kind === 'eel') q.trail = Array.from({length: 60}, (_, i) => ({...add(p, V(0, 0, -i * .4))})); g.foes.push(q); return q }
+export const spawn = (g, kind, p, more = {}) => { const hp = HP[kind] * (1 + g.tier * .12), q = {kind, p, v: V(), yaw: Math.atan2(g.hero.p.x - p.x, g.hero.p.z - p.z), pitch: 0, hp, full: hp, act: 'swim', at: 0, id: g.nid++, slot: g.rnd() * 6.283, lift: (g.rnd() - .5) * 9, far: 11 + g.rnd() * 8, lit: 0, legs: 0, roll: 0, wait: 1.5 + g.rnd() * 3, ...more}; if (kind === 'shark' && q.id % 3 === 2) { q.gun = 1; q.far = Math.max(q.far, 15) } if (kind === 'eel') q.trail = Array.from({length: 60}, (_, i) => ({...add(p, V(0, 0, -i * .4))})); g.foes.push(q); return q }
 
 // ---------- getting hit, and hitting ----------
-export const pain = (g, dmg, from, push = 11) => {
+export const pain = (g, dmg, from, push = 11, by = null) => {
   const h = g.hero; if (h.st === 'down' || g.scene || g.phase === 'finish' || g.phase === 'won') return 'no'
-  if (h.st === 'dodge' && h.at < .34) { if (!h.flow) { h.flow = 1.5; h.water = Math.min(100, h.water + 15); say(g, 'flow') } return 'dodged' }
-  if (h.safe > 0) return 'safe'; const d = unit(sub(h.p, from)); h.hp -= dmg * (1 + g.tier * .15); h.hurt = 1; h.safe = 1; h.chain = 0; h.chase = null; h.st = 'hurt'; h.at = 0; h.move = null; h.jet = 0; h.v = V(d.x * push, 5, d.z * push); h.ground = false; say(g, 'pain', {dmg})
+  if (h.st === 'dodge' && h.at < .4) { perfect(g, by); return 'dodged' }
+  if (h.safe > 0) return 'safe'; const d = unit(sub(h.p, from)); h.hp -= dmg * (1 + g.tier * .15) * (g.easy ? .6 : 1.25); h.hurt = 1; h.safe = 1; h.chain = 0; h.chase = null; h.st = 'hurt'; h.at = 0; h.move = null; h.jet = 0; h.v = V(d.x * push, 5, d.z * push); h.ground = false; say(g, 'pain', {dmg})
   if (h.hp <= 0) { h.hp = 0; h.st = 'down'; h.at = 0; g.falls++; g.fox.save = 1; say(g, 'down') } return 'hit'
 }
-export const pop = (g, q) => { const i = g.foes.indexOf(q); if (i < 0) return; g.foes.splice(i, 1); g.broke++; const h = g.hero; h.water = Math.min(100, h.water + 11); h.hp = Math.min(100, h.hp + (q.kind === 'walker' ? 25 : 5)); say(g, 'pop', {p: {...(q.kind === 'walker' ? add(q.p, V(0, 2.6, 0)) : q.p)}, what: q.kind}) }
+// is something about to hit you? the Dash button lights on this, and a dash while it is lit is always a perfect one
+export const threat = g => { const h = g.hero, c = chest(h), near = (p, r) => len(sub(p, c)) < r; for (const q of g.foes) if (!q.gun && !q.hit && (q.act === 'dart' && near(q.p, 17) || q.act === 'coil' && q.at > .5 && near(q.p, 17) || q.act === 'lunge' && near(q.p, 17) || q.act === 'rev' && q.at > .85 && near(q.p, 17))) return {by: q}; const b = g.bolts.find(b => !b.mine && near(b.p, 9)); if (b) return {by: null}; if (g.boss.act === 'dive' && !g.boss.done && g.boss.p && near(g.boss.p, 34)) return {by: null}; return null }
+const perfect = (g, by) => { const h = g.hero; if (h.flow) return; h.flow = 1.5; h.counter = 1.9; h.foe = by; h.safe = Math.max(h.safe, 1.3); h.hp = Math.min(100, h.hp + 8); h.water = Math.min(100, h.water + 15); for (const q of g.foes) if (q !== by && q.act === 'coil') { q.act = 'swim'; q.at = 0; q.wait = 1 + g.rnd() * 1.5 } say(g, 'flow') }
+export const pop = (g, q) => { const i = g.foes.indexOf(q); if (i < 0) return; g.foes.splice(i, 1); g.broke++; const h = g.hero; h.water = Math.min(100, h.water + 11); h.hp = Math.min(100, h.hp + (q.kind === 'walker' ? 20 : g.easy ? 5 : 2)); say(g, 'pop', {p: {...(q.kind === 'walker' ? add(q.p, V(0, 2.6, 0)) : q.p)}, what: q.kind}) }
 export const strike = (g, o, dmg, dir, m = {}) => {
   const h = g.hero, b = g.boss; h.chain++; h.chainT = 2.6; g.best = Math.max(g.best, h.chain); h.water = Math.min(100, h.water + 2.6); let end = false
   if (o.kind === 'tank') { b.tanks[o.i] -= dmg; b.lit = 1; if (b.tanks[o.i] <= 0) { b.tanks[o.i] = 0; end = true; crack(g, o) } }
@@ -86,9 +90,9 @@ export const strike = (g, o, dmg, dir, m = {}) => {
 const crack = (g, o) => { const b = g.boss, left = b.tanks.filter(v => v > 0).length; b.act = 'reel'; b.at = 0; g.bolts = []; say(g, 'tank', {p: {...o.p}, left}); if (left) g.sea.to = left === 2 ? 72 : 54; else { g.phase = 'crash'; g.at = 0; g.rings = []; g.marks = []; for (const q of [...g.foes]) pop(g, q); say(g, 'crash') } }
 const finish = g => { g.phase = 'finish'; g.at = 0; g.bolts = []; g.rings = []; g.marks = []; for (const q of [...g.foes]) pop(g, q); const h = g.hero; Object.assign(h, {st: 'finish', at: 0, move: null, chase: null, auto: 0, from: {...h.p}, safe: 99, jet: 1, ground: false}); g.boss.act = 'dead'; g.boss.at = 0; say(g, 'finish') }
 
-const aim = (g, dir, far) => { const c = chest(g.hero); let best = null, top = -1 / 0; for (const o of targets(g)) { const d = sub(o.p, c), L = len(d); if (L - o.r > far) continue; const s = dot(unit(V(d.x, 0, d.z)), dir) * 5 - L * .55 + (same(o, g.hero.target) ? 1.5 : 0) + (o.q && o.q.id === g.hero.pick ? 40 : 0) + (o.kind === 'tank' ? 3 : 0); if (s > top) { top = s; best = o } } return best }
+export const aim = (g, dir, far) => { const c = chest(g.hero); let best = null, top = -1 / 0; for (const o of targets(g)) { const d = sub(o.p, c), L = len(d); if (L - o.r > far) continue; const s = dot(unit(V(d.x, 0, d.z)), dir) * 5 - L * .55 + (same(o, g.hero.target) ? 1.5 : 0) + (o.q && o.q.id === g.hero.pick ? 40 : 0) + (o.kind === 'tank' ? 3 : 0); if (s > top) { top = s; best = o } } return best }
 const start = (g, name, dir, wet) => {
-  const h = g.hero, m = MOVES[name]; h.st = 'strike'; h.at = 0; h.move = name; h.hits = 0; h.want = null; h.go = null; h.chase = null; h.run = 0; const o = name === 'plunge' || name === 'tide' || name === 'whirl' || name === 'drill' || name === 'storm' ? null : aim(g, dir, wet ? 19 : 13)
+  const h = g.hero, m = MOVES[name]; h.st = 'strike'; h.at = 0; h.move = name; h.hits = 0; h.want = null; h.go = null; h.chase = null; h.run = 0; const o = name === 'plunge' || name === 'tide' || name === 'whirl' || name === 'drill' || name === 'storm' ? null : name === 'counter' && targets(g).find(o => o.q && o.q === h.foe) || aim(g, dir, name === 'counter' ? 40 : wet ? 19 : 13)
   h.target = o; if (o) { const c = chest(h), d = sub(o.p, c), L = len(d), side = unit(d), gap = o.r + 1.4, to = add(o.p, side, -gap); h.yaw = Math.atan2(d.x, d.z); if (L > gap) { h.go = V(to.x, Math.max(0, to.y - 1.2), to.z); if (h.ground && !m.air && Math.abs(h.go.y - h.p.y) < 1.6) h.go.y = h.p.y } } else h.yaw = Math.atan2(dir.x, dir.z)
   if (h.go && Math.abs(h.go.y - h.p.y) > .8) h.ground = false; say(g, 'swing', {name})
 }
@@ -108,15 +112,15 @@ const callStep = (g, dt) => { for (const c of g.calls) { c.t += dt; if (c.t > 1.
 // i = {x, z: where to go; lx, lz: where you look; up, down: held; jump, light, heavy, dodge, tide, fox: just pressed}
 const heroStep = (g, dt, i) => {
   const h = g.hero; let w = Math.min(1, Math.hypot(i.x || 0, i.z || 0)), ask = w > .1 ? unit(V(i.x, 0, i.z)) : null; const look = unit(V(i.lx ?? Math.sin(h.yaw), 0, i.lz ?? Math.cos(h.yaw))), real = wetAt(g, h.p, .6), wet = real || !!g.sky
-  h.at += dt; h.safe = Math.max(0, h.safe - dt); h.hurt = Math.max(0, h.hurt - dt * 2.5); h.flow = Math.max(0, h.flow - dt); h.wait = Math.max(0, (h.wait || 0) - dt); if (h.chain && (h.chainT -= dt) <= 0) h.chain = 0
+  h.at += dt; h.safe = Math.max(0, h.safe - dt); h.hurt = Math.max(0, h.hurt - dt * 2.5); h.flow = Math.max(0, h.flow - dt); h.counter = Math.max(0, (h.counter || 0) - dt); if (i.lx !== undefined) g.face = Math.atan2(look.x, look.z); h.wait = Math.max(0, (h.wait || 0) - dt); if (h.chain && (h.chainT -= dt) <= 0) h.chain = 0
   if (real !== h.wet) { if (h.wet !== undefined && Math.abs(h.v.y) > 3) say(g, real ? 'plungein' : 'burst', {p: {...h.p}, v: Math.abs(h.v.y)}); h.wet = real; if (real) h.ground = false } if (g.sky) h.ground = false
   if (h.st === 'down') { h.v = mul(h.v, Math.exp(-dt * 3)); if (!wet && !h.ground) h.v.y -= 25 * dt; h.p = add(h.p, h.v, dt); if (h.p.y < 0) { h.p.y = 0; h.ground = true } if (h.at > 2.1) { Object.assign(h, {st: 'move', at: 0, hp: 100, safe: 3, water: Math.max(60, h.water), v: V(0, 15, 0), ground: false}); g.fox.save = 0; say(g, 'up') } return }
-  if (i.light) h.want = {k: 'light', t: .34}; else if (i.heavy) h.want = {k: 'heavy', t: .34}; if (h.want && (h.want.t -= dt) <= 0) h.want = null
+  if (i.light) h.want = {k: 'light', t: .34}; else if (i.heavy) h.want = {k: 'heavy', t: .34}; else if (i.hold && !h.want && !h.chase && (h.st === 'move' || h.st === 'strike') && (!ask || aim(g, ask, 19))) h.want = {k: 'light', t: .1}; if (h.want && (h.want.t -= dt) <= 0) h.want = null
   const free = h.st === 'move' || (h.st === 'land' && h.at > .18), M = h.move && MOVES[h.move], cancel = M && h.move !== 'plunge' && h.at > M.hit[M.hit.length - 1]
   // nothing close? the strike carries you to the nearest one
   if (ask) h.chase = null; if (h.chase) { const o = targets(g).find(o => same(o, h.chase)) || targets(g).sort((a, b) => len(sub(a.p, h.p)) - len(sub(b.p, h.p)))[0] || (g.way ? {kind: 'way', r: 3, p: g.way} : null); if (!o) h.chase = null; else if (o.kind === 'way' && len(sub(o.p, h.p)) < 9) h.chase = null; else { h.chase = o; const d = sub(o.p, chest(h)); if (o.kind !== 'way' && len(d) - o.r < (wet ? 17 : 12)) h.want = {k: 'light', t: .3}; else { ask = unit(V(d.x, 0, d.z)); w = 1; h.vy = clamp(d.y * 1.6, -22, 22); if (!wet && d.y > 5) i = {...i, up: 1, jump: h.ground} } } }
   const dir = ask || look
-  if (i.dodge && !h.wait && h.st !== 'hurt' && h.st !== 'dodge' && !(h.move === 'plunge')) { h.st = 'dodge'; h.at = 0; h.move = null; h.wait = .5; const d = ask || mul(look, -1); h.dash = d; if (ask) h.yaw = Math.atan2(d.x, d.z); say(g, 'dodge') }
+  if (i.dodge && !h.wait && (h.st !== 'hurt' || h.at > .16) && h.st !== 'dodge' && !(h.move === 'plunge')) { h.st = 'dodge'; h.at = 0; h.move = null; h.wait = .5; const d = ask || mul(look, -1); h.dash = d; if (ask) h.yaw = Math.atan2(d.x, d.z); say(g, 'dodge'); const T = threat(g); if (T) perfect(g, T.by) }
   if (i.jump && (free || cancel) && !wet) { if (h.ground) { h.v.y = 14; h.ground = false; h.p.y += .02; h.st = 'move'; h.move = null; h.hop = 1; say(g, 'jump') } else if (h.hop) { h.hop = 0; h.v.y = 13; h.st = 'move'; h.move = null; say(g, 'jump', {again: 1}) } }
   h.spinWait = Math.max(0, (h.spinWait || 0) - dt); if (i.whirl && g.whirl && !h.spinWait && h.st !== 'hurt') { h.spinWait = 9; start(g, 'whirl', look, wet) }
   h.boreWait = Math.max(0, (h.boreWait || 0) - dt); if (i.drill && g.drill && !h.boreWait && h.st !== 'hurt') { h.boreWait = 7; const o = aim(g, look, 45) || targets(g).sort((a, b) => len(sub(a.p, h.p)) - len(sub(b.p, h.p)))[0], d = o ? unit(sub(o.p, chest(h))) : look; start(g, 'drill', d, wet); if (h.ground) d.y = d.y > .2 ? d.y : 0; h.bore = unit(d); if (h.bore.y > .2) h.ground = false; h.safe = Math.max(h.safe, 1); say(g, 'bore', {p: chest(h), d: h.bore}) }
@@ -124,7 +128,8 @@ const heroStep = (g, dt, i) => {
   if (i.tide && h.water >= 40 && (free || cancel)) { h.water -= 40; start(g, 'tide', look, wet) }
   if (h.want && (free || (M && h.at > M.next) || h.st === 'dodge' && h.at > .2)) {
     const k = h.want.k, again = M && h.at > M.next ? M.then : null, near = aim(g, dir, wet ? 19 : 13)
-    if (k === 'light' && !near && !ask && !targets(g).length && g.way) { h.st = 'move'; h.move = null; h.want = null; h.chase = {kind: 'way', r: 3, p: g.way} }
+    if (k === 'light' && h.counter > 0 && targets(g).length) { h.counter = 0; start(g, 'counter', dir, wet); say(g, 'counter', {p: chest(h)}) }
+    else if (k === 'light' && !near && !ask && !targets(g).length && g.way) { h.st = 'move'; h.move = null; h.want = null; h.chase = {kind: 'way', r: 3, p: g.way} }
     else if (k === 'light' && !near && !ask && targets(g).length) { h.st = 'move'; h.move = null; h.chase = targets(g).sort((a, b) => (b.q && b.q.id === h.pick) - (a.q && a.q.id === h.pick) || len(sub(a.p, h.p)) - len(sub(b.p, h.p)))[0]; h.want = null; say(g, 'chase') }
     else if (k === 'light') start(g, h.jet > .6 && near ? 'ram' : h.ground ? (again && !MOVES[again].air ? again : 'l1') : again && MOVES[again].air ? again : 'a1', dir, wet)
     else if (h.ground || wet) start(g, 'rise', dir, wet); else { start(g, 'plunge', dir, wet); h.v = V(dir.x * 5, 7, dir.z * 5) }
@@ -135,7 +140,7 @@ const heroStep = (g, dt, i) => {
     if (ask) h.yaw += wrap(Math.atan2(dir.x, dir.z) - h.yaw) * ease(dt, wet ? 8 : 14)
     if (wet) { // open water: no falling, and swimming at something takes you to its depth. keep going and you fold into the jet
       h.run = ask || i.up || i.down ? Math.min(1.2, h.run + dt) : Math.max(0, h.run - dt * 3); const fast = h.run > .4 ? 36 : 21; let vy = ((i.up ? 1 : 0) - (i.down ? 1 : 0)) * 20
-      if (!vy && h.chase) vy = h.vy; else if (!vy && ask) { const o = aim(g, dir, 70); if (o) { const d = sub(o.p, h.p), L = flat(d); if (dot(unit(V(d.x, 0, d.z)), dir) > .5) vy = clamp((d.y - 1.2) * 21 / Math.max(L, 5), -17, 17) } }
+      if (!vy && h.chase) vy = h.vy; else if (!vy && ask) { const o = aim(g, dir, 70); if (o) { const d = sub(o.p, h.p), L = flat(d); if (dot(unit(V(d.x, 0, d.z)), dir) > .5) vy = clamp((d.y - 1.2) * 21 / Math.max(L, 5), -17, 17) } if (i.tilt) vy = -Math.sin(i.tilt) * fast * w * dot(dir, look) }
       const u = ease(dt, 4.5); h.v.x += (dir.x * (ask ? w : 0) * fast - h.v.x) * u; h.v.z += (dir.z * (ask ? w : 0) * fast - h.v.z) * u; h.v.y += (vy - h.v.y) * u; h.fly = len(h.v) > 7
     } else {
       const top = h.st === 'land' ? 2 : 13; h.run = h.ground ? 0 : Math.max(0, h.run - dt * .5); if (h.ground) { const k = ease(dt, 13); h.v.x += (dir.x * (ask ? w : 0) * top - h.v.x) * k; h.v.z += (dir.z * (ask ? w : 0) * top - h.v.z) * k }
@@ -174,9 +179,9 @@ const sharkStep = (g, dt, q) => {
   const h = g.hero, low = g.sky ? DEEP + 2.5 : 1.5, wet = !!g.sky || wetAt(g, q.p, 0), eel = q.kind === 'eel'; q.at += dt; q.lit = Math.max(0, q.lit - dt * 5); q.legs += clamp((wet ? 0 : 1) - q.legs, -dt * 3, dt * 3); q.wait -= dt; let want = null, k = 3
   if (q.act === 'fly') { q.roll += dt * 9; q.v = mul(q.v, Math.exp(-dt * (wet ? 2.2 : .8))); if (!wet) q.v.y -= 24 * dt; if (q.at > .7 && (wet || q.p.y < 1.1)) { q.act = 'swim'; q.at = 0; q.roll = 0 } }
   else { q.roll *= Math.exp(-dt * 6)
-    if (q.act === 'swim') { const a = q.slot + g.t * (wet ? .75 : .4) * (q.id % 2 ? 1 : -1), to = V(h.p.x + Math.sin(a) * q.far, wet ? Math.max(low, h.p.y + 1 + q.lift + Math.sin(g.t * 1.3 + q.id) * 1.5) : 1, h.p.z + Math.cos(a) * q.far); want = sub(to, q.p); const L = len(want); want = mul(unit(want), Math.min(wet ? 22 : 11, L * 2.2)); if (q.wait < 0 && busy(g) < 2 + (g.tier > 1) && L < 9 && h.st !== 'down' && h.safe < .6) { q.act = 'coil'; q.at = 0; q.face = unit(sub(chest(h), q.p)); say(g, 'coil', {p: {...q.p}}) } }
-    else if (q.act === 'coil') { const d = unit(sub(chest(h), q.p)); want = mul(d, -3.5); q.face = d; if (q.at > .75) { q.act = 'dart'; q.at = 0; q.hit = 0; q.v = mul(d, wet ? 32 : 21); if (!wet) q.v.y = Math.max(5, q.v.y); say(g, 'dart', {p: {...q.p}}) } }
-    else if (q.act === 'dart') { if (!wet) q.v.y -= 16 * dt; if (!q.hit && len(sub(chest(h), q.p)) < 1.9) { q.hit = 1; pain(g, eel ? 9 : 6, q.p, 9) } if (q.at > (eel ? 1.1 : .8)) { q.act = 'swim'; q.at = 0; q.wait = 2.6 + g.rnd() * 3 } } }
+    if (q.act === 'swim') { const turn = g.t * (wet ? .75 : .4) * (q.id % 2 ? 1 : -1), a = g.face === undefined ? q.slot + turn : g.face + Math.sin(q.slot + turn) * 1.05, to = V(h.p.x + Math.sin(a) * q.far, wet ? Math.max(low, h.p.y + 1 + q.lift + Math.sin(g.t * 1.3 + q.id) * 1.5) : 1, h.p.z + Math.cos(a) * q.far); want = sub(to, q.p); const L = len(want); want = mul(unit(want), Math.min(wet ? 22 : 11, L * 2.2)); if (q.wait < 0 && busy(g) < (g.easy ? 2 : 3) + (g.tier > 1) && L < 9 && h.st !== 'down' && h.safe < .6) { q.act = 'coil'; q.at = 0; q.face = unit(sub(chest(h), q.p)); say(g, 'coil', {p: {...q.p}}) } }
+    else if (q.act === 'coil') { const d = unit(sub(chest(h), q.p)); want = mul(d, -3.5); q.face = d; if (q.at > .75 && q.gun) { q.act = 'swim'; q.at = 0; q.wait = 2 + g.rnd() * 2; shoot(g, add(q.p, d, 1.6), chest(h), 27) } else if (q.at > .75) { q.act = 'dart'; q.at = 0; q.hit = 0; q.v = mul(d, wet ? 32 : 21); if (!wet) q.v.y = Math.max(5, q.v.y); say(g, 'dart', {p: {...q.p}}) } }
+    else if (q.act === 'dart') { if (!wet) q.v.y -= 16 * dt; else if (!g.easy && !q.hit && q.at < .5) { const d = sub(chest(h), q.p); if (len(d) > 3) q.v = mul(unit(lerp(unit(q.v), unit(d), ease(dt, 5))), 32) } if (!q.hit && len(sub(chest(h), q.p)) < 1.9) { q.hit = 1; pain(g, eel ? 9 : 6, q.p, 9, q) } if (q.at > (eel ? 1.1 : .8)) { q.act = 'swim'; q.at = 0; q.wait = (g.easy ? 2.6 : 1.4) + g.rnd() * (g.easy ? 3 : 2) } } }
   if (want) { const u = ease(dt, k); q.v = lerp(q.v, want, u); if (!wet && q.p.y > 1.2) q.v.y -= 20 * dt }
   for (const o of g.foes) if (o !== q && o.kind === 'shark') { const s = sub(q.p, o.p), m = len(s) || 1; if (m < 2.4) q.p = add(q.p, s, (2.4 - m) / m * .5 * Math.min(1, dt * 9)) }
   q.p = add(q.p, q.v, dt); solid(q.p, 1.1); const y = .95 * (wet ? 1 : 1); if (q.p.y < y) { q.p.y = y; q.v.y = Math.max(0, q.v.y) } if (q.p.y > DEEP - .5 && wet && !g.sky) q.p.y = DEEP - .5
@@ -188,7 +193,7 @@ const walkerStep = (g, dt, q) => {
   if (q.act === 'swim') q.act = 'walk'; if (q.act === 'drop') { q.v.y -= 30 * dt; q.p.y += q.v.y * dt; if (q.p.y <= 0) { q.p.y = 0; q.act = 'walk'; q.at = 0; say(g, 'stomp', {p: {...q.p}}); g.rings.push({p: V(q.p.x, 0, q.p.z), r: 1, max: 9, v: 20, dmg: 0}) } return }
   if (q.act === 'walk') { q.yaw += wrap(Math.atan2(d.x, d.z) - q.yaw) * ease(dt, 2.4); v = L > 9 ? 6 * slow : 0; if (q.wait < 0 && L < 17 && busy(g) < 2 && h.st !== 'down') { q.act = 'rev'; q.at = 0; say(g, 'rev', {p: {...q.p}}) } }
   if (q.act === 'rev') { if (q.at < .8) q.yaw += wrap(Math.atan2(d.x, d.z) - q.yaw) * ease(dt, 6); const s = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)); q.mark = add(q.p, s, 12); g.marks.push({x: q.p.x + s.x * 7, z: q.p.z + s.z * 7, r: 3.4, k: clamp(q.at / 1.15)}); if (q.at > 1.15) { q.act = 'lunge'; q.at = 0; q.hit = 0; say(g, 'lunge', {p: {...q.p}}) } }
-  if (q.act === 'lunge') { v = 27; if (!q.hit && L < 3.4 && h.p.y < 5) { q.hit = 1; pain(g, 12, q.p, 15) } if (q.at > .45) { q.act = 'stuck'; q.at = 0; say(g, 'stuck', {p: add(q.p, V(Math.sin(q.yaw) * 3, .4, Math.cos(q.yaw) * 3))}) } }
+  if (q.act === 'lunge') { v = 27; if (!q.hit && L < 3.4 && h.p.y < 5) { q.hit = 1; pain(g, 12, q.p, 15, q) } if (q.at > .45) { q.act = 'stuck'; q.at = 0; say(g, 'stuck', {p: add(q.p, V(Math.sin(q.yaw) * 3, .4, Math.cos(q.yaw) * 3))}) } }
   if (q.act === 'stuck' && q.at > 2.3 || q.act === 'kneel' && q.at > 3) { q.act = 'walk'; q.at = 0; q.wait = 1.4 + g.rnd() * 1.6 }
   q.go = v; q.p.x += Math.sin(q.yaw) * v * dt; q.p.z += Math.cos(q.yaw) * v * dt; for (const o of g.foes) if (o !== q && o.kind === 'walker') { const s = sub(q.p, o.p), m = flat(s) || 1; if (m < 6) { q.p.x += s.x / m * (6 - m) * dt * 4; q.p.z += s.z / m * (6 - m) * dt * 4 } } solid(q.p, 2); const c = flat(sub(q.p, g.boss.p)); if (c < 15) { q.p.x += (q.p.x - g.boss.p.x) / c * (15 - c); q.p.z += (q.p.z - g.boss.p.z) / c * (15 - c) }
 }
