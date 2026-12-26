@@ -34,6 +34,11 @@ export const pad = (lane, him) => { const f = [196, 233, 294, 349][lane] * (him 
 export const chime = i => { const f = [262, 311, 392, 466, 587][i]; tone(f, f, 1.5, .3, {type: 'triangle', wet: .9}); tone(f * 2.01, f * 2, .8, .08, {wet: .9}) }
 export const vent2 = () => hiss(500, 1800, 1.4, .3, {a: .3, wet: .6})
 export const whale = () => { tone(110, 240, 1.7, .4, {a: .5, wet: 1}); tone(220, 130, 2.2, .3, {a: .4, wait: 1.5, wet: 1}); tone(330, 480, 1.4, .1, {a: .4, wait: .4, wet: 1}) }
+// a ring of fast water, a bomb, and Surge
+export const hoop = n => { hiss(260 + n * 40, 1700 + n * 160, .5, .7, {a: .12, q: .8, wet: .5}); hiss(120, 520, .5, .5, {type: 'lowpass', a: .1, wet: .3}); play('sweep', .4, .8 + n * .05, .2) }
+export const toss = () => { play('clash', .6, .72, .15); play('sweep', .45, .7, .1) }, blast = () => { if (!c || c.currentTime - lastBlast < .07) return; lastBlast = c.currentTime; duck(.55); play('wreck', 1.1, .7, .35); hiss(1400, 55, 1.3, 1, {type: 'lowpass', a: .008, wet: .6}); tone(72, 22, .9, 1.1, {wet: .4}) }
+export const surge = () => { duck(.4); play('sweep', .9, .5, .4); hiss(160, 3400, .7, .9, {a: .4, wet: .6}); hiss(700, 60, 1.4, 1, {type: 'lowpass', a: .02, wait: .42, wet: .6}); tone(58, 34, 1.3, .9, {a: .3, wet: .4}) }, charged = () => { hiss(180, 1200, .9, .5, {a: .6, q: .7, wet: .7}); tone(52, 78, .9, .35, {a: .5, wet: .4}) }
+let lastBlast = 0
 export const thunder = far => { hiss(160, 40, 2.8, far ? .55 : 1, {type: 'lowpass', a: .06, wait: far ? .5 : 0, wet: .9}); if (!far) hiss(3000, 200, .3, .5) }
 export const finish = () => { tone(55, 220, 1.1, .5, {type: 'sawtooth', cut: 700, a: .7, wet: .8}); hiss(200, 4000, 1.1, .4, {a: .8}) }, split = () => { tone(3000, 40, .7, .6, {type: 'sawtooth', cut: 5000, wet: .8}); hiss(9000, 200, 3.2, 1.1, {type: 'lowpass', wet: .8, wait: .1}); tone(60, 20, 2.4, 1.2, {wet: .6, wait: .1}); [146.8, 220, 293.7, 440, 587.3].forEach((k, i) => tone(k, k, 5.5, .1, {type: 'triangle', a: .6, wait: 1.1 + i * .16, wet: .9})) }, lost = () => { tone(150, 32, 2.2, .6, {type: 'sawtooth', cut: 500, wet: .8}); hiss(700, 60, 2, .5, {type: 'lowpass'}) }
 

@@ -14,7 +14,7 @@ Then open http://127.0.0.1:8500/undertow/
 
 **Controls:** pick touch or mouse, keys or controller, or one button. On keys: arrows or W A S D move, Space up, C down, and the letter for each move is on its button. One button plays the whole planet. Stop is always on the screen, and so is Softer (less shake, flash and noise).
 
-**Files:** `play.mjs` starts everything. `rules.mjs` is the fight with no drawing in it. `gate.mjs`, `well.mjs` and `sky.mjs` are the three gates, also with no drawing. `raid.mjs` is the daily attack. `foes.mjs`, `gyre.mjs`, `borer.mjs`, `stormwing.mjs` and `raider.mjs` are what they look like. `show.mjs` flies the jet on the first screen.
+**Files:** `play.mjs` starts everything. `rules.mjs` is the fight with no drawing in it. `gate.mjs`, `well.mjs` and `sky.mjs` are the three gates, also with no drawing. `raid.mjs` is the daily attack. `wonders.mjs` draws the whales, bombs, rings and Surge. `foes.mjs`, `gyre.mjs`, `borer.mjs`, `stormwing.mjs` and `raider.mjs` are what they look like. `show.mjs` flies the jet on the first screen.
 
 **Check the rules:** `node --test universes/undertow/*.test.mjs`
 
