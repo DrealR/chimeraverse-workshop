@@ -66,7 +66,7 @@ export const makeHero = (scene, look = YOURS) => {
   }
   const dir = (f, tilt, out) => { const c = Math.cos(f), s = Math.sin(f); return out.set(s * Math.cos(tilt), s * Math.sin(tilt), c) }
   const C = V(0, 0, 0), q1 = new T.Quaternion, q2 = new T.Quaternion, eu = new T.Euler, el = V(0, 0, 0), sh = V(0, 0, 0), hd = V(0, 0, 0), kn = V(0, 0, 0), hipv = V(0, 0, 0), ft = V(0, 0, 0), pole = V(0, 0, 0), fwd = V(0, 0, 1)
-  const api = {g, P, rig, tipA: V(0, 0, 0), tipB: V(0, 0, 0), halo, bright, swing: 0,
+  const api = {g, P, rig, tipA: V(0, 0, 0), tipB: V(0, 0, 0), halo, bright, blade: (deep, lit) => { bright.uniforms.deep.value.set(deep); bright.uniforms.lit.value.set(lit); halo.color.set(lit) }, swing: 0,
     step: (h, dt, t, wind, look) => {
       const v = Math.hypot(h.v.x, h.v.z), m = h.st === 'strike' || (h.st === 'cling' && h.move) ? MOVES[h.move] : null, s = Math.sin, name = h.st + (h.move || ''); if (name !== was) { was = name; api.new = 1 }
       let rate = 13, fast = false; flip = 0; spin = 0; up = 0; slide = 0; api.swing = 0
