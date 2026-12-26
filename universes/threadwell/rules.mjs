@@ -50,8 +50,12 @@ export const PLACE = [
   {edge: 62, top: 46, low: 4, sky: 1, pads: []},
   {edge: 38, top: 19, pads: [{x: 19, z: 9, r: 4.4, y: 6}, {x: -20, z: 8, r: 4.8, y: 8.5}, {x: 1, z: -23, r: 5, y: 7}]},
   {edge: 26, top: 24, pads: []},
-  {edge: 58, top: 26, pads: []}
+  {edge: 58, top: 26, pads: []},
+  {edge: 51, top: 12, pads: []} // the town: no mission here
 ]
+// places to stand that are only there when you explore: islands in the sky, and decks
+export const WIDE = [58, 122, 38, 26, 72, 51] // how far you can go when you explore
+export const MORE = [[{x: -38, z: -22, r: 3.6, y: 18.4}], [{x: 22, z: -20, r: 7, y: 24.5}, {x: -30, z: 8, r: 8, y: 34.5}, {x: 6, z: 34, r: 6.5, y: 11.5}, {x: -8, z: -34, r: 9, y: 18}, {x: 40, z: 16, r: 6, y: 20}], [], [{x: -14, z: 6, r: 3.2, y: 11.5}, {x: 4, z: -16, r: 3, y: 18.5}], [{x: 26, z: 6, r: 4.4, y: 10.5}, {x: 0, z: -34, r: 5, y: 17.5}], []]
 const LANE = [[-14, 15], [12, 27], [-4, 19], [18, 32]]
 export const podAt = (q, k) => V(q.p.x + (k - 1) * 5.4 * q.dir, q.p.y - 2.9, q.p.z)
 export const floorAt = (g, p) => { let y = 0; for (const o of g.pads) if (p.y >= o.y - 1.2 && Math.hypot(p.x - o.x, p.z - o.z) < o.r) y = Math.max(y, o.y); return y }
@@ -81,7 +85,7 @@ export const targets = g => {
 }
 export const newFight = (seed = 1, mission = 4, up = {}) => {
   let r = seed * 7919 % 2147483647 || 1; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647
-  const g = {t: 0, clock: 0, phase: 'fight', rnd, events: [], rings: [], bolts: [], tides: [], leeches: [], stage: 1, best: 0, mission, up, plan: MISSIONS[mission], max: up.plate ? 140 : 100, fuel: up.burn ? 4.4 : 2.4, sky: !!PLACE[mission].sky, edge: PLACE[mission].edge, top: PLACE[mission].top, low: PLACE[mission].low || 0, pads: PLACE[mission].pads, wave: 0, rest: 1.2, wells: null, lostHaul: 0, sent: 0, popped: 0, rockets: [], nid: 0, wind: !!up.wind,
+  const g = {t: 0, clock: 0, phase: 'fight', rnd, events: [], rings: [], bolts: [], tides: [], leeches: [], stage: 1, best: 0, mission, up, plan: MISSIONS[mission] || {explore: 1, parked: 1}, max: up.plate ? 140 : 100, fuel: up.burn ? 4.4 : 2.4, sky: !!PLACE[mission].sky, edge: PLACE[mission].edge, top: PLACE[mission].top, low: PLACE[mission].low || 0, pads: PLACE[mission].pads, wave: 0, rest: 1.2, wells: null, lostHaul: 0, sent: 0, popped: 0, rockets: [], nid: 0, wind: !!up.wind,
     hero: {p: V(0, 0, 27), v: V(), yaw: Math.PI, hp: up.plate ? 140 : 100, water: up.tank ? 75 : 30, st: 'move', at: 0, move: null, hits: 0, ground: true, air: 1.8, safe: 2, hurt: 0, flow: 0, guard: 0, chain: 0, chainT: 0, want: null, target: null, line: null, taken: 0},
     titan: {p: V(0, TITAN.stand, 0), yaw: 0, pitch: 0, roll: 0, act: 'walk', at: 0, wait: 2.4, last: '', seals: [1, 1, 1, 1].map(() => TITAN.seal), core: TITAN.core, open: 0, feet: [], tip: V(0, 5, 9), leg: 0, hit: 0, hurt: V(), v: V()},
     fox: {x: 26, y: 0, z: 26, yaw: 0, v: 0, a: .8, wait: 0, ram: null}}
@@ -181,7 +185,7 @@ const heroStep = (g, dt, i) => {
   }
   if (h.st !== 'cling') h.hold = Math.max(0, (h.hold || 0) - dt * 2)
   if (h.st !== 'cling') h.p = add(h.p, h.v, dt); if (h.p.y > g.top) { h.p.y = Math.max(g.top, h.p.y - 30 * dt); h.v.y = Math.min(0, h.v.y) }
-  if (g.sky) { h.ground = false; h.air = g.fuel; if (h.p.y < g.low && h.hp > 0) h.v.y = Math.max(h.v.y, (g.low - h.p.y) * 4) } else { const y = floorAt(g, h.p); if (!h.ground && h.v.y <= 0 && h.p.y <= y) land(g, y); if (h.ground) { if (h.p.y > y + .7) { h.ground = false; h.v.y = 0; h.hop = 1 } else { h.p.y = y; h.air = Math.min(g.fuel, h.air + dt * 3) } } else if (h.p.y > y + .1 && h.st === 'guard') h.st = 'move'; wall(g, h.p) }
+  if (g.sky) { h.ground = false; h.air = g.fuel; if (h.p.y < g.low && h.hp > 0) h.v.y = Math.max(h.v.y, (g.low - h.p.y) * 4); if (g.plan.explore) { const y = floorAt(g, h.p); if (y && h.p.y < y) { h.p.y = y; h.v.y = Math.max(0, h.v.y) } } } else { const y = floorAt(g, h.p); if (!h.ground && h.v.y <= 0 && h.p.y <= y) land(g, y); if (h.ground) { if (h.p.y > y + .7) { h.ground = false; h.v.y = 0; h.hop = 1 } else { h.p.y = y; h.air = Math.min(g.fuel, h.air + dt * 3) } } else if (h.p.y > y + .1 && h.st === 'guard') h.st = 'move'; wall(g, h.p) }
   if (!t.gone && h.st !== 'cling' && h.st !== 'line') { const b = turn(t, V(0, 0, 0)), d = sub(add(h.p, V(0, 1, 0)), b), R = t.open ? 3.3 : 4.2, L = len(d); if (L < R) { const n = L > .01 ? unit(d) : V(0, 0, 1); h.p = add(h.p, V(n.x, h.ground ? 0 : n.y, n.z), Math.min(R - L, 18 * dt)); h.p.y = Math.max(0, h.p.y) } }
   const far = flat(h.p); if (far > g.edge) { h.p.x *= g.edge / far; h.p.z *= g.edge / far }
 }
@@ -297,6 +301,6 @@ export const step = (g, dt, i) => { if (g.plan.hold || g.plan.waves || g.plan.we
   for (const w of g.tides) { w.t += dt; w.p = add(w.p, w.d, 52 * dt); for (const o of targets(g)) { const id = o.kind + (o.i ?? '') + '/' + (o.q?.id ?? ''); if (!w.hit.includes(id) && len(sub(o.p, w.p)) < o.r + 3.2) { w.hit.push(id); strike(g, o, 38, w.d, {big: 1, up: 9}) } } } g.tides = g.tides.filter(w => w.t < 1.1)
 }
 // the same places with nobody to fight
-export const newWalk = place => { const g = newFight(7, place); g.leeches = []; g.well = null; g.plan = {explore: 1, well: place === 0 || place === 2, parked: place === 2}; if (!g.titan.gone) { g.titan.gone = 1; g.titan.p.y = -400; for (const f of g.titan.feet) f.p.y = -400; g.titan.tip.y = -400 } return g }
+export const newWalk = place => { const g = newFight(7, place); g.pads = [...g.pads, ...MORE[place]]; g.edge = WIDE[place]; g.leeches = []; g.well = null; g.plan = {explore: 1, well: place === 0 || place === 2, parked: place === 2 || place === 5}; if (!g.titan.gone) { g.titan.gone = 1; g.titan.p.y = -400; for (const f of g.titan.feet) f.p.y = -400; g.titan.tip.y = -400 } return g }
 const PAR = [75, 80, 95, 80, 120]
 export const rank = g => { const s = g.hero.taken * 1.1 + Math.max(0, g.clock - PAR[g.mission]) * .35 - Math.min(40, g.best * .6) + g.lostHaul * 40 + (g.well ? (100 - g.well.hp) * .6 : 0); return s < 20 ? 'S' : s < 60 ? 'A' : s < 110 ? 'B' : 'C' }

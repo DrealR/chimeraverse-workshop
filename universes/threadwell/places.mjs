@@ -1,6 +1,7 @@
 // The other four places: above the clouds, the deep cave, the storm tower, and the last of the sea.
 import {T, loft, at, join, drum, metal, rnd, fbm, clock, table, NOISE} from './kit.mjs'
 import {PLACE} from './rules.mjs'
+import {makeStreet} from './street.mjs'
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), o = new T.Object3D, C = (r, g, b) => new T.Color(r, g, b)
 // light, sky and air for each mission
 export const LOOK = [
@@ -8,7 +9,8 @@ export const LOOK = [
   {sun: [-.5, .3, -.81], ray: ['#ffd8a4', 4.4], amb: ['#a9c8ff', '#e6ab88', 1.25], haze: '#c08a78', fog: .0034, c0: C(.60, .34, .29), c1: C(1.6, .85, .42), c2: C(.045, .13, .34), k0: C(.30, .25, .32), k1: C(1.2, .72, .48), cover: .13, cold: C(1.1, 1.5, 2.2), env: 1.05, dust: [.9, .8, .8], zap: 0, spots: [['#ff9a50', 0, 0, 5, 0], ['#5fd8ff', 0, 0, 5, 0]]},
   {sun: [.12, .96, .24], ray: ['#b9ecff', 2.5], amb: ['#3f5a86', '#1c1430', .8], haze: '#0a1526', fog: .0145, c0: C(.02, .045, .09), c1: C(.04, .16, .3), c2: C(.02, .05, .12), k0: C(.02, .04, .08), k1: C(.03, .1, .2), cover: 2, cold: C(.45, 1.2, 1.7), env: .8, dust: [.16, .22, .34], zap: 0, spots: [['#26c4ff', 24, 7, -22, 1500], ['#9a5bff', -27, 6, 15, 1500]]},
   {sun: [.42, .5, -.75], ray: ['#9db8ff', 2.3], amb: ['#5570b8', '#33283a', 1.1], haze: '#161e36', fog: .0062, c0: C(.07, .09, .17), c1: C(.17, .22, .4), c2: C(.012, .016, .04), k0: C(.02, .026, .05), k1: C(.18, .26, .52), cover: -.08, cold: C(1.1, 1.5, 2.6), env: 1.1, dust: [.3, .36, .46], zap: 2.4, rain: .9, spots: [['#ff5a30', 20, 9, 20, 420], ['#ff5a30', -20, 9, -20, 420]]},
-  {sun: [-.7, .2, -.69], ray: ['#ffb694', 3.6], amb: ['#a3b8ec', '#6d5a74', 1], haze: '#9a7785', fog: .0062, c0: C(.52, .33, .38), c1: C(1.3, .62, .4), c2: C(.08, .12, .27), k0: C(.12, .10, .17), k1: C(1.35, .6, .52), cover: .05, cold: C(1, 1.5, 2.3), env: 1.05, dust: [.55, .66, .74], zap: .4, spots: [['#ff9a50', 0, 0, 5, 0], ['#5fd8ff', 0, 0, 5, 0]]}
+  {sun: [-.7, .2, -.69], ray: ['#ffb694', 3.6], amb: ['#a3b8ec', '#6d5a74', 1], haze: '#9a7785', fog: .0062, c0: C(.52, .33, .38), c1: C(1.3, .62, .4), c2: C(.08, .12, .27), k0: C(.12, .10, .17), k1: C(1.35, .6, .52), cover: .05, cold: C(1, 1.5, 2.3), env: 1.05, dust: [.55, .66, .74], zap: .4, spots: [['#ff9a50', 0, 0, 5, 0], ['#5fd8ff', 0, 0, 5, 0]]},
+  {sun: [-.5, .34, .62], ray: ['#ffb98c', 2.4], amb: ['#8fa6dc', '#7a5648', 1.05], haze: '#6a5468', fog: .0075, c0: C(.44, .27, .32), c1: C(1.2, .56, .36), c2: C(.045, .085, .22), k0: C(.09, .08, .15), k1: C(1.1, .5, .48), cover: .06, cold: C(.9, 1.3, 2.2), env: .95, dust: [.5, .4, .34], zap: 0, spots: [['#ff62c4', 0, 4.6, -36, 230], ['#ffe0b0', 12, 3.4, 2, 30]]}
 ]
 const puffs = (n, make, dark, lit, alpha = .8) => { // soft clouds that always face you
   const m = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({uniforms: {table, clock, dark: {value: dark}, lit: {value: lit}}, transparent: true, depthWrite: false, vertexShader: 'varying vec2 q;varying float k,far;void main(){q=uv;k=instanceMatrix[3][0]*.137+instanceMatrix[3][2]*.071;vec4 c=modelViewMatrix*vec4(instanceMatrix[3].xyz,1.);c.xy+=position.xy*vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));far=smoothstep(5.,30.,-c.z);gl_Position=projectionMatrix*c;}', fragmentShader: `${NOISE}\nuniform float clock;uniform vec3 dark,lit;varying vec2 q;varying float k,far;void main(){vec2 c=q-.5;float f=fb(q*3.2+k+clock*.015),r=length(c*vec2(1.,1.15))*2.;float a=smoothstep(1.,.25,r+(f-.5)*1.1);float l=smoothstep(.1,.95,q.y*.75+f*.55-c.x*.35);gl_FragColor=vec4(mix(dark,lit,l*l),a*far*${alpha.toFixed(2)});}`}), n)
@@ -18,7 +20,7 @@ const windows = (warm = 1) => new T.ShaderMaterial({uniforms: {table, clock, haz
 export const pillar = (p, mat, trim) => { const g = new T.Group, h = p.y + 1, geo = new T.CylinderGeometry(p.r * .97, p.r * 1.22, h, 11, 5), a = geo.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) < h / 2 - .1) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), k = 1 + (fbm(Math.atan2(z, x) * 1.3 + p.x, y * .35 + p.z) - .5) * .34; a.setX(i, x * k); a.setZ(i, z * k) } geo.computeVertexNormals(); geo.translate(0, p.y - h / 2, 0); const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m); if (trim) g.add(trim(p)); g.position.set(p.x, 0, p.z); return g }
 
 export const makePlaces = (scene, small, tex) => {
-  const all = [0, 1, 2, 3, 4].map(() => { const g = new T.Group; g.visible = false; scene.add(g); return g })
+  const all = [0, 1, 2, 3, 4, 5].map(() => { const g = new T.Group; g.visible = false; scene.add(g); return g })
   // ---------- 0: stacks of stone on the dry floor ----------
   { const m = new T.MeshStandardMaterial({color: '#6d5444', roughness: .95, flatShading: true}); for (const p of PLACE[0].pads) all[0].add(pillar(p, m)) }
   // ---------- 1: above the clouds ----------
@@ -46,8 +48,8 @@ export const makePlaces = (scene, small, tex) => {
   const street = new T.Mesh(new T.CircleGeometry(420, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({color: '#1a2340', fog: false})); street.position.y = -148; all[3].add(street, puffs(small ? 16 : 34, () => { const a = rnd() * 6.283, r = 50 + rnd() * 190; return [Math.cos(a) * r, -62 + rnd() * 34, Math.sin(a) * r, 70 + rnd() * 60, 26 + rnd() * 18] }, C(.03, .045, .09), C(.13, .18, .32), .6))
   // ---------- 4: the last of the sea ----------
   tex.ripple.repeat.set(1, 1); const swell = tex.ripple.clone(); swell.repeat.set(30, 30); swell.needsUpdate = true; const sea = new T.Mesh(new T.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new T.MeshPhysicalMaterial({color: '#1d5568', roughness: .24, metalness: 0, specularIntensity: .42, normalMap: swell, normalScale: new T.Vector2(.42, .42), envMapIntensity: 1})); sea.position.y = .015; sea.receiveShadow = true; all[4].add(sea)
-  let broke = false
-  return {all, crack: () => { if (broke) return; broke = true; strip.visible = false; for (const t of tiles) { t.wait = t.r * .022 + rnd() * .35; t.v = 0 } }, mend: () => { broke = false; strip.visible = true; for (const t of tiles) { t.m.position.set(t.x, 0, t.z); t.m.rotation.set(0, 0, 0); t.m.visible = true } }, step: (dt, t) => {
+  const town = makeStreet(all[5], small); let broke = false
+  return {all, street: town, crack: () => { if (broke) return; broke = true; strip.visible = false; for (const t of tiles) { t.wait = t.r * .022 + rnd() * .35; t.v = 0 } }, mend: () => { broke = false; strip.visible = true; for (const t of tiles) { t.m.position.set(t.x, 0, t.z); t.m.rotation.set(0, 0, 0); t.m.visible = true } }, step: (dt, t) => {
     swell.offset.set(t * .006, t * .011); motes.rotation.y = t * .012; motes.position.y = Math.sin(t * .3) * .8; lamps.visible = t % 1.6 < 1; wisps.position.x = (t * 9) % 60 - 30
     if (broke) for (const q of tiles) { if ((q.wait -= dt) > 0) { q.m.position.y = Math.random() * .12; continue } if (q.m.position.y < -120) { q.m.visible = false; continue } q.v = q.v ? q.v - 26 * dt : 5; q.m.position.y += q.v * dt; q.m.rotation.x += q.s.x * dt * 4; q.m.rotation.y += q.s.y * dt * 3; q.m.rotation.z += q.s.z * dt * 4 }
   }}

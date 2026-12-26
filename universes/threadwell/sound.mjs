@@ -27,5 +27,10 @@ export const parry = () => { for (const k of [880, 1318, 1975, 2637]) tone(k, k 
 // for dancing: the robot's own footfall, and a plain drum beat if you turn it on
 export const thud = (big, wait) => { tone(big ? 95 : 130, 45, .13, big ? .34 : .2, {wait}); hiss(900, 160, .08, .2, {type: 'lowpass', wait}) }
 export const drums = (n, wait) => { const k = n % 16; if ([0, 3, 6, 10].includes(k)) { tone(130, 42, .3, .95, {wait, wet: .05}); hiss(1800, 300, .03, .25, {wait, wet: 0}) } if (k === 4 || k === 12) { hiss(2600, 1300, .16, .6, {wait, q: .7, wet: .25}); tone(210, 150, .1, .3, {wait}) } if (k % 2 === 0) hiss(8500, 7000, k === 14 ? .16 : .035, .13, {type: 'highpass', wait, wet: .03}) }
+export const pad = (lane, him) => { const f = [196, 233, 294, 349][lane] * (him ? .5 : 1); tone(f, f * .99, .22, him ? .3 : .26, {type: him ? 'sawtooth' : 'triangle', cut: him ? 900 : 0, wet: .3}) }
+// the five stones in the cave, low to high
+export const chime = i => { const f = [262, 311, 392, 466, 587][i]; tone(f, f, 1.5, .3, {type: 'triangle', wet: .9}); tone(f * 2.01, f * 2, .8, .08, {wet: .9}) }
+export const vent2 = () => hiss(500, 1800, 1.4, .3, {a: .3, wet: .6})
+export const whale = () => { tone(110, 240, 1.7, .4, {a: .5, wet: 1}); tone(220, 130, 2.2, .3, {a: .4, wait: 1.5, wet: 1}); tone(330, 480, 1.4, .1, {a: .4, wait: .4, wet: 1}) }
 export const thunder = far => { hiss(160, 40, 2.8, far ? .55 : 1, {type: 'lowpass', a: .06, wait: far ? .5 : 0, wet: .9}); if (!far) hiss(3000, 200, .3, .5) }
 export const finish = () => { tone(55, 220, 1.1, .5, {type: 'sawtooth', cut: 700, a: .7, wet: .8}); hiss(200, 4000, 1.1, .4, {a: .8}) }, split = () => { tone(3000, 40, .7, .6, {type: 'sawtooth', cut: 5000, wet: .8}); hiss(9000, 200, 3.2, 1.1, {type: 'lowpass', wet: .8, wait: .1}); tone(60, 20, 2.4, 1.2, {wet: .6, wait: .1}); [146.8, 220, 293.7, 440, 587.3].forEach((k, i) => tone(k, k, 5.5, .1, {type: 'triangle', a: .6, wait: 1.1 + i * .16, wet: .9})) }, lost = () => { tone(150, 32, 2.2, .6, {type: 'sawtooth', cut: 500, wet: .8}); hiss(700, 60, 2, .5, {type: 'lowpass'}) }

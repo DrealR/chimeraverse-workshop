@@ -71,7 +71,7 @@ export const makeHero = (scene, look = YOURS) => {
       const v = Math.hypot(h.v.x, h.v.z), m = h.st === 'strike' || (h.st === 'cling' && h.move) ? MOVES[h.move] : null, s = Math.sin, name = h.st + (h.move || ''); if (name !== was) { was = name; api.new = 1 }
       let rate = 13, fast = false; flip = 0; spin = 0; up = 0; slide = 0; api.swing = 0
       Object.assign(G, {hy: .97, px: 0, pz: 0, pit: .05, rol: 0, yaw: -.35, cp: .06 + s(t * 1.7) * .012, cy: .2, cr: 0, hp: 0, hyaw: .15, tip: 0, two: 0, le: 0, re: 0}); D.hand.set(-.36, .86 + s(t * 1.7) * .01, .16); D.bl.set(-.25, -.42, -.85); D.lh.set(.36, .95, .16); D.lf.set(.17, .1, .26); D.rf.set(-.2, .1, -.22)
-      sword.visible = !h.dance
+      sword.visible = !h.dance && !h.calm
       if (h.dance) { ({flip, spin, up, slide} = pose(h.dance, G, D)); rate = h.dance.m === 2 ? 34 : 24
       } else if (m && h.move !== 'plunge') {
         const w = swing(m, h.at), q = w.f, side = Math.cos(w.tilt), up = s(w.tilt); fast = h.at > .03; api.swing = w.k > 0 && w.k < 1 ? 1 : w.over < .3 && w.k >= 1 ? .4 : 0; api.big = m.big; const low = m.big ? .13 : .07
