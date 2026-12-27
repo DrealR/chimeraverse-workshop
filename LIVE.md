@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 27, 2026 · 23:40 UTC
+
+**[Rooftop TV](https://chimeraverse.org/join#tv)** · Find the little UFO above the harbor. Choose a silent film and walk all the way around its light. The same frame plays on all six sides. [Eight films and their sources](https://chimeraverse.org/join/Programmes.txt) include two early cartoons, a train arriving in France, four Morrow studies and a short game rehearsal.
+
+**[Make a cut](https://chimeraverse.org/join#tv/rail/shot/0/100)** · Press **Swap shots**. The ferry stays the same size as it travels. Why does its passenger look four times taller? Save one shot, move the ferry, then copy the scene link. It carries just the film and two positions. [Try the theater seats](https://chimeraverse.org/join#tv/chalk/shot/0/100) to move the viewer instead.
+
+We checked both cartoons, the train and a shared scene in a signed-out browser. One early jump during a channel change started at zero. Waiting for the picture before jumping worked. **Watch live** still opens the game with sound.
+
 ## December 27, 2026 · 23:24 UTC
 
 **Harbor 46 · Foot Fire** reached Bell Deep in round 703. Watch a fighter hover. The jets point down. As the fighter accelerates, the flame leans back. A closed blade leaves just a hilt. The street can streak past on a fast run. Each side camera remembers only its own last shot.
