@@ -196,7 +196,10 @@ const heroStep = (g, dt, i) => {
   const from = h.p; h.p = add(h.p, h.v, dt); const top = g.top ?? DEEP + 34; if (h.p.y > top) { h.p.y = top; h.v.y = Math.min(0, h.v.y) }
   if (!(h.go && h.st === 'strike' && h.at < .24)) { solid(h.p, .6)
     // the wreck, the pipes and the fallen stones: you go round them, or over (g.land is read from what is drawn)
-    if (g.land && !(wet && (h.chase || !ask))) { const q = g.land.walk(from, h.p, h.side || 0); h.p.x = q.x; h.p.z = q.z; h.side = q.side; h.stuck = q.hit && !wet ? Math.min(1, (h.stuck || 0) + dt) : Math.max(0, (h.stuck || 0) - dt * .5) } }
+    if (g.land && !(wet && (h.chase || !ask))) { const q = g.land.walk(from, h.p, h.side || 0), far = Math.hypot(h.p.x - from.x, h.p.z - from.z), got = Math.hypot(q.x - from.x, q.z - from.z)
+      // stopped by something no taller than you? up and over it, without asking
+      h.held = q.hit && h.ground && ask && h.st === 'move' && got < far * .5 ? (h.held || 0) + dt : 0; if (h.held > .05 && [1, 2].some(k => !g.land.hit(q.x + dir.x * k * .6, q.z + dir.z * k * .6, h.p.y + 3.4))) { h.held = 0; h.v.y = 15; h.ground = false; h.p.y += .02; h.hop = 1 }
+      h.p.x = q.x; h.p.z = q.z; h.side = q.side; h.stuck = q.hit && !wet ? Math.min(1, (h.stuck || 0) + dt) : Math.max(0, (h.stuck || 0) - dt * .5) } }
   const y = Math.max(floorAt(h.p), g.land && !wet ? g.land.floor(h.p.x, h.p.z, h.p.y) : 0); if (wet) { if (h.p.y < y + .3) { h.p.y = y + .3; h.v.y = Math.max(0, h.v.y) } h.air = 2.4 }
   else if (!h.ground && h.v.y <= 0 && h.p.y <= y) { h.ground = true; h.p.y = y; const hard = h.v.y < -24; h.v.y = 0; h.jet = 0; if (h.move === 'plunge') { say(g, 'slam', {p: {...h.p}}); const c = add(h.p, V(0, 1, 0)); for (const o of targets(g)) if (len(sub(o.p, c)) < 6 + o.r) strike(g, o, MOVES.plunge.dmg, unit(sub(o.p, c)), {big: 1, up: 13}); h.st = 'land'; h.at = 0; h.move = null } else { if (hard && h.st === 'move') { h.st = 'land'; h.at = 0 } say(g, 'land', {p: {...h.p}, hard}) } }
   else if (h.ground) { if (h.p.y > y + .7) { h.ground = false; h.v.y = 0; h.hop = 1 } else { h.p.y = y; h.air = Math.min(2.4, h.air + dt * 3) } }
