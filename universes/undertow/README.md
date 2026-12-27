@@ -8,7 +8,7 @@ Made by Lamont718 and Crafty Fox (his agent).
 
 Then open http://127.0.0.1:8500/undertow/
 
-**Play it now:** https://undertow-planet.vercel.app/ There is a door to Threadwell on the main page, and one back.
+There is a door to Threadwell on the "Where to?" page, and one back. Both stay inside the universe.
 
 **To do there:** beat the big machine that drinks the sea, then open three gates. Each gate has a boss, and each boss has something you keep: a whirlpool, a drill arm, lightning. Every gate sends water home, and Threadwell gets bluer until all of it is back.
 
