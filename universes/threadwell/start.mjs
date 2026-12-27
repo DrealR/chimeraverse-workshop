@@ -3,7 +3,7 @@ import {NAMES} from './explore.mjs'
 import {QUESTS} from './quests.mjs'
 import {ICONS} from './icons.mjs'
 import {PIC} from './pictures.mjs'
-import {how, touch, calm, askHow, askOne, dropWay, setSoft, handsStep, onChange, first as rescan, words as label} from './hands.mjs'
+import {how, touch, calm, askHow, askOne, dropWay, wake as wakeLight, setSoft, handsStep, onChange, first as rescan, words as label} from './hands.mjs'
 import {planFor, dayOf} from './today.mjs'
 export {touch, calm}
 import {T} from './kit.mjs'
@@ -49,7 +49,7 @@ addEventListener('keydown', e => { if (e.code !== 'Escape' || !view.hub) return;
 const softWord = () => { $('#softer').innerHTML = label('soft', 'Softer'); $('#softer').setAttribute('aria-pressed', how.soft) }; $('#softer').onclick = () => { setSoft(!how.soft); if (!view.hub && $('#stop').hidden) canvas.focus() }; onChange(softWord); softWord(); snd.soften(how.soft)
 const oneWord = () => { $('#one').innerHTML = label('one', how.way === 'one' ? 'Turn off' : 'One button'); $('#one').setAttribute('aria-pressed', how.way === 'one') }; $('#one').onclick = () => { if (how.way === 'one') dropWay(); else askOne() }; onChange(oneWord); oneWord()
 // a switch or a lone key on the first screen: ask, with the light moving, just as before
-addEventListener('keydown', e => { if (how.guess && view.hub && !going && ['Space', 'Enter'].includes(e.code) && $('#how').hidden && !['BUTTON', 'A'].includes(document.activeElement?.tagName)) { e.preventDefault(); askHow() } })
+addEventListener('keydown', e => { if (how.guess && view.hub && !going && ['Space', 'Enter'].includes(e.code) && $('#how').hidden && !['BUTTON', 'A'].includes(document.activeElement?.tagName)) { e.preventDefault(); askHow(); wakeLight() } })
 const soundWord = () => { $('#mute').innerHTML = label(snd.isOn() ? 'sound' : 'quiet', snd.isOn() ? 'Sound' : 'Quiet'); $('#mute').setAttribute('aria-pressed', snd.isOn()) }, flip = () => { snd.mute(); soundWord(); if (!view.hub) canvas.focus() }; $('#mute').onclick = flip; soundWord(); addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) flip() })
 addEventListener('focus', () => snd.here(!document.hidden)); addEventListener('blur', () => snd.here(false)); document.addEventListener('visibilitychange', () => snd.here(!document.hidden)); addEventListener('pointerdown', () => snd.here(true))
 

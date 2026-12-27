@@ -16,11 +16,12 @@ export const words = (pic, text) => `${PIC[pic] || ''}<span>${text}</span>`
 const SCREENS = ['#how', '#stop', '#card', '#tale', '#brief', '#end', '#look', '#crew', '#dance', '#title'], seen = b => !b.disabled && !b.closest('[hidden]') && b.getClientRects().length > 0 && getComputedStyle(b).visibility !== 'hidden'
 export const world = {ring: () => null, pick: () => false, back: () => {}, any: () => {}} // the game fills these in
 const page = () => { const s = SCREENS.map($).find(s => s && !s.hidden); return s ? [...s.querySelectorAll('button,a[href]')].filter(seen) : null }
+export const wake = () => { resting = false; moved = 0; first() }
 export const ring = () => { const asked = !$('#how').hidden, own = asked ? null : world.ring(), L = own || page() || []; return [...L, ...(own || asked || $('#pause').hidden || !$('#stop').hidden ? [] : [$('#pause')]), ...(own ? [] : [$('#softer')])].filter(seen) }
-// `resting`: a mouse is in use, so the light goes away and nothing moves by itself. The next key, tap or switch brings it back
-let lit = null, at = 0, k = -1, resting = false; const on = () => one() || !$('#how').hidden && how.guess
+// `resting`: nothing moves by itself. The light only comes out when somebody presses their switch, and goes away when a mouse is used
+let lit = null, at = 0, k = -1, resting = true; const on = () => one() || !$('#how').hidden && how.guess
 const light = e => { if (e === lit) return; lit?.classList.remove('lit'); lit = e; e?.classList.add('lit'); if (e && !world.ring()) e.scrollIntoView?.({block: 'nearest'}) }
-export const choose = () => { world.any(); if (resting) { resting = false; moved = 0; return first() } const e = lit; if (!e) return; if (world.pick(e)) return; light(null); k = -1; at = 9; e.click() }
+export const choose = () => { world.any(); if (resting) return wake(); const e = lit; if (!e) return; if (world.pick(e)) return; light(null); k = -1; at = 9; e.click() }
 export const scan = dt => { if (!on() || resting) return light(null); const L = ring(); at += dt; if (!L.length) return light(null); const i = L.indexOf(lit); if (i < 0) { k = Math.min(Math.max(k, 0), L.length - 1); if (!lit) k = 0; at = 0 } else if (at > how.pace) { k = (i + 1) % L.length; at = 0 } else k = i; light(L[k]) }
 export const first = () => { light(null); k = -1; at = 9 }
 // in this mode every key and every touch is the same one button. Escape always stops. Stop, Softer and the settings can still be pressed by a helper.
