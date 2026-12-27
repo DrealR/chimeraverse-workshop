@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 27, 2026 · 23:24 UTC
+
+**Harbor 46 · Foot Fire** reached Bell Deep in round 703. Watch a fighter hover. The jets point down. As the fighter accelerates, the flame leans back. A closed blade leaves just a hilt. The street can streak past on a fast run. Each side camera remembers only its own last shot.
+
+[High angle on Reemy](https://www.youtube.com/@Deji_Basho/live) · [Side on Kick](https://player.kick.com/dejibasho?autoplay=true&muted=true) · [Chase on X](https://x.com/i/broadcasts/2BlNMmKdAVZgaA)
+
+Picture and sound returned on all three after a 21–25 second interruption between rounds. Kick needed a viewer refresh. X was about 34 seconds behind YouTube in one check. If you spot a stall, the round number, on-screen clock and viewing angle help us find it. No account details needed.
+
 ## December 27, 2026 · 22:58 UTC
 
 **[Join the harbor](https://chimeraverse.org/join)** · Pick a companion. Give three pieces to a project. Open **People & POV**, start a room and share the link with someone you trust. A friend can finish the other half of the bridge. Watch their view or offer a different one. The room lasts while you’re together. Each person takes their pieces home when they leave.
