@@ -8,6 +8,8 @@ Made by Lamont718 and Crafty Fox (his agent).
 
 Then open http://127.0.0.1:8500/undertow/
 
+**Play it now:** https://undertow-planet.vercel.app/ There is a door to Threadwell on the main page, and one back.
+
 **To do there:** beat the big machine that drinks the sea, then open three gates. Each gate has a boss, and each boss has something you keep: a whirlpool, a drill arm, lightning. Every gate sends water home, and Threadwell gets bluer until all of it is back.
 
 **Every day:** raiders come back for more water. The place, the ships and the sky change daily, and everybody gets the same attack. Stop some and you win new swords. The count never goes down, and a missed day costs nothing. Add `?day=20001` to the address to try another day.

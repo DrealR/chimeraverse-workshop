@@ -35,6 +35,8 @@ export const hub = {show: (fresh_) => { view.hub = true; $('#one').hidden = fals
 let going = false; const veil = $('#veil'), wait = ms => new Promise(r => setTimeout(r, ms))
 export const go = async (site, then, what = 'place') => { if (going) return; going = true; snd.wake(); planet.dive(site); $('#title').classList.add('off'); $('#pins').hidden = true; if (!calm) await wait(850); veil.style.opacity = 1; if (!view.game) { view.waiting = what; $('#landing').hidden = false; document.body.classList.add('landing') } const api = await game; view.waiting = null; await view.late(what === 'town'); document.body.classList.remove('landing'); await wait(calm ? 60 : 330); $('#landing').hidden = true; hub.hide(); $('#title').classList.remove('off'); then(api); going = false; await wait(120); veil.style.opacity = 0 }
 $('#go').onclick = () => { snd.wake(); roaming = false; lists(); pageTo('missions'); $('#list').children[Math.min(4, kept.done)].focus() }; $('#back').onclick = () => { pageTo('home'); $(roaming ? '#roam' : '#go').focus() }
+// the planet next door is its own game, with a door back here
+$('#under').onclick = () => { location.href = 'https://undertow-planet.vercel.app/' }
 $('#town').onclick = () => go(0, a => a.town(), 'town'); $('#today').onclick = () => go(planFor(dayOf()).place, a => a.today()); $('#howto').onclick = () => askHow(() => $('#howto').focus({focusVisible: false})); $('#roam').onclick = () => { snd.wake(); roaming = true; lists(); pageTo('missions'); $('#list').firstChild.focus() }; $('#dances').onclick = () => go(3, a => a.dance(3)); $('#meet').onclick = () => go(2, a => a.crew(0))
 // a picture of the planet as you have made it
 $('#send').onclick = async () => {
