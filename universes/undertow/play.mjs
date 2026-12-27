@@ -169,7 +169,7 @@ const won = () => { if (kind === 'raid') return wonRaid(); if (kind === 'gate') 
 for (const [pic, word, w] of [['touch', 'Touch or mouse', 'touch'], ['keys', 'Keys or controller', 'keys'], ['one', 'One button', 'one']]) button(pic, word, () => { way = w; keep.set('way', w); snd.wake(); ask2() }, $('#how'))
 const ask2 = () => { $('#how').hidden = true; places(); $('#where').hidden = false; text($('#start .low p'), 'Where to?'); litEl?.classList.remove('lit'); litEl = null; lit = -1; litAt = pace; if (way === 'keys') $('#where button').focus() }, toMain = () => { toStart(); ask2() }
 const ask1 = () => { $('#how').hidden = false; $('#where').hidden = true; text($('#start .low p'), 'How do you play?') }
-const toWell = () => { location.href = 'https://threadwell-planet.vercel.app/' }
+const toWell = () => { location.href = '../threadwell/' }
 const places = () => { $('#where').replaceChildren(); const L = [['drill', 'Big machine', 'sea'], ['whirl', 'First gate', 'gate'], ['bore', 'Second gate', 'gate2'], ['bolt', 'Third gate', 'gate3']], D = ['day', "Today's attack", 'raid']; wins || opened() || raids ? L.unshift(D) : L.push(D); for (const [pic, word, k] of L) { const e = button(pic, word, () => begin(way, k), $('#where')); if (k === 'raid') { e.id = 'daily'; e.classList.toggle('new', !fought()) } if ({sea: wins, gate: gates, gate2: gates2, gate3: gates3, raid: fought()}[k]) { e.insertAdjacentHTML('beforeend', PIC.done); e.lastElementChild.classList.add('tick'); e.setAttribute('aria-label', word + ', done') } } button('touch', 'Change how I play', ask1, $('#where')).id = 'swap'; button('home', 'Go to Threadwell', toWell, $('#where')).id = 'well' }
 
 // ---------- flying the jet while you choose ----------
