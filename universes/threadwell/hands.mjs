@@ -16,7 +16,7 @@ export const words = (pic, text) => `${PIC[pic] || ''}<span>${text}</span>`
 const SCREENS = ['#how', '#stop', '#card', '#tale', '#brief', '#end', '#look', '#crew', '#dance', '#title'], seen = b => !b.disabled && !b.closest('[hidden]') && b.getClientRects().length > 0 && getComputedStyle(b).visibility !== 'hidden'
 export const world = {ring: () => null, pick: () => false, back: () => {}, any: () => {}} // the game fills these in
 const page = () => { const s = SCREENS.map($).find(s => s && !s.hidden); return s ? [...s.querySelectorAll('button,a[href]')].filter(seen) : null }
-export const wake = () => { resting = false; moved = 0; first() }
+export const wake = () => { resting = mousing = false; moved = 0; first() }
 export const ring = () => { const asked = !$('#how').hidden, own = asked ? null : world.ring(), L = own || page() || []; return [...L, ...(own || asked || $('#pause').hidden || !$('#stop').hidden ? [] : [$('#pause')]), ...(own ? [] : [$('#softer')])].filter(seen) }
 // `resting`: nothing moves by itself. The light only comes out when somebody presses their switch, and goes away when a mouse is used
 let lit = null, at = 0, k = -1, resting = true; const on = () => one() || !$('#how').hidden && how.guess
@@ -26,10 +26,10 @@ export const scan = dt => { if (!on() || resting) return light(null); const L = 
 export const first = () => { light(null); k = -1; at = 9 }
 // in this mode every key and every touch is the same one button. Escape always stops. Stop, Softer and the settings can still be pressed by a helper.
 addEventListener('keydown', e => { if (!on() || e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return; if (e.code === 'Escape') return; if (!one() && !['Space', 'Enter'].includes(e.code)) return; if (!one() && document.activeElement?.tagName === 'BUTTON') return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) choose() }, true)
-const free = e => e.target.closest?.('#side,#stop button,#how button,#card a'); let ate = 0, moved = 0, aimed = false
+const free = e => e.target.closest?.('#side,#stop button,#how button,#card a'); let ate = 0, moved = 0, aimed = false, mousing = false
 // a mouse that was moved onto a button means that button. A switch never moves the mouse, so it still picks whatever is lit
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { moved += Math.abs(e.movementX) + Math.abs(e.movementY); if (moved > 12 && on() && !resting) { resting = true; light(null) } } }, true)
-addEventListener('pointerdown', e => { aimed = e.pointerType === 'mouse' && moved > 12 && !!e.target.closest?.('button,a[href]'); moved = 0; if (!on() || aimed || free(e) || !one() && e.target.closest?.('button')) return; e.preventDefault(); e.stopImmediatePropagation(); ate = performance.now(); choose() }, true)
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { moved += Math.abs(e.movementX) + Math.abs(e.movementY); if (moved > 12) mousing = true; if (moved > 12 && on() && !resting) { resting = true; light(null) } } }, true)
+addEventListener('pointerdown', e => { aimed = e.pointerType === 'mouse' && mousing && !!e.target.closest?.('button,a[href]'); moved = 0; if (!on() || aimed || free(e) || !one() && e.target.closest?.('button')) return; e.preventDefault(); e.stopImmediatePropagation(); ate = performance.now(); choose() }, true)
 addEventListener('click', e => { if (one() && e.isTrusted && e.detail > 0 && !aimed && !free(e)) { e.preventDefault(); e.stopImmediatePropagation() } }, true)
 
 // ---------- a controller ----------

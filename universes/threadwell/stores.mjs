@@ -33,11 +33,13 @@ export const STORES = [
     {real: 'mule', q: 'This is the real car from the game. What is it called?', a: ['The Mule', 'The Comet', 'Gary'], fact: 'The Mule, and this is the very same model you drive.'},
     {real: 'stand', q: 'This is the Mule again. What did it just do?', a: ['Stood up into a fighting machine', 'Ran out of gas', 'Went to sleep'], fact: 'It stood up. One button folds the car into a robot, and you fight to bring the water back.'},
     {real: 'seedCabinet', q: 'How many drivers can play together?', a: ['Up to four', 'Just one', 'A hundred'], fact: 'Up to four. Race, fight or take a mission as a team.'}]},
-  {id: 'way', tell: ['Calm games made for autistic kids.', 'No timers, no losing, and no reading needed.', 'You choose how it looks, sounds and moves.'], roof: 'globes', name: 'YOUR WAY', full: 'Your Way', addr: '', wall: '#8fb8c9', room: '#c9a7e0', ink: '#ffffff', back: '#4a6f96', side: -1, z: -25, about: 'Four calm games made for autistic kids.', things: [
+  {id: 'way', tell: ['Calm games made for autistic kids.', 'No timers, no losing, and no reading needed.', 'You choose how it looks, sounds and moves.'], roof: 'globes', name: 'YOUR WAY', full: 'Your Way', addr: 'your-way-games.vercel.app', wall: '#8fb8c9', room: '#c9a7e0', ink: '#ffffff', back: '#4a6f96', side: -1, z: -25, about: 'Four calm games made for autistic kids.', things: [
     {real: 'galaxy', q: 'What will you never find in these games?', a: ['A timer', 'A planet', 'A train'], fact: 'A timer. There is no losing either, and no reading needed.'},
     {real: 'trainWorld', q: 'In My Favorite Thing, what do you build a world for?', a: ['Your train', 'A king', 'A robot'], fact: 'Your train. Whatever you add, it stays yours.'},
     {real: 'ocean', q: 'Who decides how fast it goes?', a: ['You do', 'The clock', 'The computer'], fact: 'You do. Slower, faster, one button, pictures only. You set it once and every game remembers.'}]}
 ]
+// where each store's button goes. Some places have an age on the door, and the button asks first
+export const siteOf = s => ({url: 'https://' + s.addr, name: s.full.split(':')[0], age: s.id === 'yodm' ? 18 : 0}), CHESS = {url: 'https://www.roblox.com/games/71785562604107', name: 'Beyond Chess on Roblox', age: 16}
 // a moving piece stands in front of every store, beside the door
 export const toyAt = s => ({x: s.side * 11.2, z: s.z + (s.wide ? 5.1 : 3.9)})
 export const THINGS = STORES.flatMap(s => s.things.map((t, i) => ({s, t, i}))), FRONT = 14, ROOM = 4.6, DEEP = 9.3, SHELF = [-3, 0, 3]
