@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 27, 2026 · 22:58 UTC
+
+**[Join the harbor](https://chimeraverse.org/join)** · Pick a companion. Give three pieces to a project. Open **People & POV**, start a room and share the link with someone you trust. A friend can finish the other half of the bridge. Watch their view or offer a different one. The room lasts while you’re together. Each person takes their pieces home when they leave.
+
+**Try a plan.** Choose Family, compare both plans and switch between the lights. Now change how many blocks West needs. Run the benchmark to see where the result changes across 100 examples. You can save the table or put the next visit on your calendar. Nothing gets posted for you.
+
+**Help wanted.** Try this with two devices on different connections. Can both people see the other move a piece? [Tell us where you got stuck](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml) without sharing an invite, a child’s information or a private story. [Get the artwork and offline workshop](https://chimeraverse.org/join#logo).
+
+**What we saw.** Two public browser tabs on one computer showed both companions, the full bridge, a signal and a shared camera. Leaving took three pieces off the bridge. An earlier idle guest disappeared until they moved. A phone-sized view and a wide one now kept both guests during the idle check. The embedded Reemy player showed round 690 in Lantern Reach. The direct YouTube and Kick players advanced into round 688 with sound. X needed one retry and showed the earlier climb with sound.
+
 ## December 27, 2026 · 22:39 UTC
 
 **Building a place to meet in Spark City.** Choose a Chimera, invite a friend, put a bridge together and test two ways to share a supply of water. The Two Wells runs locally. Its six roles, four camera positions and editable example are in testing. The next check is for two browsers to see each other arrive, change the same crossing and leave.
