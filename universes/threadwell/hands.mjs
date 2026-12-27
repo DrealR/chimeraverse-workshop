@@ -17,16 +17,17 @@ const SCREENS = ['#how', '#stop', '#card', '#tale', '#brief', '#end', '#look', '
 export const world = {ring: () => null, pick: () => false, back: () => {}, any: () => {}} // the game fills these in
 const page = () => { const s = SCREENS.map($).find(s => s && !s.hidden); return s ? [...s.querySelectorAll('button,a[href]')].filter(seen) : null }
 export const ring = () => { const asked = !$('#how').hidden, own = asked ? null : world.ring(), L = own || page() || []; return [...L, ...(own || asked || $('#pause').hidden || !$('#stop').hidden ? [] : [$('#pause')]), ...(own ? [] : [$('#softer')])].filter(seen) }
-let lit = null, at = 0, k = -1; const on = () => one() || !$('#how').hidden && how.guess
+// `resting`: a mouse is in use, so the light goes away and nothing moves by itself. The next key, tap or switch brings it back
+let lit = null, at = 0, k = -1, resting = false; const on = () => one() || !$('#how').hidden && how.guess
 const light = e => { if (e === lit) return; lit?.classList.remove('lit'); lit = e; e?.classList.add('lit'); if (e && !world.ring()) e.scrollIntoView?.({block: 'nearest'}) }
-export const choose = () => { world.any(); const e = lit; if (!e) return; if (world.pick(e)) return; light(null); k = -1; at = 9; e.click() }
-export const scan = dt => { if (!on()) return light(null); const L = ring(); at += dt; if (!L.length) return light(null); const i = L.indexOf(lit); if (i < 0) { k = Math.min(Math.max(k, 0), L.length - 1); if (!lit) k = 0; at = 0 } else if (at > how.pace) { k = (i + 1) % L.length; at = 0 } else k = i; light(L[k]) }
+export const choose = () => { world.any(); if (resting) { resting = false; moved = 0; return first() } const e = lit; if (!e) return; if (world.pick(e)) return; light(null); k = -1; at = 9; e.click() }
+export const scan = dt => { if (!on() || resting) return light(null); const L = ring(); at += dt; if (!L.length) return light(null); const i = L.indexOf(lit); if (i < 0) { k = Math.min(Math.max(k, 0), L.length - 1); if (!lit) k = 0; at = 0 } else if (at > how.pace) { k = (i + 1) % L.length; at = 0 } else k = i; light(L[k]) }
 export const first = () => { light(null); k = -1; at = 9 }
 // in this mode every key and every touch is the same one button. Escape always stops. Stop, Softer and the settings can still be pressed by a helper.
 addEventListener('keydown', e => { if (!on() || e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return; if (e.code === 'Escape') return; if (!one() && !['Space', 'Enter'].includes(e.code)) return; if (!one() && document.activeElement?.tagName === 'BUTTON') return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) choose() }, true)
 const free = e => e.target.closest?.('#side,#stop button,#how button,#card a'); let ate = 0, moved = 0, aimed = false
 // a mouse that was moved onto a button means that button. A switch never moves the mouse, so it still picks whatever is lit
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') moved += Math.abs(e.movementX) + Math.abs(e.movementY) }, true)
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { moved += Math.abs(e.movementX) + Math.abs(e.movementY); if (moved > 12 && on() && !resting) { resting = true; light(null) } } }, true)
 addEventListener('pointerdown', e => { aimed = e.pointerType === 'mouse' && moved > 12 && !!e.target.closest?.('button,a[href]'); moved = 0; if (!on() || aimed || free(e) || !one() && e.target.closest?.('button')) return; e.preventDefault(); e.stopImmediatePropagation(); ate = performance.now(); choose() }, true)
 addEventListener('click', e => { if (one() && e.isTrusted && e.detail > 0 && !aimed && !free(e)) { e.preventDefault(); e.stopImmediatePropagation() } }, true)
 
