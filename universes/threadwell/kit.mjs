@@ -1,9 +1,10 @@
 // Shared tools for making things: shapes pulled through cross sections, worn metal, living water.
+import {noiseFrom} from './mud.mjs'
 import * as T from './vendor/three.module.min.js'
 export {T}
 let seed = 11; export const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647
-const N = 128, dots = new Float32Array(N * N).map(() => rnd())
-export const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), t = (a, b) => dots[(a & 127) + (b & 127) * N]; return (t(i, j) * (1 - u) + t(i + 1, j) * u) * (1 - v) + (t(i, j + 1) * (1 - u) + t(i + 1, j + 1) * u) * v }
+const N = 128; export const dots = new Float32Array(N * N).map(() => rnd())
+export const noise = noiseFrom(dots)
 export const fbm = (x, y) => noise(x, y) * .5 + noise(x * 2.03 + 7, y * 2.03 + 3) * .27 + noise(x * 4.1 + 1, y * 4.1 + 9) * .15 + noise(x * 8.3, y * 8.3) * .08
 const tex = new T.DataTexture(new Uint8Array(N * N).map((_, i) => dots[i] * 255), N, N, T.RedFormat); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.minFilter = tex.magFilter = T.LinearFilter; tex.needsUpdate = true
 // where the warrior is on screen, so iron in the way can thin out: x, y, distance, wide-or-tall
