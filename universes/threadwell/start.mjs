@@ -16,8 +16,12 @@ const $ = s => document.querySelector(s)
 export const canvas = $('canvas'), small = touch || innerWidth < 700
 export const gl = new T.WebGLRenderer({canvas, antialias: false, powerPreference: 'high-performance'}); gl.toneMapping = T.NoToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.info.autoReset = false
 export const lens = makeLens(gl, small), planet = await makePlanet(gl, small); planet.calm = calm
-export const view = {dpr: Math.min(devicePixelRatio || 1, small ? 1.25 : 1.15), hub: true, game: null, after: [], fit: () => { const w = innerWidth, h = innerHeight, d = view.dpr; gl.setPixelRatio(d); gl.setSize(w, h, false); lens.size(Math.round(w * d), Math.round(h * d)); planet.fit(w, h, d); for (const f of view.after) f(w / h) }}
+export const view = {dpr: Math.min(devicePixelRatio || 1, small ? 1.25 : 1.15), hub: true, game: null, after: [], paint: null, fit: () => { const w = innerWidth, h = innerHeight, d = view.dpr; if (!w || !h) return; gl.setPixelRatio(d); gl.setSize(w, h, false); lens.size(Math.round(w * d), Math.round(h * d)); planet.fit(w, h, d); for (const f of view.after) f(w / h); view.paint?.() }}
 addEventListener('resize', view.fit); view.fit()
+// a new size wipes the picture, so it is painted again right away and never sits there black, even in a window at the back
+new ResizeObserver(() => { if (Math.abs(canvas.width - innerWidth * view.dpr) > 2 || Math.abs(canvas.height - innerHeight * view.dpr) > 2) view.fit() }).observe(canvas); document.addEventListener('visibilitychange', () => document.hidden || view.paint?.()); addEventListener('pageshow', view.fit)
+// two fingers never zoom the page, and a long press never opens a menu over the game. The postcard can still be saved
+for (const n of ['gesturestart', 'gesturechange']) document.addEventListener(n, e => e.preventDefault(), {passive: false}); document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault() }, {passive: false}); addEventListener('contextmenu', e => { if (touch && !e.target.closest?.('#card')) e.preventDefault() })
 
 // ---------- what is on the screen ----------
 let page = 'home', ready; const game = new Promise(r => (ready = r)), pins = [], spot = {}
@@ -49,6 +53,7 @@ addEventListener('focus', () => snd.here(!document.hidden)); addEventListener('b
 // ---------- time ----------
 const orbit = dt => { const tall = innerWidth < innerHeight, low = innerHeight < 480, card = !$('#card').hidden; planet.step(dt, card ? 0 : tall ? 0 : low ? .27 : .19, tall ? -.24 : 0, tall ? 7.6 : low ? 5.3 : 4.7); if (page === 'missions' && !going) pins.forEach((b, i) => { planet.pin(i, spot); b.style.transform = `translate(${spot.x.toFixed(1)}px,${spot.y.toFixed(1)}px)`; b.style.visibility = spot.on ? 'visible' : 'hidden' }) }
 export const frame = real => { handsStep(real); if (view.hub) { orbit(real); gl.info.reset(); lens.u.hurt.value = lens.u.flow.value = lens.u.split.value = 0; lens.draw(planet.scene, planet.cam) } else { view.game.tick(real); view.game.draw() } }
+view.paint = () => { if (view.hub) { gl.info.reset(); lens.draw(planet.scene, planet.cam) } else if (view.game) view.game.draw() }
 let last = 0, slow = 0, quick = 0, begun = 0; const loop = t => { requestAnimationFrame(loop); if (window.fight?.hold) return; const raw = t - last, real = Math.min(.05, raw / 1000 || .016); last = t; frame(real); if (raw < 200 && view.game) { slow += (raw - slow) * .04; if (++begun > 90 && ++quick > 50) { if (slow > 24 && view.dpr > .62) { view.dpr = Math.max(.62, view.dpr * .88); view.fit(); quick = 0 } else if (slow < 17.4 && view.dpr < Math.min(devicePixelRatio || 1, 1.15) && quick > 400) { view.dpr = Math.min(1.15, view.dpr * 1.08); view.fit(); quick = 0 } } } }
 planet.set(kept.done, true); hub.show(true); frame(.016); performance.mark('planet'); requestAnimationFrame(loop)
 if (!how.way) askHow()
