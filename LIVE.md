@@ -10,7 +10,7 @@ The fights use bright, moving light. You can [test the rules](README.md) without
 
 **[Make a cut](https://chimeraverse.org/join#tv/rail/shot/0/100)** · Press **Swap shots**. The ferry stays the same size as it travels. Why does its passenger look four times taller? Save one shot, move the ferry, then copy the scene link. It carries just the film and two positions. [Try the theater seats](https://chimeraverse.org/join#tv/chalk/shot/0/100) to move the viewer instead.
 
-We checked both cartoons, the train and a shared scene in a signed-out browser. One early jump during a channel change started at zero. Waiting for the picture before jumping worked. **Watch live** still opens the game with sound.
+We checked both cartoons, the train and a shared scene in a signed-out browser. At 23:45 UTC we fixed a missed jump during a channel change. Switching to the train and immediately pressing **Jump to 0:06** now starts at six seconds. We watched it advance to nine. **Watch live** still opens the game with sound.
 
 ## December 27, 2026 · 23:24 UTC
 
