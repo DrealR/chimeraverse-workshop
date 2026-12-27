@@ -9,7 +9,7 @@ export const STORES = [
     {real: 'map', q: 'Every pin on this map is a Caribbean spot. Which neighborhood is called Little Caribbean?', a: ['Flatbush', 'Midtown', 'Wall Street'], fact: 'Flatbush, Brooklyn. This is the real map from the site, with food, music, DJs and more all over the city. Map © OpenStreetMap contributors.'},
     {real: 'posters', q: 'These parties were really on IslandVibes this Christmas. What does it cost to list yours?', a: ['Nothing', '$50 a month', '$500 a year'], fact: 'Nothing. Events are free to list, and so are small Caribbean businesses.'},
     {real: 'radio', q: 'What comes out of this radio?', a: ['Live Caribbean stations', 'The weather', 'Chess lessons'], fact: 'Live Caribbean radio, straight from New York City and across the islands. It plays right on the site.'}]},
-  {id: 'yodm', tell: ['A card game for adults who love to argue.', 'Draw a card and make your case in 30 seconds. Sometimes the die picks your side.', 'Born in Brooklyn. 3 to 12 players, ages 18 and up.'], roof: 'pizza', name: 'YODM', full: 'YODM: Your Opinion Doesn’t Matter', addr: 'www.yodm.com', note: 'AGES 18+', wall: '#26222b', room: '#a81f2d', ink: '#ffffff', back: '#a81f2d', side: 1, z: 28, about: 'A debate card game for adults, 18 and up.', things: [
+  {id: 'yodm', tell: ['A card game for adults who love to argue.', 'Draw a card and make your case in 30 seconds. Sometimes the die picks your side.', 'Born in Brooklyn. 3 to 12 players, ages 18 and up.'], roof: 'pizza', name: 'YODM', full: 'YODM: Your Opinion Doesn’t Matter', addr: 'www.yodm.com', wall: '#26222b', room: '#a81f2d', ink: '#ffffff', back: '#a81f2d', side: 1, z: 28, about: 'A debate card game for adults, 18 and up.', things: [
     {real: 'box', q: 'This is the real box. What started the whole game in 2010?', a: ['An argument about pizza', 'A chess match', 'A traffic jam'], fact: 'Friends in Brooklyn, arguing over who has the best pizza. Nobody backed down, so Lamont made a game out of it.'},
     {real: 'cards', q: 'You draw a card. How long do you get to make your case?', a: ['30 seconds', 'Two minutes', 'All night'], fact: 'Thirty seconds, and that sand timer is the only referee. There are 92 cards in the box.'},
     {real: 'dice', q: 'On a For It or Against It card, who picks your side?', a: ['The die', 'You do', 'The oldest player'], fact: 'The die. You may have to defend something you do not believe, and that is where the thinking starts.'}]},
@@ -38,8 +38,8 @@ export const STORES = [
     {real: 'trainWorld', q: 'In My Favorite Thing, what do you build a world for?', a: ['Your train', 'A king', 'A robot'], fact: 'Your train. Whatever you add, it stays yours.'},
     {real: 'ocean', q: 'Who decides how fast it goes?', a: ['You do', 'The clock', 'The computer'], fact: 'You do. Slower, faster, one button, pictures only. You set it once and every game remembers.'}]}
 ]
-// where each store's button goes. Some places have an age on the door, and the button asks first
-export const siteOf = s => ({url: 'https://' + s.addr, name: s.full.split(':')[0], age: s.id === 'yodm' ? 18 : 0}), CHESS = {url: 'https://www.roblox.com/games/71785562604107', name: 'Beyond Chess on Roblox', age: 16}
+// where each store's button goes. The chess house has an age on the door, so its button asks first
+export const siteOf = s => ({url: 'https://' + s.addr, name: s.full.split(':')[0], age: 0}), CHESS = {url: 'https://www.roblox.com/games/71785562604107', name: 'Beyond Chess on Roblox', age: 16}
 // a moving piece stands in front of every store, beside the door
 export const toyAt = s => ({x: s.side * 11.2, z: s.z + (s.wide ? 5.1 : 3.9)})
 export const THINGS = STORES.flatMap(s => s.things.map((t, i) => ({s, t, i}))), FRONT = 14, ROOM = 4.6, DEEP = 9.3, SHELF = [-3, 0, 3]
