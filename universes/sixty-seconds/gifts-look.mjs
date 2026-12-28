@@ -18,6 +18,6 @@ export const makeGifts = (scene, fx, calm) => {
   const off = r => (Math.random() - .5) * r
   return {all: [...lights, rods],
     jump: (p, q) => { const l = Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z) * .16, pts = Array.from({length: L + 1}, (_, i) => { const k = i / L, w = i && i < L ? l : 0; return [p.x + (q.x - p.x) * k + off(w), p.y + (q.y - p.y) * k + off(w), p.z + (q.z - p.z) * k + off(w)] }); arcs.push({t: 0, pts}); if (arcs.length > N / L) arcs.shift() },
-    step: (g, dt, on, eye) => { const orbs = on && !g.sight && g.sixty.power6?.orbs || []
+    step: (g, dt, on, eye) => { const orbs = on && !g.sight && ['fight', 'break', 'core'].includes(g.sixty.st) && g.sixty.power6?.orbs || []
       lights.forEach((m, i) => { const p = orbs[i]; m.visible = !!p; if (!p) return; m.position.set(p.x, p.y, p.z); if (dt > 0) fx.add(p, {x: 0, y: 0, z: 0}, .42, calm ? .1 : .24, [1.5, .8, .22], 1, 0, 1, .1) })
       seen.copy(eye); let n = 0; for (let i = arcs.length; i--;) { const o = arcs[i]; o.t += dt; if (o.t > .24 || !on) { arcs.splice(i, 1); continue } const w = 1 - o.t / .24; for (let k = 0; k < L && n < N; k++) { a.set(...o.pts[k]); b.set(...o.pts[k + 1]); d.subVectors(b, a); const l = d.length() || .01; Q.setFromUnitVectors(Z, d.divideScalar(l)); M.compose(a.add(b).multiplyScalar(.5), Q, S.set(w * near(a), w * near(a), l)); rods.setMatrixAt(n++, M) } } rods.count = n; rods.instanceMatrix.needsUpdate = true }} }

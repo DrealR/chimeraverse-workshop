@@ -9,7 +9,7 @@ export const BOSSES = [
   {id: 'moth', name: 'The Moth', part: 'lantern', line: 'Hit the lantern that glows!', at: [[-50, -24, 22], [50, -24, 22], [-38, -24, -36], [38, -24, -36]], size: [15, 20, 58], guns: 5, bugs: [8, 4.2]},
   {id: 'twins', name: 'The Twins', part: 'engine', line: 'Dodge, then hit back!', at: [[-13, 1, 8], [13, 1, 8], [-13, 1, -54], [13, 1, -54]], size: [22, 18, 66], guns: 5, bugs: [5, 6]},
   {id: 'crown', name: 'The Crown', part: 'rod', line: 'Break its rods!', at: [[-31, 12, 24], [31, 12, 24], [-31, 12, -30], [31, 12, -30]], size: [44, 34, 48], guns: 4.4, bugs: [6, 5], cores: 2}]
-export const bossOf = g => BOSSES[g.sixty?.city || 0]
+export const bossOf = g => BOSSES[g.sixty?.boss ?? g.sixty?.city ?? 0]
 export const parts = g => g.foes.filter(q => q.kind === 'engine' && q.hp > 0)
 // the ship comes in, wearing this city's boss
 export const bring = g => { callShip(g); const B = bossOf(g); if (!g.ship || B.id === 'carrier') return; const e = g.foes.filter(q => q.ship === g.ship); e.slice(B.at.length).forEach(q => g.foes.splice(g.foes.indexOf(q), 1)); e.slice(0, B.at.length).forEach((q, i) => { q.o = V(...B.at[i]); q.p = shipPoint(g.ship, q.o) }) }

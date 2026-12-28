@@ -28,5 +28,5 @@ Then open http://127.0.0.1:8500/sixty-seconds/
 
 ## City gifts and Endless
 - Beat a wave and the city sends you a gift: pick one of three. There are eight, each can be taken twice, and they add up. The fight stands still while you choose.
-- Once a city is safe, Endless opens there: no shield to fill, the waves keep growing, and your best is kept.
+- Once a city is safe, Endless opens there: four waves fill the shield, the fifth is a boss, and around again with the next boss. It keeps getting harder, and your best is kept.
 - Rules in `gifts.mjs`, looks in `gifts-look.mjs`.
