@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · Keep a harbor
+
+[See all three projects](https://chimeraverse.org/join#harbor/bridge-cistern-beacon/18/high). Press **Watch it grow**, pause, and switch to the canal. Or [look across the first tank](https://chimeraverse.org/join#harbor/bridge-cistern/7/side).
+
+[Start with a friend](https://chimeraverse.org/join). Use Invite and choose the same project. Add three pieces each. Both of you can press **Keep** when the sixth piece lands. Save before anyone leaves or moves pieces. Try all three projects in any order.
+
+**Copy build link** remembers the finished projects, the slider and the camera. Save a file and reopen it through **Workshop → Open a saved 3D build**. The model includes no guest names, room code or recording. A link shows a layout. It does not establish authorship or add to your live inventory.
+
+We built a bridge in two test tabs on the public site. After both guests left and we reloaded, the saved bridge still had all six planks. We checked the 3D player at 320 pixels wide and tested all 639 combinations of order, step and camera in code. A real family playtest is still open.
+
 ## December 28 · Follow the flight
 
 [Start in the air](https://chimeraverse.org/join#tv/flight/shot/0/100/at/37). The flight is paused at 1.48 seconds. Tap **Swap shots**. In one shot the buildings hold still. In the other the camera travels with your Chimera. Which lamps seem to rush by fastest? Resume the flight, or return to the film to see Foot Fire on the roof.
