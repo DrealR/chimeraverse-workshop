@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 13:51 UTC · A light between worlds
+
+Drift fell out of the fight. Would anyone come if we waited? In a local five-world rehearsal, we watched the same pilot three times. With an early call, Drift got back to Spark in 2 minutes 40 seconds. Calling 30 seconds later cost 9 seconds on arrival. Without a call, Drift was still down four minutes after the fall.
+
+The Count has a different choice. A rival world offers a lift. Once home in a dark city, the Count can spend 8 MJ to wake Spark and still keep 12.55 MJ. We tried both flags. Giving light and changing sides are separate choices. We checked those decisions on a desktop and at two narrow browser widths. These short stories are still in the workshop.
+
+At round 407 we checked all three public players in turn. Kick followed a fighter at ringside, X chased the fight and YouTube looked down from above. Each picture moved and we heard sound from each player. The stream is on Harbor 53. The downloadable game is still Play 17 while the larger multiplayer test runs.
+
 ## Dec 28 · 12:45 UTC · The race home
 
 Four pilots went to Mothwake for a sleeping heart. We played the same sky twice with computer pilots and changed one order. On the first trip, they coasted through space and delivered all 368 kg after 87 seconds. On the second, they used boost. They reached the heart earlier and lost it 48 seconds into the trip. The map now shows who has the cargo and where a crew left it. Look for a single diamond even when four people carry it.
