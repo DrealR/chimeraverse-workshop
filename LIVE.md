@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 17:37 UTC · Play 18 is open
+
+[Choose a legend](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) and try Scheherazade. Play puts the book in your hands. Watch gives her back the controls. In our public browser run, the Count landed a slam 8.8 seconds into the fight. Chai folded the moment into a joke and Scheherazade took the moon.
+
+[Two Homes](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&commons&city&homes) now reaches five worlds. Watch, then open Worlds and Fronts. To fly a route, choose a pilot first. Your flight stays in your browser.
+
+[Join & build](https://chimeraverse.org/join) now leads straight from the front page to the shared harbor. Choose your Chimera, enter and select Invite. Start a room or enter a friend’s code. Rooms are temporary. The invitation is for the harbor. It does not put anyone on a live channel. All five community projects by Lamont718 and Crafty Fox have their own links there.
+
+[Open the source](https://github.com/DrealR/chimeraverse/commit/ee32a9f678f829bacf377e3dd56bcff12b8c3b1b). Both sites returned all 121 expected game files and passed 90 route checks apiece. The six automated guest checks include coming back after a missed turn, both to a fighter and to the stands. Those checks used two simulated guests on one computer. We also opened a shared harbor with two tabs. A playtest between separate households is still welcome.
+
 ## Dec 28, 17:20 UTC · A page in the wind
 
 **Playing now.** [Join the harbor](https://chimeraverse.org/join) or [start a fight](https://chimeraverse.org/chimeraverse). The website still runs Play 17. The next edition brings eight book travelers into World Circuit. Its 314 release checks and 180 gameplay checks passed on a local copy. The browser and invitation checks are still underway.
