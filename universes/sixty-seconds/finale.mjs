@@ -3,14 +3,13 @@
 import {V, add, sub, dist, clamp, len, spawn, shoot, say, callShip, shipPoint} from './rules.mjs'
 import {flock, flocks, bugs} from './flock.mjs'
 import {startSight, endSight} from './sight.mjs'
-import {endGlass} from './glass.mjs'
 export const AT = V(0, 384, -70), CORE = V(0, 14, 26), R = 410, TOPS = 285, FROM = 150, TO = -210
 export const inFinale = g => ['break', 'core', 'ram', 'won'].includes(g.sixty?.st)
 // how high the shield is over a spot
 export const domeAt = p => TOPS * Math.sqrt(Math.max(0, 1 - (p.x * p.x + p.z * p.z) / (R * R)))
 // outside the hull, or pushed to just outside it. k makes it bigger or smaller
 export const clearHull = (g, p, k = 1) => { const s = g.ship; if (!s || g.sixty.st === 'ram' || g.sixty.st === 'won') return p; const d = sub(p, s.p), e = Math.hypot(d.x / 40, (d.y - 3) / 22, d.z / 66) / k; if (e >= 1 || e < .01) return p; return V(s.p.x + d.x / e, s.p.y + 3 + (d.y - 3) / e, s.p.z + d.z / e) }
-export const startFinale = g => { const s = g.sixty, h = g.hero; endSight(g); endGlass(g); if (!g.ship) callShip(g); const S = g.ship; Object.assign(s, {st: 'break', at: 0, gun: 2.4, next: 1.2, power: 1, up: true}); Object.assign(g, {over: false, long: 1e9, top: 520, bolts: [], lances: [], fox: null, flocks: null, shipBrain: hold, clear: p => clearHull(g, p, 1.12)})
+export const startFinale = g => { const s = g.sixty, h = g.hero; endSight(g); if (!g.ship) callShip(g); const S = g.ship; Object.assign(s, {st: 'break', at: 0, gun: 2.4, next: 1.2, power: 1, up: true}); Object.assign(g, {over: false, long: 1e9, top: 520, bolts: [], lances: [], fox: null, flocks: null, shipBrain: hold, clear: p => clearHull(g, p, 1.12)})
   Object.assign(S, {p: V(AT.x, AT.y, AT.z), v: V(), yaw: 0, tip: .05, hp: 1, st: 'stun'}); g.foes = g.foes.filter(q => q === S || q.kind === 'engine' && q.hp > 0); if (!g.foes.includes(S)) g.foes.push(S)
   for (const q of g.foes) if (q.kind === 'engine') { q.hp = q.max = 68; q.boss = 1; q.part = 'pod'; q.p = shipPoint(S, q.o) } s.left = pods(g)
   for (const m of g.mates) { m.p = V((m.i - 1) * 24, 370, 130); m.v = V(); m.st = 'move'; m.tgt = null }
