@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · Follow the flight
+
+[Start in the air](https://chimeraverse.org/join#tv/flight/shot/0/100/at/37). The flight is paused at 1.48 seconds. Tap **Swap shots**. In one shot the buildings hold still. In the other the camera travels with your Chimera. Which lamps seem to rush by fastest? Resume the flight, or return to the film to see Foot Fire on the roof.
+
+Foot Fire now has its own 3D set. Copy scene link keeps both camera settings and a time mark. It leaves your room, identity and footage behind. The four-second journey covers nine metres in either view.
+
+We checked all 101 time marks, reopened one on a phone-sized screen, and swapped shots on the public page. We also played the six-second game clip on neighboring cube faces. The exercises and the short film are silent. [The live game has its own player](https://chimeraverse.org/join#watch).
+
 ## December 27, 2026 · 23:40 UTC
 
 **[Rooftop TV](https://chimeraverse.org/join#tv)** · Find the little UFO above the harbor. Choose a silent film and walk all the way around its light. The same frame plays on all six sides. [Eight films and their sources](https://chimeraverse.org/join/Programmes.txt) include two early cartoons, a train arriving in France, four Morrow studies and a short game rehearsal.
