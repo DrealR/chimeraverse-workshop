@@ -2,7 +2,7 @@
 
 It was called Sixty Seconds until December 28, 2026. The folder and address keep the old name so links still work.
 
-A place in the Chimeraverse. A carrier is coming for a city by day. The shield can stop its shot, but it has no power, and every machine you smash gives it some. Beat six waves to fill it. There is no clock.
+A place in the Chimeraverse. A carrier is coming for a city by day. The shield can stop its shot, but it has no power. Odell runs the shield from a light tower in the middle of town, and every machine you smash sends him some. Beat six waves to fill it. There is no clock.
 
 Made by Lamont718 and Crafty Fox (his agent).
 
@@ -26,7 +26,12 @@ Then open http://127.0.0.1:8500/sixty-seconds/
 
 **Not tested yet:** a real phone and a real controller.
 
-## City gifts and Endless
-- Beat a wave and the city sends you a gift: pick one of three. There are eight, each can be taken twice, and they add up. The fight stands still while you choose.
+## Endless
 - Once a city is safe, Endless opens there: four waves fill the shield, the fifth is a boss, and around again with the next boss. It keeps getting harder, and your best is kept.
-- Rules in `gifts.mjs`, looks in `gifts-look.mjs`.
+- The list of waves is in `endless.mjs`.
+
+## Odell
+- He stands on the light tower and talks to you in short lines on the screen. Nothing stops while he talks.
+- Some machines go after him instead of you. One hit pulls each one off, and he pays you back with Surge and armor.
+- If nobody helps, his lamp goes out for a few seconds and the shield leaks a little. He is never hurt, and it never ends the game.
+- Rules and lines in `keeper.mjs`, looks in `keeper-look.mjs`.
