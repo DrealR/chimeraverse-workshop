@@ -34,6 +34,13 @@ Check the rules, from this folder:
 
 **The cup.** All three places in a row, points for every race (16 for first, down to 1), and the three champions racing as one team. Leave any time; it waits for you. Win it and your buggy is painted gold, and a faster cup opens. There are three.
 
+**Two players, one buggy.** Not a split screen: one of you is ICUFox and drives, the other is Crafty on the back. Turn it on with Two players on the front page. It works in every place and in the cup.
+- ICUFox: A D steer, W boosts. Crafty: the arrow keys pick who to hook and lean him, Enter (or Space, Up, a click) throws. With two controllers the first is ICUFox and the second is Crafty. On a touch screen ICUFox has the left side and Crafty the right.
+- Leaning into a slide heats it faster. When the slide ends, Crafty has a moment to stomp, and the kick is bigger.
+- While the owl has ICUFox they trade jobs: Crafty steers and ICUFox swings the owl. In the storm both of you pull. When Gale is hooked, both of you lean away from her.
+- Crafty can be played with one button, and if either of you stops, the race still gets home. Two players keep their own best times and their own ghost.
+- The rules are in `rules.mjs` (`g.crew`, `g.lean`, `g.stomp`, `aim`).
+
 **One button** lights up every choice on every page, one after another. Any press picks the one that is lit.
 
 **Hands:** A D or arrows steer, Space is Crafty, W is boost. The mouse steers only while it moves. Touch buttons, a controller, or One button (the buggy steers itself). Stop, Softer and Sound are always on the screen. The gas is always on.
