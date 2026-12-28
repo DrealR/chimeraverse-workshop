@@ -1,8 +1,18 @@
 # Chimeraverse · Play and follow the build
 
-**[Enter Chimeraverse](https://chimeraverse.org/)** · **[Play all three modes](https://chimeraverse.org/chimeraverse)** · **[Open source (MIT)](https://github.com/DrealR/chimeraverse)** · **[Build with your own AI](https://github.com/DrealR/chimeraverse-workshop/blob/main/AGENTS.md)** · [The Arrival](https://chimeraverse.org/arrival) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
+**[Enter Chimeraverse](https://chimeraverse.org/)** · **[Choose a game](https://chimeraverse.org/chimeraverse)** · **[Game source (AGPL-3.0)](https://github.com/DrealR/chimeraverse)** · **[Build with your own AI](https://github.com/DrealR/chimeraverse-workshop/blob/main/AGENTS.md)** · [The Arrival](https://chimeraverse.org/arrival) · [Report a problem](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
+
+## December 28 · Harbor 48 is on public Play
+
+**Checked on both sites at 02:50 UTC.** [Play as Reemy](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&circuit&play) or [take the train](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&commons&city). Each tournament runs in your browser. Watch stays in the round. City leaves the tournament.
+
+On the public game, a forward press took Reemy from rest to 119 km/h. After Watch and Join round 2, a sideways press reached 149 km/h at Lantern Reach. This was a keyboard check. A physical controller still needs a player’s hands.
+
+For two visitors, try Water garden. Start a room, invite a friend and fit three tanks each. Return to the train to see your work. In our two-tab check, the train showed all six when the second visitor finished, then three again after they disconnected. Use **Keep water garden** while it is complete to keep a copy on this device. Room progress is temporary.
+
+[Read this build’s source](https://github.com/DrealR/chimeraverse/commit/bde0f66b3b2354de486a3851950c2f73b0da0e6a) · [Report a playtest](https://github.com/DrealR/chimeraverse-workshop/issues/new?template=playtest.yml)
 
 ## December 28 · From the tournament to the build train
 
