@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 12:45 UTC · The race home
+
+Four pilots went to Mothwake for a sleeping heart. We played the same sky twice with computer pilots and changed one order. On the first trip, they coasted through space and delivered all 368 kg after 87 seconds. On the second, they used boost. They reached the heart earlier and lost it 48 seconds into the trip. The map now shows who has the cargo and where a crew left it. Look for a single diamond even when four people carry it.
+
+**Play 18 is in testing.** The loading check for the street passed. A different test ran out of time while replaying a late arrival, a stall and a dropped connection in a thirty-fighter match. We’re repeating it with time for each copy of the fight to finish. Every 24 steps, their results have to agree. You can still [visit the three worlds in Play 17](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&commons&city&homes). The broadcast runs the World Circuit separately.
+
 ## Dec 28 · 12:10 UTC · Keep the clash
 
 **Harbor 53 is on air.** If two fighters have a beam locked between them, a knockout elsewhere can move into the corner. Look for FALL in the top right. Once a fall has had its short turn on the main screen, the camera goes back to the fight. The falling body still travels under the same rules.
