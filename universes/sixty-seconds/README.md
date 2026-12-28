@@ -25,3 +25,8 @@ Then open http://127.0.0.1:8500/sixty-seconds/
 **Good to know:** your best score stays in your browser. No accounts, no chat, no tracking, nothing loaded from other sites. Shapes, motion and sound are made by code. How buildings hold together and break comes from the Chimeraverse builders, under the MIT license in `chimera/`. three.js is in `vendor/` under its own MIT license.
 
 **Not tested yet:** a real phone and a real controller.
+
+## City gifts and Endless
+- Beat a wave and the city sends you a gift: pick one of three. There are eight, each can be taken twice, and they add up. The fight stands still while you choose.
+- Once a city is safe, Endless opens there: no shield to fill, the waves keep growing, and your best is kept.
+- Rules in `gifts.mjs`, looks in `gifts-look.mjs`.
