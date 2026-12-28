@@ -9,7 +9,7 @@ const inMills = z => z > MILLS[0].z - 210 && z < MILLS.at(-1).z + 20
 export const busy = (g, c) => g.hill.wheels.length > 0 || c.z < 520 || inRolls(c.z) || inMills(c.z) || c.z > COURSE.tug - 270 && c.z < FAR + 90 || c.z > COURSE.climb - 100
 
 // where the pack likes to be: ahead of you when there is cheese about, so there is somebody to bowl at
-export const crowd = z => z < 480 ? 62 : z > COURSE.climb - 260 && z < FINISH - 330 ? 40 : z > FINISH - 340 ? -55 : 8
+export const crowd = z => z < 480 ? 62 : z > COURSE.climb - 260 && z < FINISH - 330 ? 40 : z > FINISH - 340 ? -55 : z > LIP - 60 && z < FAR + 60 ? -34 : -8
 
 // ---------- windmills ----------
 // where a sail crosses the road at some height above it. Angles are measured from straight down
