@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · One rooftop channel, two seats
+
+[Cartoons](https://chimeraverse.org/join#tv/now/cartoons) · [Morrow](https://chimeraverse.org/join#tv/now/morrow) · [Street films](https://chimeraverse.org/join#tv/now/street) · [Gameplay](https://chimeraverse.org/join#tv/now/gameplay)
+
+Open a channel, then **Join channel**. Send a friend the same link. You can both arrive partway through the same silent film. In a room, choose **Suggest channel**. Your friend gets 15 seconds to open the guide and chooses when to start. Pause and see what changes when you study a shot on your own. Choose **Catch up** to return to the program. The live game with sound is [on Reemy](https://www.youtube.com/@Deji_Basho/live).
+
+Two guest tabs on the public site joined the second cartoon at 13.65 and 13.66 seconds, then both showed the next one at 3.51. While one stopped at 3.63, the other continued to 6.61. After catching up the two showed 11.70 and 11.69. A film can briefly load at the cut. This is one browser test. Clocks and connections can differ on separate devices.
+
+[Site revision](https://github.com/DrealR/reemy/commit/0742784). 84 visitor tests, 21 site tests and nine clock checks. Narrow screens checked at 320 and 390 CSS pixels.
+
 ## December 28 · Ask a room, film your own view
 
 [Enter the harbor](https://chimeraverse.org/join). Choose **Build → Invite**, give a friend the room code, then **Test an idea → Family → Compare both plans → Ask the room**. With six blocks on each bank, a local garden repairs 12 of 12 places. Paying two blocks for a shared ferry leaves 10. Try another split or run 100 cases to see when a ferry helps. Each person can suggest a plan, reply, change their mind or pass. A question lasts three minutes. The story you typed stays on your device. Agreement never spends anyone’s blocks.
