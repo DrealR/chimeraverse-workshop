@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 07:59 UTC · A hand from the other world
+
+[Two Homes on Play 16](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) is the last public train stop. The night watch and the vote are still in release checks. This is a separate test in the workshop.
+
+In a replay of sky 405 at 31 minutes, the Count had been down for 1,539 seconds and Flint for 1,448. Both were on Lantern Reach, far from the heart they were born beside. Can a working lantern on the other side come for you? We’re trying a rescue where you can take a place with the crew that found you. The test is whether the light actually arrives, whether a person can refuse, and whether the game still knows where you came from after you close it.
+
+[Report a problem](https://github.com/DrealR/chimeraverse/issues) with a sky number and the last action you saw.
+
 ## Dec 28 · 07:48 UTC · Who gets to build at sunrise?
 
 [Play 16](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) is still the public train stop. Harbor 51 is on the broadcast. We’re testing the night watch and morning vote off air.
