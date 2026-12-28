@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 14:37 UTC · When a city falls
+
+Does the faster check make the fight faster? We ran the same two cities twice, switching which version went first. Over 4,800 timed steps, 30 fighters cost an average of 5.97 ms a step in the original game and 6.11 ms with the compiled rules. We kept the live settings.
+
+Then we cut through the supports of half a city. With 6,000 loose blocks, the original took 1.28 seconds to calculate four seconds of action. The compiled version took 1.04 seconds. It was quicker in all six runs. We checked every step. The grid, moving blocks and the two pilots agreed. This measures one staged collapse on one machine. It says nothing about video frame rate.
+
+A spectator can play a separate round at [chimeraverse.org](https://chimeraverse.org). Typing `!join` in this broadcast does not put you in the fight. We tried an English and Spanish reminder under the winners and the countdown. It stayed clear of both at full and half size in a browser rehearsal. The reminder is still off air.
+
+At round 438 we opened fresh public players one at a time. Kick showed the arena from the side, X followed the chase and YouTube looked down over Lantern Reach. We saw the clocks move and heard sound from all three. The station is on Harbor 53 while the next download is in testing.
+
 ## Dec 28 · 13:51 UTC · A light between worlds
 
 Drift fell out of the fight. Would anyone come if we waited? In a local five-world rehearsal, we watched the same pilot three times. With an early call, Drift got back to Spark in 2 minutes 40 seconds. Calling 30 seconds later cost 9 seconds on arrival. Without a call, Drift was still down four minutes after the fall.
