@@ -18,9 +18,19 @@ export const say = (g, id, more = {}) => g.events.push({id, ...more})
 export const aimDir = (yaw, pitch) => V(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch))
 
 // ---------- the city ----------
-export const makeCity = (rnd, {glass: shiny = .34, tall = 1, open = .2, street = false} = {}) => { const lots = new Map, towers = []; for (let i = -HALF; i <= HALF; i++) for (let j = -HALF; j <= HALF; j++) { if (!i && !j || rnd() < open) continue // open lots, so there is room to fly
+// not every building is a box: some step back as they rise, some lose their corners, some slope, some wrap around a yard.
+// Only cells above empty air are taken, so nothing is left hanging. `face` says which front the drawing gives it
+const carve = t => { const u = t.tone * 97 % 1, {w, h, d, c} = t, X = w - 1, Z = d - 1, side = t.tone * 389 % 1 < .5; t.face = 1 + (t.tone * 211 % 1 * 4 | 0); t.shape = 'plain'
+  const cut = f => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) if (c.get(x, y, z) && f(x, y, z)) { c.set(x, y, z, 0); t.n-- } }
+  if (h > 10 && u < .36) { t.shape = 'steps'; const a = Math.round(h * .55), b = Math.round(h * .8); cut((x, y, z) => y >= a && (w > 3 ? !x || x === X && w > 4 : !x) || y >= a && d > 3 && !z || y >= b && (x === X && w > 2 || z === Z)) }
+  else if (h > 8 && w > 3 && d > 3 && u < .56) { t.shape = 'corners'; cut((x, y, z) => y > 0 && (!x || x === X) && (!z || z === Z)) }
+  else if (h > 9 && u < .74) { t.shape = 'slope'; cut((x, y, z) => y >= h - (side ? x : z) * 2) }
+  else if (h < 10 && u < .4) { t.shape = 'ell'; cut((x, y, z) => y > 1 && x >= w >> 1 && z >= d >> 1) }
+  else if (h < 10 && w > 3 && u < .6) { t.shape = 'yard'; cut((x, y, z) => y > 0 && x > 0 && x < X && z >= 1) } }
+export const makeCity = (rnd, {glass: shiny = .34, tall = 1, open = .2, street = false, shapes = false} = {}) => { const lots = new Map, towers = []; for (let i = -HALF; i <= HALF; i++) for (let j = -HALF; j <= HALF; j++) { if (!i && !j || rnd() < open) continue // open lots, so there is room to fly
   const far = Math.hypot(i, j), w = 3 + (rnd() * 1.9 | 0), d = 3 + (rnd() * 1.9 | 0), glass = rnd() < shiny, h = Math.round((glass ? 9 : 5) + rnd() * (glass ? 13 : 8) * clamp(1.25 - far / 9, .4) * tall), c = makeGrid(w, h, d, CELL), t = {id: towers.length, i, j, w, h, d, glass, c, x: i * PITCH - w * CELL / 2, z: j * PITCH - d * CELL / 2, cx: i * PITCH, cz: j * PITCH, y0: 0, tone: rnd(), n: w * d * h}; c.cells.fill(glass ? 1 : 6)
   if (!glass && h > 7 && rnd() < .6) for (let y = h - 2; y < h; y++) for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) if (!x || !z || x === w - 1 || z === d - 1) { c.set(x, y, z, 0); t.n-- } // a stepped crown
+  if (shapes) carve(t)
   if (street && !i && (j === 1 || j === 2)) continue // a clear street behind you where you start
   t.id = towers.length; towers.push(t); lots.set(i + ',' + j, t) } return {lots, towers, ox: 0, oz: 0, y0: 0} }
 // the same breaking towers, standing on the island
