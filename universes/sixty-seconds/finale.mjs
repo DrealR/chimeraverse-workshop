@@ -2,13 +2,14 @@
 // No drawing in here. The shield is under you like a floor, and there is no clock and no way to lose.
 import {V, add, sub, dist, clamp, len, spawn, shoot, say, callShip, shipPoint} from './rules.mjs'
 import {flock, flocks, bugs} from './flock.mjs'
+import {startSight, endSight} from './sight.mjs'
 export const AT = V(0, 384, -70), CORE = V(0, 14, 26), R = 410, TOPS = 285, FROM = 150, TO = -210
 export const inFinale = g => ['break', 'core', 'ram', 'won'].includes(g.sixty?.st)
 // how high the shield is over a spot
 export const domeAt = p => TOPS * Math.sqrt(Math.max(0, 1 - (p.x * p.x + p.z * p.z) / (R * R)))
 // outside the hull, or pushed to just outside it. k makes it bigger or smaller
 export const clearHull = (g, p, k = 1) => { const s = g.ship; if (!s || g.sixty.st === 'ram' || g.sixty.st === 'won') return p; const d = sub(p, s.p), e = Math.hypot(d.x / 40, (d.y - 3) / 22, d.z / 66) / k; if (e >= 1 || e < .01) return p; return V(s.p.x + d.x / e, s.p.y + 3 + (d.y - 3) / e, s.p.z + d.z / e) }
-export const startFinale = g => { const s = g.sixty, h = g.hero; if (!g.ship) callShip(g); const S = g.ship; Object.assign(s, {st: 'break', at: 0, gun: 2.4, next: 1.2, power: 1, up: true}); Object.assign(g, {over: false, long: 1e9, top: 520, bolts: [], lances: [], fox: null, flocks: null, shipBrain: hold, clear: p => clearHull(g, p, 1.12)})
+export const startFinale = g => { const s = g.sixty, h = g.hero; endSight(g); if (!g.ship) callShip(g); const S = g.ship; Object.assign(s, {st: 'break', at: 0, gun: 2.4, next: 1.2, power: 1, up: true}); Object.assign(g, {over: false, long: 1e9, top: 520, bolts: [], lances: [], fox: null, flocks: null, shipBrain: hold, clear: p => clearHull(g, p, 1.12)})
   Object.assign(S, {p: V(AT.x, AT.y, AT.z), v: V(), yaw: 0, tip: .05, hp: 1, st: 'stun'}); g.foes = g.foes.filter(q => q === S || q.kind === 'engine' && q.hp > 0); if (!g.foes.includes(S)) g.foes.push(S)
   for (const q of g.foes) if (q.kind === 'engine') { q.hp = q.max = 68; q.boss = 1; q.part = 'pod'; q.p = shipPoint(S, q.o) } s.left = pods(g)
   for (const m of g.mates) { m.p = V((m.i - 1) * 24, 370, 130); m.v = V(); m.st = 'move'; m.tgt = null }
@@ -24,7 +25,7 @@ export const finale = (g, dt) => { const s = g.sixty, h = g.hero, S = g.ship; s.
     { const q = h.to; if (q?.part && q.hp > 0 && h.st === 'strike' && dist(q.p, h.p) < 45) { const d = q.part === 'core' ? V(.35, .42, .84) : V(Math.sign(q.o.x) * .84, .34, .42), to = add(q.p, d, q.r + 5), k = 1 - Math.exp(-dt * 14); h.p = add(h.p, sub(to, h.p), k) } }
     if ((s.next -= dt) < 0) { s.next = 3.5; if (bugs(g).length < 6) flock(g, shipPoint(S, V(0, -14, 20)), g.squad ? 12 : 8) }
     if ((s.gun -= dt) < 0 && h.st !== 'dead') { s.gun = s.st === 'core' ? 1.9 : 2.5; const p = shipPoint(S, V(0, -8, 54)), t = dist(p, h.p) / 105, to = add(h.p, h.v, t * .5), d = sub(to, p), l = len(d) || 1; for (const k of [-.16, 0, .16]) { const c = Math.cos(k), n = Math.sin(k); shoot(g, p, V((d.x * c + d.z * n) / l * 105, d.y / l * 105, (d.z * c - d.x * n) / l * 105), 6, {kind: 'gun'}) } say(g, 'fan', {p}) } }
-  if (s.st === 'break') { const n = pods(g); if (n < s.left) { s.left = n; s.next = Math.min(s.next, .6); h.hp = 100 } if (!n) { s.st = 'core'; s.at = 0; s.core = spawn(g, 'vault', shipPoint(S, CORE), {boss: 1, part: 'core', r: 7, hp: 136, max: 136}); say(g, 'coreopen', {p: s.core.p}) } }
+  if (s.st === 'break') { const n = pods(g); if (n < s.left) { s.left = n; s.next = Math.min(s.next, .6); h.hp = 100 } if (!n && !s.wall) { if (h.st !== 'dead') { s.wall = true; g.flocks = null; startSight(g, 'wall') } } else if (!n) { s.st = 'core'; s.at = 0; s.core = spawn(g, 'vault', shipPoint(S, CORE), {boss: 1, part: 'core', r: 7, hp: 136, max: 136}); say(g, 'coreopen', {p: s.core.p}) } }
   else if (s.st === 'core') { const q = s.core; q.p = shipPoint(S, CORE); if (q.hp <= 0) { s.st = 'ram'; s.at = 0; s.go = 0; s.held = 1; g.foes = g.foes.filter(o => o === S); g.flocks = null; g.bolts = []; g.fox = null; g.slide = ram; h.hp = h.surge = 100; h.to = null; say(g, 'ramready', {p: q.p}) } }
   else if (s.st === 'won' && s.at > 7.5 && !g.over) { g.over = true; say(g, 'over') } }
 // you back off to a clean line. Then one strike, and you go in the nose and out the tail
