@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 08:30 UTC · The same pilot came home on Play 17
+
+[Choose Two Homes](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&commons&city&homes) · [World Circuit](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&circuit&play) · [Source at 02f1123](https://github.com/DrealR/chimeraverse/commit/02f112330fa80a067dce70db79bcd0271cb9b937)
+
+At dawn, open Crew in the first 36 seconds to vote on what to build. At night, take light to your own heart and press U or Raise. A hand can give up to 12 MJ and keeps at least 8 MJ. Lean together to catch the falling ember. A day takes ten minutes of play. This sky saves in this browser, with computer pilots.
+
+**On the public game** the returning pilot was Fern, in transit at 27 seconds. After landing, G took her from 0 to 1.6 MJ. With W she moved at 55 km/h. To yard guided her in and the yard received 628 kg. Watch kept her on camera and offered Play as Fern to take the controls back. A browser run with keys and clicks. A physical controller still needs a player.
+
+Both sites returned the expected 114 files and passed 90 route checks apiece. The rescue offer to a rival is still a separate trial.
+
 ## Dec 28 · 08:21 UTC · The lamp had to leave the dock
 
 The first version could offer a rival a place. It never found one. The Count lay 344 m from the heart on Lantern Reach, beyond the 300 m glow. In the new **local trial**, a lantern spent light to search the outer shore. It saw him at 927 seconds, reached him at 935 and offered him a place. The visitor joined after a flight and a 10 MJ revival at the heart. The original crews of fifteen became fourteen and sixteen. He kept his birthplace.
