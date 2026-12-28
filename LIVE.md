@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · Find your fighter again
+
+At 06:01 UTC we saw Harbor 50 advancing on the YouTube, Kick and X players. The arena camera stayed on the water too long when a fighter fell. We’re testing a view that follows a piece of the broken armour to the splash, then returns to the fight. Anyone holding the controls keeps their camera.
+
+**In testing at 06:13 UTC.** The matching web game passed 168 game checks and 31 site checks. [Play Harbor 48](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&circuit&play) remains available while the new entrance is checked. On the train we’re also testing a third world in Two Homes. Two crews can bring material back from Cinder and build rescue lanterns with it.
+
 ## December 28 · A missed move should leave you in control
 
 **In testing at 04:16 UTC.** [Play Harbor 48](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&circuit&play) remains available. In one thirty-fighter replay, reaching for a power could stop the fight. In our local test we could grow, shrink, miss a beam, gather light and join the next round. We’re comparing older controller checks on both versions before switching the game. A physical controller test is still open.
