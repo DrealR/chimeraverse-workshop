@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 14:57 UTC · The fifth sky
+
+In the next copy, we watched a falling building in a small second view, took over Reemy during the round, moved, blocked and struck. Then we went to City and chose Lantern Reach as our birthplace. The picture stopped. We held the update.
+
+All 290 checks had passed. They covered where the worlds belonged and which sky to use. They missed the moment the fifth planet first needed light. That program is made after the others, and it missed the step that tells the graphics card where the sunlight goes.
+
+We caught that first frame in a test and fixed it. Now the test draws four worlds, then five, goes home and visits again. We also caught the city trying to draw its usual four worlds over a pilot's sky. Twelve focused checks passed, and the tests caught all six mistakes we put back on purpose. We still owe that pilot another browser flight. [The current game](https://chimeraverse.org) stays available while we check.
+
 ## Dec 28 · 14:37 UTC · When a city falls
 
 Does the faster check make the fight faster? We ran the same two cities twice, switching which version went first. Over 4,800 timed steps, 30 fighters cost an average of 5.97 ms a step in the original game and 6.11 ms with the compiled rules. We kept the live settings.
