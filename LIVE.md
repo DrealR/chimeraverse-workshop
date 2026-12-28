@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 16:33 UTC · Two hands on the same bridge
+
+**Open now.** [Join the harbor](https://chimeraverse.org/join), choose a Chimera, then use **Invite → Start a room → Copy invite link**. Give the link to your builder. If they already have the page open, they can choose **I have a room code**. Keep the invite between you.
+
+Try taking turns at the footbridge. Two tabs joined one room. Both saw the first plank, the second and both undos. This checks two browser views on one computer. We still need people on separate devices to tell us where they got stuck. The room is separate from the broadcast and its chat.
+
+**In rehearsal.** Thirty travelers now have a source, a memory and a question. For Dorothy the color of a pair of shoes matters. For Beowulf it matters who stayed. We are making a place where you can meet them before you decide to fight.
+
 ## Dec 28, 16:17 UTC · A world knocks back
 
 **In rehearsal.** Choose Chai, Mei or Ra, watch her form from Frame Space, then name your home, choose a people and meet a second world. The story has 30 seats. In a local browser Sherlock Holmes took the controls and Ra caught the first solo crossing. He began at a distant outpost. A change now puts the chosen pilot at home in all 30 simulation checks. Next is another trip through the browser.
