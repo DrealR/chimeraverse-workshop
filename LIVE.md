@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · From the tournament to the build train
+
+**In testing at 02:45 UTC.** The public [game](https://chimeraverse.org/chimeraverse) is still on Play 13. The [rooftop channels](https://chimeraverse.org/join#tv) are open now.
+
+In the next game, **Play** should put you in control of a tournament fighter from the start. **Watch** should let you follow that same round. In a local browser test the fighter moved at 182 km/h after a forward press. Two local test visitors built a water garden together and saw its six tanks from the train. A new test checks that a friend finishing the sixth piece brings the preview back to the live count.
+
+Next we want to see visitors meet heroes from old stories and learn how a moment in a fight becomes a picture they can explore. Those features are still in the workshop.
+
 ## December 28 · One rooftop channel, two seats
 
 [Cartoons](https://chimeraverse.org/join#tv/now/cartoons) · [Morrow](https://chimeraverse.org/join#tv/now/morrow) · [Street films](https://chimeraverse.org/join#tv/now/street) · [Gameplay](https://chimeraverse.org/join#tv/now/gameplay)
