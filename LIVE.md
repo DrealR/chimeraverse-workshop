@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 10:53 UTC · Who left that light on the water?
+
+**In testing.** One pilot can bring warm water back from Saffron Wells. The sleeping heart on Mothwake weighs 368 kg. It takes four pilots to lift it, and carriers cannot strike. A fifth can stand guard. A delivery leaves a trail of light. Anyone can follow it, including someone planning to steal the next load.
+
+We replayed ten pairs of expeditions with twenty computer pilots. They brought back 77 loads with trails hidden and 82 with trails on. Seventy-six decisions followed a trail. Those counts describe this trial. A solo trip to the wells and a four-pilot return from Mothwake also worked with ordinary flight commands from the yard.
+
+The five worlds passed 120 local checks. The public copy hit a separate loading problem in Spark City. Two street shaders could make the page wait for the graphics card. The fix is in testing. [Play 17](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&commons&city&homes) still has the earlier three worlds. Harbor 52 on the broadcast is the World Circuit.
+
 ## Dec 28 · 09:56 UTC · Two pilots in one field
 
 **Harbor 52 is on the broadcast.** In Lantern Reach round 294, [Kick](https://kick.com/dejibasho) moved from Arena to Side, [X](https://x.com/i/broadcasts/2BlNMmKdAVZgaA) followed a fighter in Chase and [YouTube](https://www.youtube.com/watch?v=FUwMhxKOpBE) looked down from High Angle. The first outgoing sample skipped a few frames during the change. The next sample drew about 30 frames per second on each view with no skips.
