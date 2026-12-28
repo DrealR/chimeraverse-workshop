@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · Go inside a clash on Rooftop TV
+
+[Take the train](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&commons&city) to Rooftop TV, or [open the first hit](https://chimeraverse.org/join#tv/match/754/at/59/both). Rose gets the first three hits. Choose **See the reversal** and switch to **Above** to spot where Jade turns the fight. Pause, drag the view, then send a friend the shot.
+
+This ten-second 3D reconstruction comes from round 754 at Lantern Reach. The saved match replayed through all 50 checkpoints. We checked the poses in both directions and opened the same paused hit in another tab. A dropped transfer on the first public visit led to [a retry that keeps the angle](https://github.com/DrealR/reemy/commit/e56bb20). We interrupted transfers locally to test both automatic and manual recovery. The [player](https://github.com/DrealR/reemy/commit/0a720cf) runs in the browser. Which view made the reversal easiest to read?
+
 ## December 28 · Harbor 48 is on public Play
 
 **Checked on both sites at 02:50 UTC.** [Play as Reemy](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&circuit&play) or [take the train](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&commons&city). Each tournament runs in your browser. Watch stays in the round. City leaves the tournament.
