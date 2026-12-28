@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · Ask a room, film your own view
+
+[Enter the harbor](https://chimeraverse.org/join). Choose **Build → Invite**, give a friend the room code, then **Test an idea → Family → Compare both plans → Ask the room**. With six blocks on each bank, a local garden repairs 12 of 12 places. Paying two blocks for a shared ferry leaves 10. Try another split or run 100 cases to see when a ferry helps. Each person can suggest a plan, reply, change their mind or pass. A question lasts three minutes. The story you typed stays on your device. Agreement never spends anyone’s blocks.
+
+**Build → Share POV → Record my view** captures eight silent seconds of the game. Turn the camera, then play your take on the six sides of your rooftop screen. Save the clip before closing the tab if you want to keep it. Following a camera in the room is separate. Recording does not turn on a mic or send a clip to the room.
+
+On the public site, two test tabs tried a split decision, changed it to agreement and withdrew the question. One played a 7.96-second take and the other received no video or invitation. Tested with two browser tabs, still awaiting a family playthrough. The room tests include 1,281 possible reply counts. [Site revision](https://github.com/DrealR/reemy/commit/2c26947).
+
 ## December 28 · Keep a harbor
 
 [See all three projects](https://chimeraverse.org/join#harbor/bridge-cistern-beacon/18/high). Press **Watch it grow**, pause, and switch to the canal. Or [look across the first tank](https://chimeraverse.org/join#harbor/bridge-cistern/7/side).
