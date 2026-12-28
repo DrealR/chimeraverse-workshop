@@ -1,8 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Stars</title><meta name="description" content="Four planets in one sky. Pick one and fly there."><link rel="icon" href="data:,">
+<!-- every file at once --><link rel="modulepreload" href="map.mjs"><link rel="modulepreload" href="planets.mjs"><link rel="modulepreload" href="space.mjs"><link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="jet.mjs"><link rel="modulepreload" href="buggy.mjs"><link rel="modulepreload" href="sound.mjs"><!-- -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#0a1230;color:#f4f1ea;font:600 17px/1.25 "Bahnschrift","DIN Alternate","Avenir Next","Roboto",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}.open canvas{opacity:1}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 svg{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 h1{position:fixed;z-index:2;left:max(26px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top));font-size:clamp(30px,3.4vw,54px);line-height:1;font-weight:700;letter-spacing:-.015em;pointer-events:none}

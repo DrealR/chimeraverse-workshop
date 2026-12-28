@@ -32,14 +32,18 @@ export const blade = (pts, thick, axis = 'x') => {
 }
 export const at = (g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1) => { const m = new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), Array.isArray(s) ? new T.Vector3(...s) : new T.Vector3(s, s, s)); g = g.clone().applyMatrix4(m); if (m.determinant() < 0) { if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]); const i = g.index.array; for (let k = 0; k < i.length; k += 3) { const t = i[k]; i[k] = i[k + 1]; i[k + 1] = t } } return g }
 export const both = g => [g, at(g, 0, 0, 0, 0, 0, 0, [-1, 1, 1])]
+// which corners sit in the same spot: whole numbers in a table, not text, so a page opens sooner
+const corners = (P, fine) => { const n = P.length / 3, Q = new Int32Array(P.length), size = 1 << Math.ceil(Math.log2(n * 2 + 2)), at_ = new Int32Array(size).fill(-1), next = new Int32Array(n).fill(-1), last = new Int32Array(n), first = new Int32Array(n)
+  for (let i = 0; i < P.length; i++) Q[i] = Math.round(P[i] * fine)
+  for (let v = 0; v < n; v++) { const x = Q[v * 3], y = Q[v * 3 + 1], z = Q[v * 3 + 2]; let h = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791); h = (h ^ h >>> 15) & size - 1; let o; while ((o = at_[h]) >= 0 && (Q[o * 3] !== x || Q[o * 3 + 1] !== y || Q[o * 3 + 2] !== z)) h = h + 1 & size - 1; if (o < 0) { at_[h] = last[v] = first[v] = v } else { first[v] = o; next[last[o]] = v; last[o] = v } }
+  return {first, next} }
+const flat_ = gs => { let n = 0; for (const g of gs) n += (g.index ? g.index.count : g.attributes.position.count) * 3; const P = new Float32Array(n); let k = 0; for (const g of gs) { const a = g.attributes.position.array, q = g.index?.array; if (q) for (let i = 0; i < q.length; i++) { const j = q[i] * 3; P[k++] = a[j]; P[k++] = a[j + 1]; P[k++] = a[j + 2] } else { P.set(a, k); k += a.length } } return P }
 // join many shapes into one, keeping hard edges hard and round parts round
 export const join = (list, angle = 38) => {
-  const P = [], limit = Math.cos(angle * Math.PI / 180); for (let g of list.flat(9)) { g = g.index ? g.toNonIndexed() : g; for (const v of g.attributes.position.array) P.push(v) }
-  const n = P.length / 9, F = new Float32Array(n * 3), A = new T.Vector3, B = new T.Vector3, C = new T.Vector3, near = new Map, out = new Float32Array(P.length), keep = []
-  for (let f = 0; f < n; f++) { A.fromArray(P, f * 9); B.fromArray(P, f * 9 + 3).sub(A); C.fromArray(P, f * 9 + 6).sub(A); B.cross(C); keep.push(B.length()); B.toArray(F, f * 3) }
-  const key = i => Math.round(P[i] * 2000) + ',' + Math.round(P[i + 1] * 2000) + ',' + Math.round(P[i + 2] * 2000); for (let i = 0; i < P.length; i += 3) { const k = key(i); let l = near.get(k); if (!l) near.set(k, l = []); l.push(i / 9 | 0) }
-  for (let i = 0; i < P.length; i += 3) { const f = i / 9 | 0; A.fromArray(F, f * 3); const a = keep[f] || 1; C.set(0, 0, 0); for (const o of near.get(key(i))) { B.fromArray(F, o * 3); if (B.dot(A) / (a * (keep[o] || 1)) > limit) C.add(B) } if (!C.lengthSq()) C.set(0, 1, 0); C.normalize().toArray(out, i) }
-  const g = new T.BufferGeometry; g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(out, 3)); return g
+  const P = flat_(list.flat(9)), limit = Math.cos(angle * Math.PI / 180), n = P.length / 9, F = new Float32Array(n * 3), big = new Float64Array(n), out = new Float32Array(P.length), {first, next} = corners(P, 2000)
+  for (let f = 0; f < n; f++) { const i = f * 9, ax = P[i + 3] - P[i], ay = P[i + 4] - P[i + 1], az = P[i + 5] - P[i + 2], bx = P[i + 6] - P[i], by = P[i + 7] - P[i + 1], bz = P[i + 8] - P[i + 2], x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx; big[f] = Math.sqrt(x * x + y * y + z * z); F[f * 3] = x; F[f * 3 + 1] = y; F[f * 3 + 2] = z }
+  for (let v = 0; v < first.length; v++) { const f = v / 3 | 0, X = F[f * 3], Y = F[f * 3 + 1], Z = F[f * 3 + 2], a = big[f] || 1; let x = 0, y = 0, z = 0; for (let u = first[v]; u >= 0; u = next[u]) { const o = u / 3 | 0, p = F[o * 3], q = F[o * 3 + 1], r = F[o * 3 + 2]; if ((p * X + q * Y + r * Z) / (a * (big[o] || 1)) > limit) { x += p; y += q; z += r } } const m = x * x + y * y + z * z; if (!m) y = 1; const k = 1 / (m ? Math.sqrt(m) : 1); out[v * 3] = x * k; out[v * 3 + 1] = y * k; out[v * 3 + 2] = z * k }
+  const g = new T.BufferGeometry; g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(out, 3)); return g
 }
 export const drum = (r, h, n = 14, r2 = r) => new T.CylinderGeometry(r2, r, h, n)
 
