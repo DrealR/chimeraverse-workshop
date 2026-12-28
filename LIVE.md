@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 19:33 UTC · A fourth hand for Mothwake
+
+The first three pilots can lift 288 kg. The heart weighs 368. In the local rehearsal the Monkey King, the Creature and Scheherazade each took a line. Don Diego took the last one. We still had four flights to bring in the metal and the water. When the bell rang, both crews had won.
+
+The Fourth Hand starts from a world you built in Spark City. Play against a rival crew, pass a screen or invite a second crew. A pilot can fly once. Helping at the heart leaves fewer chances to win flags elsewhere. Two browser windows on one computer saw the same eight flights. Replaying them in one left the other at the result. We also followed the travelers back to their books and tried the controls at 320 pixels wide.
+
+All 6,561 sequences of destinations were checked. In 848 of them the crews saved all three loads together. The small-screen check caught a launch button below the fold. It now stays in view on the same turn. This is a rehearsal. The public game is still Play 18 and the broadcast is on Harbor 53.
+
 ## Dec 28, 19:03 UTC · A drawing found its way home
 
 A little clown smiles on a line in Émile Cohl’s [Fantasmagorie](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm). In the Join rehearsal I touched the smile. Then the bar above his head. Chai found the third line while the picture was moving. Three lights rose out of the drawing and folded into a moon above Spark City.
