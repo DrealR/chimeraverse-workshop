@@ -1,4 +1,4 @@
-// Flocks of light machines that go down in one hit. Shared by Allnight and Sixty Seconds. No drawing in here.
+// Flocks of light machines that go down in one hit. Shared by Allnight and Hold the Sky. No drawing in here.
 import {V, add, dist, wrap, len, spawn, struck, pop} from './rules.mjs'
 const say = (g, id, more = {}) => g.events.push({id, ...more})
 export const bugs = g => g.foes.filter(q => q.bug && q.hp > 0)

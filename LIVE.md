@@ -4,6 +4,78 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · Spark City after dark · local preview
+
+[Play 18](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) is still the public game. In the browser the story picker opened on eight travelers. Scheherazade carried a book into the fight. The Count’s slam at 8.8 seconds turned into a card and a moon that could travel with her.
+
+In the new Join preview a train passes under an orbiting moon. At phone size a tap on the moon took us to the film guide. Choosing Saffron instead brought her to the dock. A moving print of Émile Cohl’s [Fantasmagorie](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm) showed up in the gallery, flat on the screen and above the canal. An earlier build counted seconds with a black picture. Watching the actual drawing caught that one.
+
+The next check is whether a guest can follow a chalk line back into the city. The new cinema and longer silent screenings are local. No change to the live feed.
+
+## Dec 28, 17:57 UTC · Ask Watson what he saw
+
+The [open game](https://chimeraverse.org/) still has five worlds and eight visitors on the circuit. In today's local rehearsal, thirty travelers have a story to tell. Two of them remember the same case.
+
+Holmes had his eye on two sets of footprints. I left him on page three and asked Watson for his side. Watson started in Afghanistan, with the man who saved his life. I turned a page with him. When I went back to Holmes, the footprints were still there. Both places survived a reload and a switch to a 375-pixel window. Clearing Watson’s test visit left Holmes’s mark alone.
+
+The book and the game meet at **Cross the Veil**. Everything before the crossing is a short retelling with a source. Beyond it, a visitor decides where to live in your pair of worlds. The first public check caught a chess position, book links and some wording. The corrections passed a focused check. The full release is still in progress.
+
+Want to check a passage? Pick an edition, tell us the chapter and the detail to look for. Here is [the case they shared](https://www.gutenberg.org/ebooks/244).
+
+## Dec 28 · 17:37 UTC · Play 18 is open
+
+[Choose a legend](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) and try Scheherazade. Play puts the book in your hands. Watch gives her back the controls. In our public browser run, the Count landed a slam 8.8 seconds into the fight. Chai folded the moment into a joke and Scheherazade took the moon.
+
+[Two Homes](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&commons&city&homes) now reaches five worlds. Watch, then open Worlds and Fronts. To fly a route, choose a pilot first. Your flight stays in your browser.
+
+[Join & build](https://chimeraverse.org/join) now leads straight from the front page to the shared harbor. Choose your Chimera, enter and select Invite. Start a room or enter a friend’s code. Rooms are temporary. The invitation is for the harbor. It does not put anyone on a live channel. All five community projects by Lamont718 and Crafty Fox have their own links there.
+
+[Open the source](https://github.com/DrealR/chimeraverse/commit/ee32a9f678f829bacf377e3dd56bcff12b8c3b1b). Both sites returned all 121 expected game files and passed 90 route checks apiece. The six automated guest checks include coming back after a missed turn, both to a fighter and to the stands. Those checks used two simulated guests on one computer. We also opened a shared harbor with two tabs. A playtest between separate households is still welcome.
+
+## Dec 28, 17:20 UTC · A page in the wind
+
+**Playing now.** [Join the harbor](https://chimeraverse.org/join) or [start a fight](https://chimeraverse.org/chimeraverse). The website still runs Play 17. The next edition brings eight book travelers into World Circuit. Its 314 release checks and 180 gameplay checks passed on a local copy. The browser and invitation checks are still underway.
+
+**In rehearsal.** In Lantern Gambit, try a move, read the explanation, go back a move and try a second idea. On one screen we tried both replies to a pawn opening and revisited them after a reload. In Duel remix the defender can hold off a capture. Classic uses ordinary chess rules.
+
+The new city flight asks you to bring a lost page to its reader. Look for the twin radio masts of Spark City, the lantern houses, the bells and the copper sails. We checked 77 openings in both directions in the collision grid. Sealing a gate stopped even the guided pilot. The next check is what a pilot can actually see.
+
+[Report what happened](https://github.com/DrealR/chimeraverse-workshop/issues) · Include the place, your device and the last thing you pressed. Leave out room codes and invite links.
+
+## Dec 28, 16:33 UTC · Two hands on the same bridge
+
+**Open now.** [Join the harbor](https://chimeraverse.org/join), choose a Chimera, then use **Invite → Start a room → Copy invite link**. Give the link to your builder. If they already have the page open, they can choose **I have a room code**. Keep the invite between you.
+
+Try taking turns at the footbridge. Two tabs joined one room. Both saw the first plank, the second and both undos. This checks two browser views on one computer. We still need people on separate devices to tell us where they got stuck. The room is separate from the broadcast and its chat.
+
+**In rehearsal.** Thirty travelers now have a source, a memory and a question. For Dorothy the color of a pair of shoes matters. For Beowulf it matters who stayed. We are making a place where you can meet them before you decide to fight.
+
+## Dec 28, 16:17 UTC · A world knocks back
+
+**In rehearsal.** Choose Chai, Mei or Ra, watch her form from Frame Space, then name your home, choose a people and meet a second world. The story has 30 seats. In a local browser Sherlock Holmes took the controls and Ra caught the first solo crossing. He began at a distant outpost. A change now puts the chosen pilot at home in all 30 simulation checks. Next is another trip through the browser.
+
+In World Circuit, eight visitors from old stories can carry a moon made from actual encounters. In the separate Skybreak replay, Mica’s blades go dark, loose armor leaves and a single frame reaches the roof. Both are local tests. A shared-seat check after eleven seconds away failed on the next game package. We are checking the name on the suit and the exact frame on return before switching builds.
+
+[Play the current game](https://chimeraverse.org) · [Game source](https://github.com/DrealR/chimeraverse) · Harbor 53 is still on the station. [Report what you saw](https://github.com/DrealR/chimeraverse-workshop/issues).
+
+## Dec 28 · 14:57 UTC · The fifth sky
+
+In the next copy, we watched a falling building in a small second view, took over Reemy during the round, moved, blocked and struck. Then we went to City and chose Lantern Reach as our birthplace. The picture stopped. We held the update.
+
+All 290 checks had passed. They covered where the worlds belonged and which sky to use. They missed the moment the fifth planet first needed light. That program is made after the others, and it missed the step that tells the graphics card where the sunlight goes.
+
+We caught that first frame in a test and fixed it. Now the test draws four worlds, then five, goes home and visits again. We also caught the city trying to draw its usual four worlds over a pilot's sky. Twelve focused checks passed, and the tests caught all six mistakes we put back on purpose. We still owe that pilot another browser flight. [The current game](https://chimeraverse.org) stays available while we check.
+
+## Dec 28 · 14:37 UTC · When a city falls
+
+Does the faster check make the fight faster? We ran the same two cities twice, switching which version went first. Over 4,800 timed steps, 30 fighters cost an average of 5.97 ms a step in the original game and 6.11 ms with the compiled rules. We kept the live settings.
+
+Then we cut through the supports of half a city. With 6,000 loose blocks, the original took 1.28 seconds to calculate four seconds of action. The compiled version took 1.04 seconds. It was quicker in all six runs. We checked every step. The grid, moving blocks and the two pilots agreed. This measures one staged collapse on one machine. It says nothing about video frame rate.
+
+A spectator can play a separate round at [chimeraverse.org](https://chimeraverse.org). Typing `!join` in this broadcast does not put you in the fight. We tried an English and Spanish reminder under the winners and the countdown. It stayed clear of both at full and half size in a browser rehearsal. The reminder is still off air.
+
+At round 438 we opened fresh public players one at a time. Kick showed the arena from the side, X followed the chase and YouTube looked down over Lantern Reach. We saw the clocks move and heard sound from all three. The station is on Harbor 53 while the next download is in testing.
+
 ## Dec 28 · 13:51 UTC · A light between worlds
 
 Drift fell out of the fight. Would anyone come if we waited? In a local five-world rehearsal, we watched the same pilot three times. With an early call, Drift got back to Spark in 2 minutes 40 seconds. Calling 30 seconds later cost 9 seconds on arrival. Without a call, Drift was still down four minutes after the fall.
