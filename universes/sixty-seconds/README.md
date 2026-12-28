@@ -41,3 +41,7 @@ Then open http://127.0.0.1:8500/sixty-seconds/
 - Odell's lamp goes out and the whole city goes dark until he lights it again.
 - Fill the shield and every light comes back, from his tower out. The broken glass stays broken.
 - It is only how things look. It never changes the fight. Rules in `hurt.mjs`, smoke in `hurt-look.mjs`.
+
+## The firing squad
+- When time slows down, enemy pilots with rifles stand all around you, so every bullet has somebody who fired it.
+- The red line runs from the gun that is on you. Where they stand is `POSTS` in `sight.mjs`, how they look is `squad-look.mjs`.
