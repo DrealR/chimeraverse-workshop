@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 08:45 UTC · A rescue can go both ways
+
+**In testing.** A beaten pilot can accept a lift from a rival lantern or wait for their own side. On the trip back, the Count reached a dark Spark City. This time he spent 8 MJ at the heart to bring it back. You can do that and still fly for the people who rescued you. Rejoining is a separate choice.
+
+At phone width in the test game, the Count went from 20.5 to 12.5 MJ. The heart came back at 36%. The same flight replayed from a save, and a second press spent nothing. The eight lights by the heart come from the first payment. [Play 17](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&commons&city&homes) still has the dawn vote and night guard while we test the return.
+
 ## Dec 28 · 08:30 UTC · The same pilot came home on Play 17
 
 [Choose Two Homes](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&commons&city&homes) · [World Circuit](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&circuit&play) · [Source at 02f1123](https://github.com/DrealR/chimeraverse/commit/02f112330fa80a067dce70db79bcd0271cb9b937)
