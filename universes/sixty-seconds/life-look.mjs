@@ -2,7 +2,7 @@
 // Everything on a roof belongs to the blocks under it, so when they break, it goes too.
 import {T, table, clock, NOISE} from './robot/kit.mjs'
 import {CELL, PITCH, HALF, EDGE, clamp} from './rules.mjs'
-import {eyeOn} from './look.mjs'
+import {eyeOn, hurtAt, hurtCut, HURT} from './look.mjs'
 
 // what each city is made of: leaves, trunks, grass, roofs of the spires, how bright the street lights are, and how busy the roads are
 const CITY = [
@@ -54,7 +54,7 @@ const shapes = small => { const dark = '#22252b', steel = '#6d737c', wood = '#6b
 
 // ---------- one material for all of it ----------
 const glowK = {value: 1}, snowK = {value: 0}, joyK = {value: 0}
-const stuff = () => { const m = new T.MeshStandardMaterial({vertexColors: true, roughness: .78, metalness: 0}); m.customProgramCacheKey = () => 'life'; m.onBeforeCompile = s => { Object.assign(s.uniforms, {eyeOn, clock, glowK, snowK}); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+const stuff = () => { const m = new T.MeshStandardMaterial({vertexColors: true, roughness: .78, metalness: 0}); m.customProgramCacheKey = () => 'life'; m.onBeforeCompile = s => { Object.assign(s.uniforms, {eyeOn, clock, glowK, snowK, hurtAt, hurtCut}); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
 attribute vec2 live;attribute vec4 mood;uniform float clock;varying vec3 wq;varying float lit_,up_;`).replace('#include <color_vertex>', `#include <color_vertex>
 if(color.r<.0011&&color.g<.0011&&color.b<.0011)vColor.rgb=mood.xyz*mood.xyz;`).replace('#include <begin_vertex>', `#include <begin_vertex>
 lit_=live.x;up_=normal.y*(live.y>2.5?.78:mood.w>0.?0.:.5);float ph=mood.w*40.,joy=step(.5,mood.w);
@@ -62,9 +62,9 @@ lit_=live.x;up_=normal.y*(live.y>2.5?.78:mood.w>0.?0.:.5);float ph=mood.w*40.,jo
 else if(abs(live.y)>1.5&&abs(live.y)<2.5&&joy<.5){float b=-sin(clock*7.+ph)*.55*sign(live.y),c=cos(b),d=sin(b);vec3 q=transformed-vec3(0.,.82,0.);q.yz=vec2(c*q.y-d*q.z,d*q.y+c*q.z);transformed=q+vec3(0.,.82,0.);}
 else if(live.y>2.5){float a=sin(clock*1.3+instanceMatrix[3].x*.21+instanceMatrix[3].z*.17)*.022;transformed.x+=a*transformed.y;transformed.z+=a*.6*transformed.y;}}
 wq=(instanceMatrix*vec4(transformed,1.)).xyz;`)
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 wq;varying float lit_,up_;uniform vec3 eyeOn;uniform float glowK,snowK;').replace('#include <color_fragment>', `#include <color_fragment>
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${HURT}varying vec3 wq;varying float lit_,up_;uniform vec3 eyeOn;uniform float glowK,snowK;`).replace('#include <color_fragment>', `#include <color_fragment>
 {vec3 h_=eyeOn-cameraPosition,o_=wq-cameraPosition;float L_=length(h_);h_/=L_;float a_=dot(o_,h_),r_=length(o_-h_*a_),n_=length(o_),d_=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))));if(n_<9.&&d_>smoothstep(3.,9.,n_))discard;if(a_<L_+2.&&r_<8.&&d_>smoothstep(3.5,8.,r_)*.8)discard;}
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.8,.9),snowK*smoothstep(.2,.75,up_)*step(lit_,.1)*.85);`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*lit_*glowK;') }; return m }
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.8,.9),snowK*smoothstep(.2,.75,up_)*step(lit_,.1)*.85);`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*lit_*glowK*(1.-.97*offAt(wq,.4)*step(2.6,wq.y));') }; return m }
 
 // the parks: grass with paths, or a ball court. One flat square each, all of it painted here
 const parks = () => { const m = new T.MeshStandardMaterial({roughness: .95}), grass = {value: new T.Vector3}; m.customProgramCacheKey = () => 'parks'; m.onBeforeCompile = s => { Object.assign(s.uniforms, {table, grass, snowK}); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float kind;varying float kd;varying vec2 pk,pw;').replace('#include <begin_vertex>', '#include <begin_vertex>\npk=position.xz;kd=kind;pw=(instanceMatrix*vec4(position,1.)).xz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${NOISE}\nuniform vec3 grass;uniform float snowK;varying float kd;varying vec2 pk,pw;float ln(float d,float w){return smoothstep(w+.05,w-.02,abs(d));}`).replace('#include <color_fragment>', `#include <color_fragment>

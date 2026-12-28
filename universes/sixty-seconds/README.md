@@ -35,3 +35,9 @@ Then open http://127.0.0.1:8500/sixty-seconds/
 - Some machines go after him instead of you. One hit pulls each one off, and he pays you back with Surge and armor.
 - If nobody helps, his lamp goes out for a few seconds and the shield leaks a little. He is never hurt, and it never ends the game.
 - Rules and lines in `keeper.mjs`, looks in `keeper-look.mjs`.
+
+## The city shows the damage
+- Go down and a building is hit: windows break, it smokes, and the blocks around it lose power.
+- Odell's lamp goes out and the whole city goes dark until he lights it again.
+- Fill the shield and every light comes back, from his tower out. The broken glass stays broken.
+- It is only how things look. It never changes the fight. Rules in `hurt.mjs`, smoke in `hurt-look.mjs`.
