@@ -63,3 +63,8 @@ export const rumble = k => { tone(44, 30, .7, .6 * k, {a: .15, wet: .4}); hiss(1
 export const erupt = () => { play('wreck', .9, .62, .3); hiss(700, 90, 1.5, 1, {type: 'lowpass', a: .02, wet: .5}); tone(70, 22, 1.1, 1.1, {wet: .4}) }
 // lightning: a hard crack, a fizz, and the air closing behind it
 export const zap = k => { hiss(7000, 900, .09, 1 * k, {a: .001, q: .6}); play('clash', .5 * k, 1.35, .15); for (let i = 0; i < 5; i++) hiss(3800 + Math.random() * 3000, 1800, .035, .5 * k, {a: .002, q: 1.2, wait: .05 + Math.random() * .22}); if (k > .8) { play('heavy', .5, 1.25, .02); hiss(240, 50, 1.5, .8, {type: 'lowpass', a: .03, wet: .6}) } }
+
+// bullet sight: the world winding down, your own heart, a shot sliding past your head, and all of it thrown back
+export const windDown = () => { tone(240, 34, 1.3, .7, {type: 'sawtooth', cut: 600, a: .02, wet: .6}); hiss(5200, 130, 1.3, .7, {type: 'lowpass', a: .02, wet: .7}) }, windUp = () => { tone(40, 260, .55, .6, {type: 'sawtooth', cut: 900, a: .4, wet: .4}); hiss(160, 4200, .55, .7, {a: .42, wet: .5}) }
+export const heart = v => { tone(62, 40, .15, v, {wet: .15}); tone(54, 34, .2, v * .75, {wait: .19, wet: .15}) }, whip = (k = 1) => { hiss(3400, 420, .5, .55 * k, {a: .1, q: 2.2, wet: .6}); tone(520, 170, .5, .13 * k, {type: 'triangle', a: .09, wet: .6}) }
+export const bend = long => { tone(74, 30, long, .6, {a: .1, wet: .7}); for (let i = 0; i < 9; i++) { hiss(r(2200, 4200), r(300, 700), .55, r(.2, .42), {a: .14, q: 2, wait: .25 + i * long / 11, wet: .7}); tone(r(420, 680), r(130, 220), .5, .07, {type: 'triangle', a: .12, wait: .25 + i * long / 11, wet: .8}) } }
