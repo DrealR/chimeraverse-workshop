@@ -16,6 +16,9 @@ const pick = f => z => { const t = clamp((z - Z0) / STEP, 0, n - 1.001), i = t |
 export const roadX = pick(() => RX), roadA = pick(() => RA), across = (x, z) => (x - roadX(z)) * Math.cos(roadA(z)), at = (d, z) => roadX(z) + d / Math.cos(roadA(z))
 export const canyon = z => smooth(CANYON[0], CANYON[0] + 110, z) * (1 - smooth(CANYON[1] - 90, CANYON[1], z)), stormAt = z => smooth(STORM[0], STORM[0] + 90, z) * (1 - smooth(STORM[1] - 50, STORM[1] + 10, z))
 const inShelf = z => z > SHELF[0] - 70 && z < SHELF[1] + 60
+// the ice: a flat frozen lake, and a chute with round walls you can drive up. bend: how hard the road turns there, plus = left
+const span = (r, z, k) => r ? smooth(r[0], r[0] + k, z) * (1 - smooth(r[1] - k, r[1], z)) : 0
+export const pipeAt = z => span(COURSE.pipe, z, 60), lakeAt = z => span(COURSE.lake, z, 50), bend = z => roadA(z + 20) - roadA(z - 20)
 export const half = z => COURSE.wide + 9 * smooth(SHELF[0] - 140, SHELF[0] - 60, z) * (1 - smooth(SHELF[1] + 10, SHELF[1] + 60, z)) - 3 * canyon(z) + 5 * smooth(LIP - 160, LIP - 80, z) * (1 - smooth(FAR + 50, FAR + 130, z)) // half the width of the road
 export const land = (x, z) => {
   const d = across(x, z), e = Math.abs(d), w = half(z), can = canyon(z); let y = base(z)
@@ -29,6 +32,7 @@ export const land = (x, z) => {
     if (can > 0) { const v = smooth(0, 15, e - w + (ns(x * .06, z * .06) - .7) * 9), s = v * 4, step = (Math.floor(s) + smooth(.25, .75, s % 1)) / 4; y += can * mix(v, step, .6) * (50 + 34 * ns(x * .008 + 9, z * .008)) + can * wild * 12 * f }
   }
   if (inShelf(z)) y += 13 * smooth(2, 3.6, d) * clamp((z - SHELF[0] + 70) / 70) * (1 - smooth(SHELF[1], SHELF[1] + 4, z)) // the high road
+  if (COURSE.pipe) { const p = pipeAt(z), k = lakeAt(z) * (1 - smooth(170, 330, e)); if (p) y += p * 9.5 * Math.min(1.2, e / w) ** 2; if (k) y = mix(y, base(z), k) }
   const o = smooth(30, 120, e), a = LIP + 2 + o * (ns(x * .009, 4) * 130 - 90), b = FAR + o * (ns(x * .009, 9) * 130 - 40), gap = z > a && z < b + 1 ? smooth(a, a + 16, z) * (1 - smooth(b - 16, b, z)) : 0
   if (gap) y = mix(y, -165 + 14 * ns(x * .02, z * .02), gap)
   const f = COURSE.ford; if (f) { const k = smooth(f[0], f[0] + 60, z) * (1 - smooth(f[1] - 60, f[1], z)) * (1 - smooth(120, 230, e)); if (k) y = mix(y, f[2] - .5 - smooth(w, w + 16, e) * 6, k) } // the river crossing: shallow on the road, deep beside it
@@ -36,7 +40,7 @@ export const land = (x, z) => {
 }
 export const overGap = z => z > LIP - 1 && z < FAR + 4
 // how far left and right you can go. On the low road the high one is a wall.
-export const bounds = (z, y, out) => { const w = half(z), c = canyon(z) > .3; out.hi = c ? w - 1.2 : w + COURSE.verge; out.lo = -out.hi; out.wall = c; if (z > SHELF[0] - 30 && z < SHELF[1] && y < land(at(8, z), z) - 4) out.hi = .4; return out }
+export const bounds = (z, y, out) => { const w = half(z), c = canyon(z) > .3; const p = pipeAt(z) > .3; out.hi = c ? w - 1.2 : p ? w + 1.2 : w + COURSE.verge; out.lo = -out.hi; out.wall = c || p; if (z > SHELF[0] - 30 && z < SHELF[1] && y < land(at(8, z), z) - 4) out.hi = .4; return out }
 
 // ---------- the places ----------
 // rocks: [z, d, size]. The ones with a 4th number come down the wall as you get near. drops of water fill your charge.
@@ -70,9 +74,19 @@ export const COURSES = {
     rocks: [[560, 9, 2.4], [690, -9, 2.6], [735, 6, 2.2], [850, -7, 2.4], [2700, -8, 2.4], [2745, 7, 2.6], [4480, -8, 2.6], [4545, 7, 2.4], [4900, -9, 2.4]],
     drops: [...row(200, -8), ...row(330, 7), ...row(510, 0), ...row(660, 6, 4), ...row(820, -4, 4), ...row(1960, 0, 4), ...row(2080, 0, 5), ...row(2220, -7, 4), ...row(2350, 7, 4), ...row(2480, -6, 4), ...row(2620, 0, 5), ...row(3280, 0, 5), ...row(3400, 0, 5, 14), ...row(4430, 0, 5), ...row(4520, 0, 4), ...row(4880, 0, 4), ...row(5060, 7, 4), ...row(5200, -7, 4), ...row(5340, 5, 4)],
     ramps: [[2060, 8], [2640, 8], [4440, 7], [4935, 8]],
-    posts: [[560, 1], [735, -1], [2010, 1], [4590, 1], [4770, -1]], whirls: []}}
+    posts: [[560, 1], [735, -1], [2010, 1], [4590, 1], [4770, -1]], whirls: []},
+  // the ice. slope: where the avalanche runs. snow: where Crafty can roll a snowball. holes: thin ice [z, d, size, 1 = it cracks where you are headed]
+  ice: {id: 'ice', champ: 'Bruma', sprint: [70.4, 73], finish: 5560, end: 6360, lip: 3560, far: 4420, storm: [9e4, 9.1e4], shelf: [-9e4, -8e4], canyon: [-9e4, -8e4], wide: 16, verge: 7, shore: 0, hills: [180, 4770], slope: [66, 1000], snow: [[1070, 1960], [4500, 4730]], lake: [2010, 3230], slab: 2650, pipe: [4800, 5400], wreck: 1 / 0, giant: 1 / 0, takes: 1 / 0, close: [1800, 2640], trees: [],
+    turn: [[140, 0], [300, 16], [480, -18], [660, 16], [840, -14], [980, 0], [1150, 24], [1330, -28], [1520, 28], [1700, -24], [1860, 12], [1980, 0], [2150, 10], [2380, -12], [2600, 0], [3230, 0], [3330, 14], [3440, 0], [4470, 0], [4590, -20], [4720, 0], [4800, 0], [4900, 34], [5030, -36], [5160, 36], [5290, -30], [5390, 0], [5560, 0]],
+    base: [[-420, 264], [-70, 198], [50, 190], [980, 38], [1200, 34], [1950, 17], [2010, 16], [3230, 16], [3420, 24], [3560, 26], [4420, 5], [4520, 8], [4780, 44], [4830, 44], [5400, 7], [5560, 7]],
+    crests: [[250, 5, 60, 46, .15], [430, 6, 65, 48, -.2], [600, 6, 65, 48, .2], [780, 6.5, 70, 50, -.15], [1240, 7, 75, 50, .2], [1430, 7.5, 80, 52, -.2], [1620, 8, 80, 54, .2], [1800, 6, 70, 50, -.2], [4590, 5, 60, 44, .2]],
+    rocks: [[345, 9, 2.4], [520, -9, 2.6], [690, 8, 2.4], [880, -8, 2.6], [1110, 9, 2.4], [1290, -9, 2.8], [1480, 8, 2.6], [1660, -7, 2.4], [1760, 9, 2.6], [1900, -8, 2.4], [3300, 9, 2.6], [3380, -8, 2.4], [4555, 9, 2.4], [4660, -9, 2.6]],
+    holes: [[2130, 0, 4.6, 1], [2205, 10, 4.6], [2235, -9, 4.6], [2325, 0, 4.8, 1], [2400, -10, 4.6], [2430, 8, 4.4], [2520, 0, 4.8, 1]],
+    drops: [...row(190, 0), ...row(370, -7, 4), ...row(550, 7, 4), ...row(730, -5, 4), ...row(910, 0, 4), ...row(1060, 5, 4), ...row(1340, -5, 4), ...row(1540, 5, 4), ...row(1710, -4, 4), ...row(1870, 4, 4), ...row(2050, 0, 4), ...row(2160, -8, 4), ...row(2260, 9, 4), ...row(2350, -8, 4), ...row(2450, 9, 3), ...row(3260, 0, 4), ...row(3400, 0, 6, 15), ...row(4440, 0, 4), ...row(4600, -5, 4), ...row(4840, -12, 4), ...row(4940, 12, 5), ...row(5070, -12, 5), ...row(5200, 12, 5), ...row(5420, 0, 6)],
+    ramps: [[1165, -8], [1560, -8], [1925, 7], [4475, 8]],
+    posts: [[1240, -1], [1430, 1], [1610, -1], [4660, 1]], whirls: []}}
 export const RAMP = {long: 13, high: 3.4, wide: 3.7}
-export let ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, TREES, VINES, MILLS, BALLOONS
+export let ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, TREES, VINES, MILLS, BALLOONS, HOLES
 export const setCourse = id => {
   const C = COURSE = COURSES[id]; FINISH = C.finish; Z1 = C.end; LIP = C.lip; FAR = C.far; STORM = C.storm; SHELF = C.shelf; CANYON = C.canyon; CRESTS = C.crests; turn = table(C.turn); base = table(C.base)
   n = (Z1 - Z0) / STEP + 2; RX = new Float64Array(n); RA = new Float64Array(n); for (let i = 0; i < n; i++) { RA[i] = turn(Z0 + i * STEP) * Math.PI / 180; RX[i] = i ? RX[i - 1] + Math.tan((RA[i] + RA[i - 1]) / 2) * STEP : 0 }
@@ -86,6 +100,8 @@ export const setCourse = id => {
   RINGS = C.vines ? [120, 203, 280].map(z => ({x: at(0, LIP + z), z: LIP + z, high: 1, got: 0})) : [1, 0].flatMap(high => [0, 1, 2, 3].map(i => { const z = LIP + 65 + i * 62, d = (5 + i * 4) * (high ? 1 : -1); return {x: at(d, z), z, high, got: 0} }))
   // the kite's road through the sky: hoops that rise and sink, and balloons where a lazy line would go
   if (C.rolls) { const hoop = i => C.sky + 40 + 17 * Math.sin(i * .85), side = i => 7 * Math.sin(i * .9); RINGS = Array.from({length: 9}, (_, i) => { const z = LIP + 110 + i * 82; return {x: at(side(i), z), z, y: hoop(i), high: 1, got: 0} }); BALLOONS = [1.5, 3.5, 5.5, 7.5].map((i, k) => { const z = LIP + 110 + i * 82; return {x: at(side(i) + (k % 2 ? 3 : -3), z), z, y: hoop(i) + (k % 2 ? -21 : 21), r: 8} }) } else BALLOONS = []
+  if (C.slab) RINGS = []
+  HOLES = (C.holes || []).map(([z, d, r, aim]) => ({z, d, r, aim: aim ? 1 : 0, x: at(d, z), y: land(at(d, z), z)}))
   MILLS = (C.mills || []).map(([z, turn, phase]) => ({z, turn, phase, x: at(0, z), y: land(at(0, z), z)}))
   POSTS = C.posts.map(([z, side]) => { const d = side * (half(z) + (canyon(z) > .3 ? .6 : 3)), x = at(d, z); return {z, side, x, y: land(x, z), top: 11} })
   WHIRLS = C.whirls.map(([z, way, d = 0]) => ({z, way, d, x: at(d, z), y: land(at(d, z), z)}))

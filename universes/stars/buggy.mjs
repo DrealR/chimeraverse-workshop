@@ -46,7 +46,7 @@ const scarf = (to, y, color) => { const f = group(to, -.08, y, -.22), out = []; 
 const antler = (s, k = 1, col = '#dcc9a0') => [[pipe([[0, 0, 0], [s * .5 * k, .35 * k, -.1 * k], [s * .95 * k, .95 * k, 0], [s * .85 * k, 1.75 * k, .25 * k]], .075 * k, 6, 10), col], [pipe([[s * .42 * k, .3 * k, -.08 * k], [s * .5 * k, .6 * k, .28 * k], [s * .42 * k, .95 * k, .5 * k]], .055 * k, 5, 6), col], [pipe([[s * .85 * k, .75 * k, -.02 * k], [s * 1.25 * k, 1.05 * k, .1 * k], [s * 1.5 * k, 1.55 * k, .15 * k]], .055 * k, 5, 6), col], [pipe([[s * .95 * k, 1.2 * k, .1 * k], [s * .65 * k, 1.5 * k, .4 * k], [s * .55 * k, 1.85 * k, .5 * k]], .05 * k, 5, 6), col]]
 
 // ---------- the cousins' buggy ----------
-const makeBuggy = (trophy, horns, plumes, won) => {
+const makeBuggy = (trophy, horns, plumes, won, ship) => {
   const root = new T.Group, b = group(root), P = won ? '#ff9a0d' : '#d9622b', C = won ? '#fff6dc' : '#f2e2c4', S = '#3d3632', tube = '#4b433d', teal = '#1fa7a0', gold = won ? '#d9622b' : '#f4bd37'
   b.add(mesh([
     [hull([[2.35, .2, .32, .16, .62, .78, .9], [1.75, .4, .56, .4, .55, .86, 1.1], [.85, .56, .74, .6, .52, .86, 1.22], [-.2, .6, .82, .74, .5, .86, 1.1], [-1.25, .56, .78, .7, .55, .9, 1.16], [-1.6, .4, .56, .5, .72, .95, 1.1]]), P],
@@ -62,6 +62,7 @@ const makeBuggy = (trophy, horns, plumes, won) => {
   const flag = []; { let a = group(b, .62, 3.5, -1.62); for (let i = 0; i < 4; i++) { const h = group(a, 0, 0, i ? -.24 : 0); h.add(mesh([[box(.02, .36 - i * .06, .26).translate(0, 0, -.12), i % 2 ? '#f7ead0' : gold]], fur, 10)); flag.push(h); a = h } }
   if (trophy) b.add(mesh(both(s => [[tris([[[s * .5, 1.12, -1.2], [s * .62, 2.5, -2.5], [s * .5, 1.12, -2.3]], [[s * .5, 1.12, -2.3], [s * .62, 2.5, -2.5], [s * .44, 1.12, -1.2]]]), '#fbf6ec'], [bar([s * .5, 1.12, -1.2], [s * .62, 2.5, -2.5], .035), '#a0348c']]), new T.MeshStandardMaterial({vertexColors: true, side: T.DoubleSide, roughness: .4}))) // Mirage's fins, once you have earned them
   if (horns) b.add(mesh(both(s => antler(s, .62).map(([g, c]) => [at(g, s * .28, 1.0, 2.1, .9), c])), dark, 50)) // Thorn's old antlers, once you have earned them
+  if (ship) b.add(mesh([[pipe([[-.3, .96, 2.0], [-.3, 1.62, 2.02], [0, 1.78, 2.02], [.3, 1.62, 2.02], [.3, .96, 2.0]], .035), '#8d4a31'], [loft([[-.5, .25, .25], [-.46, .235, .235], [-.3, .17, .17], [-.1, .14, .14], [-.02, .05, .05]], 14).translate(0, 1.72, 2.02), '#ffc02e'], [ball(.075, 8).translate(0, 1.19, 2.02), '#8d4a31']], dark, 50)) // the bell off Bruma's ship, once you have earned it
   if (plumes) b.add(mesh(both(s => [0, 1, 2].flatMap(i => { const a = [s * .6, 2.16, -.6], q = [s * (1.0 + i * .5), 3.5 - i * .5, -1.7 - i * .16], m = [s * (.62 + i * .3), 3.0 - i * .4, -1.5]; return [[tris([[a, m, q], [a, q, [s * (.95 + i * .42), 2.7 - i * .28, -1.0]]]), i % 2 ? '#fff6e0' : '#2f7fc4'], [bar(a, q, .025), '#ffc83d']] })), new T.MeshStandardMaterial({vertexColors: true, side: T.DoubleSide, roughness: .6}))) // Gale's long feathers, once you have earned them
   const W = wheels(b, [[1.28, 1.62, .56, .42, 0], [-1.28, 1.62, .56, .42, 0], [1.34, -1.4, .72, .62, 1], [-1.34, -1.4, .72, .62, 1]], '#f2e2c4')
   const flames = [1, -1].map(s => { const f = new T.Mesh(new T.ConeGeometry(.15, 1, 9, 1, true).rotateX(-Math.PI / 2).translate(0, 0, -.5), new T.MeshBasicMaterial({color: new T.Color('#64e6ff').multiplyScalar(1.6), transparent: true, opacity: .85, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false})); f.position.set(s * .4, 1.68, -2.42); f.rotation.x = .5; b.add(f); return f })
@@ -84,7 +85,7 @@ const makeBuggy = (trophy, horns, plumes, won) => {
 export const makeCousins = ren => {
   const env = {envMap: shine(ren), envMapIntensity: 1}; body = paint({rough: .42, shine: .3, dust: .4, ...env}); dark = paint({rough: .5, shine: .6, dust: .3, ...env}); fur = paint({rough: .92, shine: 0, dust: .06, side: T.DoubleSide, ...env}); hot = new T.MeshBasicMaterial({color: new T.Color('#fff0c0').multiplyScalar(1.2), toneMapped: false})
   // what the player has won in the races shows here too
-  const won = n => { try { return localStorage.getItem('dustkin.' + n) === '1' } catch { return false } }, B = makeBuggy(won('fins'), won('horns'), won('plumes'), won('gold')), {sin, max} = Math
+  const won = n => { try { return localStorage.getItem('dustkin.' + n) === '1' } catch { return false } }, B = makeBuggy(won('fins'), won('horns'), won('plumes'), won('gold'), won('bell')), {sin, max} = Math
   const flow = (list, k, time) => list.forEach((h, i) => { h.rotation.y = sin(time * (7 + k * 4) - i * 1.1) * (.16 + .1 * i); h.rotation.x = sin(time * (5 + k * 3) - i * .9) * .12 + (i ? -.03 : -.15) })
   return {root: B.root, step: (dt, k, time) => { const hop = max(0, sin(time * 4.2)) * k
     B.b.position.y = .06 * sin(time * 11) * sin(time * 2.3) + hop * .7; B.b.rotation.x = -.05 * sin(time * 5.1) - hop * .14; B.b.rotation.z = .03 * sin(time * 3.7); B.W.forEach(w => { w.o.rotation.x += dt * (7 + k * 9); w.hold.position.y = w.r - hop * .16 })
