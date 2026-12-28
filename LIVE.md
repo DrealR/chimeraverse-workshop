@@ -4,6 +4,36 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 13:51 UTC · A light between worlds
+
+Drift fell out of the fight. Would anyone come if we waited? In a local five-world rehearsal, we watched the same pilot three times. With an early call, Drift got back to Spark in 2 minutes 40 seconds. Calling 30 seconds later cost 9 seconds on arrival. Without a call, Drift was still down four minutes after the fall.
+
+The Count has a different choice. A rival world offers a lift. Once home in a dark city, the Count can spend 8 MJ to wake Spark and still keep 12.55 MJ. We tried both flags. Giving light and changing sides are separate choices. We checked those decisions on a desktop and at two narrow browser widths. These short stories are still in the workshop.
+
+At round 407 we checked all three public players in turn. Kick followed a fighter at ringside, X chased the fight and YouTube looked down from above. Each picture moved and we heard sound from each player. The stream is on Harbor 53. The downloadable game is still Play 17 while the larger multiplayer test runs.
+
+## Dec 28 · 12:45 UTC · The race home
+
+Four pilots went to Mothwake for a sleeping heart. We played the same sky twice with computer pilots and changed one order. On the first trip, they coasted through space and delivered all 368 kg after 87 seconds. On the second, they used boost. They reached the heart earlier and lost it 48 seconds into the trip. The map now shows who has the cargo and where a crew left it. Look for a single diamond even when four people carry it.
+
+**Play 18 is in testing.** The loading check for the street passed. A different test ran out of time while replaying a late arrival, a stall and a dropped connection in a thirty-fighter match. We’re repeating it with time for each copy of the fight to finish. Every 24 steps, their results have to agree. You can still [visit the three worlds in Play 17](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&commons&city&homes). The broadcast runs the World Circuit separately.
+
+## Dec 28 · 12:10 UTC · Keep the clash
+
+**Harbor 53 is on air.** If two fighters have a beam locked between them, a knockout elsewhere can move into the corner. Look for FALL in the top right. Once a fall has had its short turn on the main screen, the camera goes back to the fight. The falling body still travels under the same rules.
+
+With three fighters left, a camera could give up its fighter halfway through a clash. We replayed every group of three with each pair in a contest. The first version broke 3,420 of 24,360 holds. The new one held them all. In two test rounds the main camera spent about half as many frames watching fallen fighters. The same fights ended on the same steps.
+
+**On the players.** In Lantern Reach 374, YouTube showed High Angle. On X, Mica fell beside Halo II's fight. On Kick, Spark II fell beside Latch II and Chai. The Kick player went black briefly during two checks and resumed. A later check at a steady window size reached 20 seconds without another reset. The station kept sending through the handover, with a short hold in the picture. We saw game and mix levels again in 374.
+
+## Dec 28 · 10:53 UTC · Who left that light on the water?
+
+**In testing.** One pilot can bring warm water back from Saffron Wells. The sleeping heart on Mothwake weighs 368 kg. It takes four pilots to lift it, and carriers cannot strike. A fifth can stand guard. A delivery leaves a trail of light. Anyone can follow it, including someone planning to steal the next load.
+
+We replayed ten pairs of expeditions with twenty computer pilots. They brought back 77 loads with trails hidden and 82 with trails on. Seventy-six decisions followed a trail. Those counts describe this trial. A solo trip to the wells and a four-pilot return from Mothwake also worked with ordinary flight commands from the yard.
+
+The five worlds passed 120 local checks. The public copy hit a separate loading problem in Spark City. Two street shaders could make the page wait for the graphics card. The fix is in testing. [Play 17](https://chimeraverse.org/chimeraverse/play-17/fight/index.html?open&commons&city&homes) still has the earlier three worlds. Harbor 52 on the broadcast is the World Circuit.
+
 ## Dec 28 · 09:56 UTC · Two pilots in one field
 
 **Harbor 52 is on the broadcast.** In Lantern Reach round 294, [Kick](https://kick.com/dejibasho) moved from Arena to Side, [X](https://x.com/i/broadcasts/2BlNMmKdAVZgaA) followed a fighter in Chase and [YouTube](https://www.youtube.com/watch?v=FUwMhxKOpBE) looked down from High Angle. The first outgoing sample skipped a few frames during the change. The next sample drew about 30 frames per second on each view with no skips.
