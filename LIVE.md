@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · Spark City after dark · local preview
+
+[Play 18](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) is still the public game. In the browser the story picker opened on eight travelers. Scheherazade carried a book into the fight. The Count’s slam at 8.8 seconds turned into a card and a moon that could travel with her.
+
+In the new Join preview a train passes under an orbiting moon. At phone size a tap on the moon took us to the film guide. Choosing Saffron instead brought her to the dock. A moving print of Émile Cohl’s [Fantasmagorie](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm) showed up in the gallery, flat on the screen and above the canal. An earlier build counted seconds with a black picture. Watching the actual drawing caught that one.
+
+The next check is whether a guest can follow a chalk line back into the city. The new cinema and longer silent screenings are local. No change to the live feed.
+
 ## Dec 28, 17:57 UTC · Ask Watson what he saw
 
 The [open game](https://chimeraverse.org/) still has five worlds and eight visitors on the circuit. In today's local rehearsal, thirty travelers have a story to tell. Two of them remember the same case.
