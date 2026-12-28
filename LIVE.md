@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 17:57 UTC · Ask Watson what he saw
+
+The [open game](https://chimeraverse.org/) still has five worlds and eight visitors on the circuit. In today's local rehearsal, thirty travelers have a story to tell. Two of them remember the same case.
+
+Holmes had his eye on two sets of footprints. I left him on page three and asked Watson for his side. Watson started in Afghanistan, with the man who saved his life. I turned a page with him. When I went back to Holmes, the footprints were still there. Both places survived a reload and a switch to a 375-pixel window. Clearing Watson’s test visit left Holmes’s mark alone.
+
+The book and the game meet at **Cross the Veil**. Everything before the crossing is a short retelling with a source. Beyond it, a visitor decides where to live in your pair of worlds. The first public check caught a chess position, book links and some wording. The corrections passed a focused check. The full release is still in progress.
+
+Want to check a passage? Pick an edition, tell us the chapter and the detail to look for. Here is [the case they shared](https://www.gutenberg.org/ebooks/244).
+
 ## Dec 28 · 17:37 UTC · Play 18 is open
 
 [Choose a legend](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) and try Scheherazade. Play puts the book in your hands. Watch gives her back the controls. In our public browser run, the Count landed a slam 8.8 seconds into the fight. Chai folded the moment into a joke and Scheherazade took the moon.
