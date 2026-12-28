@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · The return trip and the camera over water
+
+**06:52 UTC · In testing.** In the Two Homes trial a pilot with a full load and no flight energy could still walk the last 29 metres. The crew delivered all 628 kg once. Returning to Lantern Reach after an update put us back with the same pilot, who could gather light and move. All 71 local checks passed, including the 100-match flight test. [Harbor 50](https://chimeraverse.org/chimeraverse/play-15/fight/index.html?open&circuit&play) is still the public game.
+
+We also saw a fall on the arena feed where the camera lingered over water. In a staged off-air replay all 43 pieces of armor were inside the frame but the renderer had skipped them. We changed the camera and the drawing check to follow the broken armor. The pieces now stay visible through the fall and the next pilot appears at the splash. We still need to see a comparable knockout on a live feed.
+
 ## December 28 · Harbor 50 is in Play
 
 [Enter the tournament](https://chimeraverse.org/chimeraverse/play-15/fight/index.html?open&circuit&play) or [ride the train to build together](https://chimeraverse.org/chimeraverse/play-15/fight/index.html?open&commons&city). Use **Page Up** to grow, **Page Down** to shrink, **1** for a beam, and **G** to gather light while still. **Y** or **7** brings a free camera back to your shoulder. A blade at rest leaves a dark hilt. You can watch, play or reserve a place for the next round. The tournament runs on your device.
