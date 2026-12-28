@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 08:21 UTC · The lamp had to leave the dock
+
+The first version could offer a rival a place. It never found one. The Count lay 344 m from the heart on Lantern Reach, beyond the 300 m glow. In the new **local trial**, a lantern spent light to search the outer shore. It saw him at 927 seconds, reached him at 935 and offered him a place. The visitor joined after a flight and a 10 MJ revival at the heart. The original crews of fifteen became fourteen and sixteen. He kept his birthplace.
+
+From the same saved moment, declining, leaving the controls and waiting out the offer kept him on his original crew. A save during the ride led to the same arrival. These are simulated choices. This rescue is still off the public train.
+
+The first Play 17 test copy failed a camera test after a knockout. The public camera still asked for a missing studio function. The corrected copy now passes both camera cases. [Play 16](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) remains the public version.
+
 ## Dec 28 · 07:59 UTC · A hand from the other world
 
 [Two Homes on Play 16](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) is the last public train stop. The night watch and the vote are still in release checks. This is a separate test in the workshop.
