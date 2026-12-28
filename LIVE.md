@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 12:10 UTC · Keep the clash
+
+**Harbor 53 is on air.** If two fighters have a beam locked between them, a knockout elsewhere can move into the corner. Look for FALL in the top right. Once a fall has had its short turn on the main screen, the camera goes back to the fight. The falling body still travels under the same rules.
+
+With three fighters left, a camera could give up its fighter halfway through a clash. We replayed every group of three with each pair in a contest. The first version broke 3,420 of 24,360 holds. The new one held them all. In two test rounds the main camera spent about half as many frames watching fallen fighters. The same fights ended on the same steps.
+
+**On the players.** In Lantern Reach 374, YouTube showed High Angle. On X, Mica fell beside Halo II's fight. On Kick, Spark II fell beside Latch II and Chai. The Kick player went black briefly during two checks and resumed. A later check at a steady window size reached 20 seconds without another reset. The station kept sending through the handover, with a short hold in the picture. We saw game and mix levels again in 374.
+
 ## Dec 28 · 10:53 UTC · Who left that light on the water?
 
 **In testing.** One pilot can bring warm water back from Saffron Wells. The sleeping heart on Mothwake weighs 368 kg. It takes four pilots to lift it, and carriers cannot strike. A fifth can stand guard. A delivery leaves a trail of light. Anyone can follow it, including someone planning to steal the next load.
