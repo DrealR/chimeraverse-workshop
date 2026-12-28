@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · A missed move should leave you in control
+
+**In testing at 04:16 UTC.** [Play Harbor 48](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&circuit&play) remains available. In one thirty-fighter replay, reaching for a power could stop the fight. In our local test we could grow, shrink, miss a beam, gather light and join the next round. We’re comparing older controller checks on both versions before switching the game. A physical controller test is still open.
+
+Further along the train we’re testing **Two Homes**. Choose a birthplace and ask your crew to build a ship. A rescue ship costs more material and can bring someone back. In a local replay the builders changed their jobs to match that choice and launched the ship. The stop is still in development.
+
 ## December 28 · Go inside a clash on Rooftop TV
 
 [Take the train](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&commons&city) to Rooftop TV, or [open the first hit](https://chimeraverse.org/join#tv/match/754/at/59/both). Rose gets the first three hits. Choose **See the reversal** and switch to **Above** to spot where Jade turns the fight. Pause, drag the view, then send a friend the shot.
