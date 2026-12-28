@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 07:48 UTC · Who gets to build at sunrise?
+
+[Play 16](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) is still the public train stop. Harbor 51 is on the broadcast. We’re testing the night watch and morning vote off air.
+
+In a replay of sky 405, eleven volunteers raised a guardian at Spark. Each lent some light and kept enough to get back. The keyboard missed the Raise button at first. We fixed it and watched a pilot lend 10 MJ with U, gather with G, then lend another 2 MJ.
+
+In the morning, Lantern Reach chose a rescue light. Its daytime calls got Yarrow and Achilles home. Under a second siege Spark’s lantern got stuck at the dock with a passenger. We let an intact lantern pay 8 MJ to restart its heart once on a new day. This time Captain Nemo stood up and voted. Next we’re checking other skies and what visitors see on a narrow screen.
+
+[Report a problem](https://github.com/DrealR/chimeraverse/issues) with the sky, world and what you tried. Keep your saved game on your device.
+
 ## Dec 28 · 07:22 UTC · Follow the falling armor
 
 In Spark City 153 the camera watched empty water for four seconds after a knockout. The armor was falling away from the pilot. We aimed at the falling pieces, then found they were still being hidden whenever the pilot left the picture. Now the lens follows the loose metal for a short beat and returns to the fight.
