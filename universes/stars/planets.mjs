@@ -4,7 +4,7 @@ export const PLANETS = [
   {id: 'threadwell', name: 'Threadwell', line: 'Bring the sea home', color: '#e08a55', size: .84},
   {id: 'undertow', name: 'Undertow', line: 'Take back the stolen sea', color: '#1d8f98', size: .98},
   {id: 'allnight', name: 'Allnight', line: 'Light up a dark city', color: '#2a2f63', size: .94},
-  {id: 'dustkin', name: 'Dustkin', line: 'Race with the fox cousins', color: '#e3a45c', size: 1, gap: .1},
+  {id: 'dustkin', name: 'Dustkin', line: 'Race with the fox cousins', color: '#e3a45c', size: .93, gap: .1},
 ]
 // across and down, as parts of the screen, for the middle of each planet
 const SPOTS = {
