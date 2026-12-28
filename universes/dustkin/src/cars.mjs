@@ -20,8 +20,8 @@ const scarf = (to, y, color) => { const f = group(to, -.08, y, -.22), out = []; 
 const antler = (s, k = 1, col = '#dcc9a0') => [[pipe([[0, 0, 0], [s * .5 * k, .35 * k, -.1 * k], [s * .95 * k, .95 * k, 0], [s * .85 * k, 1.75 * k, .25 * k]], .075 * k, 6, 10), col], [pipe([[s * .42 * k, .3 * k, -.08 * k], [s * .5 * k, .6 * k, .28 * k], [s * .42 * k, .95 * k, .5 * k]], .055 * k, 5, 6), col], [pipe([[s * .85 * k, .75 * k, -.02 * k], [s * 1.25 * k, 1.05 * k, .1 * k], [s * 1.5 * k, 1.55 * k, .15 * k]], .055 * k, 5, 6), col], [pipe([[s * .95 * k, 1.2 * k, .1 * k], [s * .65 * k, 1.5 * k, .4 * k], [s * .55 * k, 1.85 * k, .5 * k]], .05 * k, 5, 6), col]]
 
 // ---------- the cousins' buggy ----------
-export const makeBuggy = (trophy, horns, plumes) => {
-  const root = new T.Group, b = group(root), P = '#d9622b', C = '#f2e2c4', S = '#3d3632', tube = '#4b433d', teal = '#1fa7a0', gold = '#f4bd37'
+export const makeBuggy = (trophy, horns, plumes, won) => {
+  const root = new T.Group, b = group(root), P = won ? '#ff9a0d' : '#d9622b', C = won ? '#fff6dc' : '#f2e2c4', S = '#3d3632', tube = '#4b433d', teal = '#1fa7a0', gold = won ? '#d9622b' : '#f4bd37'
   b.add(mesh([
     [hull([[2.35, .2, .32, .16, .62, .78, .9], [1.75, .4, .56, .4, .55, .86, 1.1], [.85, .56, .74, .6, .52, .86, 1.22], [-.2, .6, .82, .74, .5, .86, 1.1], [-1.25, .56, .78, .7, .55, .9, 1.16], [-1.6, .4, .56, .5, .72, .95, 1.1]]), P],
     [hull([[2.4, .1, .16, .08, .72, .82, .93], [1.75, .13, .2, .17, .9, 1.02, 1.135], [.86, .16, .26, .22, .95, 1.12, 1.255]]), C], ...both(s => [
@@ -129,3 +129,8 @@ export const makeWhale = (back = '#b9703f', belly = '#f3dcb4', fin = '#8d4f2c', 
   const list = [[tris(L[0]), back], [tris(L[1]), belly]]; for (const s of [1, -1]) list.push([at(loft([[0, 1.6, .4], [4, 1.5, .3, 0, -1], [8, .7, .15, 0, -3.2], [9.5, .1, .05, 0, -4.6]], 8), s * 4.6, -1.2, 6, 0, 0, -s * 1.95), back], [ball(.42, 10).translate(s * 4.15, .5, 12), '#231a15'], [ball(.14, 6).translate(s * 4.4, .72, 12.25), '#ffffff']); for (let i = 0; i < 6; i++) list.push([new T.ConeGeometry(.9 - i * .1, 1.7 - i * .18, 5).translate(0, 3.9 - i * .35 - (i > 3 ? (i - 3) * .3 : 0), 5 - i * 3.4), fin])
   const o = new T.Mesh(fuse(list, 55), m); o.castShadow = true; g.add(o); const fl = new T.Group; fl.position.z = -17.5; fl.add(new T.Mesh(fuse([1, -1].map(s => [at(loft([[0, 1.3, .35], [3, 1.6, .25, 0, -1.2], [6, .6, .1, 0, -3.4], [7, .08, .04, 0, -4.4]], 7), 0, 0, 0, 0, 0, -s * 1.5), back]), 55), m)); g.add(fl); return {g, o, fl}
 }
+// the cup for all three races, held up high
+export const makeCup = () => { const G = '#ff9c12', g = new T.Group; g.add(mesh([[loft([[0, .26, .26], [.08, .24, .24], [.13, .07, .07], [.34, .06, .06], [.42, .2, .2], [.6, .33, .33], [.95, .4, .4], [1.0, .42, .42], [.97, .36, .36], [.6, .28, .28]], 16), G], ...both(s => [[pipe([[s * .36, .88, 0], [s * .62, .86, 0], [s * .58, .58, 0], [s * .28, .54, 0]], .045), G]]), [box(.5, .12, .5).translate(0, -.05, 0), '#7a3412']], paint({rough: .22, shine: .75, dust: 0}), 40)); return g }
+// you, from your best run: thin as morning air
+const air = () => new T.ShaderMaterial({transparent: true, depthWrite: true, uniforms: {k: {value: 1}}, vertexShader: 'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform float k;varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(mix(vec3(.45,.8,1.),vec3(1.),f),k*(.2+.75*f*f));}'})
+export const makeGhost = () => { const r = makeBuggy(), m = air(); r.root.traverse(o => { if (o.isMesh) { o.material = m; o.castShadow = o.receiveShadow = false } }); for (const o of [r.wing, r.kite, r.paddle, r.ilegs, ...r.flames]) o.visible = false; r.air = m; return r }

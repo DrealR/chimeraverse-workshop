@@ -11,9 +11,11 @@ export const RACERS = [
   {id: 'pepper', name: 'Pepper', grid: [12, 7], top: 53, high: 1},
   {id: 'nine', name: 'Nine', grid: [0, -8.5], top: 51.6},
   {id: 'tumble', name: 'Tumble', grid: [0, 8.5], top: 52.2, high: 1}]
+// a held slide pays in three steps: seconds held, then how long the kick lasts
+export const HEAT = [.45, .9, 1.4], KICK = [0, .6, 1.05, 1.7], tier = t => t > HEAT[2] ? 3 : t > HEAT[1] ? 2 : t > HEAT[0] ? 1 : 0
 export const newRace = () => {
-  const cars = RACERS.map((r, i) => { const z = START + r.grid[0], x = at(r.grid[1], z); return {...r, ...(i === 1 ? {name: COURSE.champ} : {}), i, me: !i, x, y: land(x, z), z, vx: 0, vy: 0, vz: 0, yaw: 0, sp: 0, wheel: 0, hold: 0, slide: 0, airT: 0, ground: true, pitch: 0, roll: 0, squash: 0, sv: 0, charge: i ? 0 : 35, boost: 0, push: 0, out: 0, safe: 0, knock: 0, spin: 0, lane: r.grid[1] * .8, place: i + 1, time: 0, atk: null, hp: r.id === 'mirage' ? 9 : r.heavy ? 3 : 1, outMax: 1.15, wing: 0, trick: 0, flip: 0, stuck: 0} })
-  return {t: 0, st: 'ready', count: 3.4, pace: 1, cars, me: cars[0], ev: [], line: null, cool: 0, can: null, helper: false, course: COURSE.id, rocks: ROCKS.map(r => ({...r, t: r.fall ? 0 : 9})), drops: DROPS.map(o => ({...o})), rings: RINGS.map(o => ({...o})), trees: TREES.map(o => ({...o})), logs: (COURSE.logs || []).map(([z, a]) => ({z, a, d: 0, up: 1})), herd: null, duel: null, hill: COURSE.id === 'hills' ? HILL.newHills() : null, hold: false, posts: POSTS, whirls: WHIRLS.map(w => ({...w})), whale: null, bombs: [], next: 5.5, last: '', slow: 0, over: null, maw: null, jumped: 0, ringRun: 0, stats: {slings: 0, swings: 0, knocks: 0, rings: 0, drops: 0, smashes: 0, dodges: 0, logs: 0, vines: 0, dives: 0, mills: 0, pulled: 0, air: 0, passed: 0, best: 6}}
+  const cars = RACERS.map((r, i) => { const z = START + r.grid[0], x = at(r.grid[1], z); return {...r, ...(i === 1 ? {name: COURSE.champ} : {}), i, me: !i, x, y: land(x, z), z, vx: 0, vy: 0, vz: 0, yaw: 0, sp: 0, wheel: 0, hold: 0, slide: 0, drift: 0, heat: 0, loose: 0, airT: 0, ground: true, pitch: 0, roll: 0, squash: 0, sv: 0, charge: i ? 0 : 35, boost: 0, push: 0, out: 0, safe: 0, knock: 0, spin: 0, lane: r.grid[1] * .8, place: i + 1, time: 0, atk: null, hp: r.id === 'mirage' ? 9 : r.heavy ? 3 : 1, outMax: 1.15, wing: 0, trick: 0, flip: 0, stuck: 0} })
+  return {t: 0, st: 'ready', count: 3.4, pace: 1, cars, me: cars[0], ev: [], line: null, cool: 0, can: null, helper: false, course: COURSE.id, rocks: ROCKS.map(r => ({...r, t: r.fall ? 0 : 9})), drops: DROPS.map(o => ({...o})), rings: RINGS.map(o => ({...o})), trees: TREES.map(o => ({...o})), logs: (COURSE.logs || []).map(([z, a]) => ({z, a, d: 0, up: 1})), herd: null, duel: null, hill: COURSE.id === 'hills' ? HILL.newHills() : null, hold: false, posts: POSTS, whirls: WHIRLS.map(w => ({...w})), whale: null, bombs: [], next: 5.5, last: '', slow: 0, over: null, maw: null, jumped: 0, ringRun: 0, stats: {slings: 0, swings: 0, knocks: 0, rings: 0, drops: 0, smashes: 0, dodges: 0, logs: 0, vines: 0, dives: 0, mills: 0, pulled: 0, drifts: 0, kick: 0, air: 0, passed: 0, best: 6}}
 }
 const say = (g, k, more) => g.ev.push({k, ...more})
 
@@ -40,13 +42,17 @@ const drive = (g, c, steer, boost, dt) => {
   c.wheel += (steer - c.wheel) * Math.min(1, dt * 9)
   const flying = !c.ground && c.airT > .14
   if (c.out > 0) { // tumbling: it rolls, the cousins land it back on its wheels, nothing is lost
-    c.out -= dt; c.wheel = 0; c.yaw += wrap(road - c.yaw) * dt * 4; const v = mix(c.sp, 24, dt * 2.4); c.vx = Math.sin(road) * v; c.vz = Math.cos(road) * v; const d = across(c.x, c.z); c.vx -= clamp(d * .7, -10, 10); if (c.out <= 0) { c.out = 0; c.safe = 1.6; c.push = .5; if (c.me) say(g, 'upright') } }
+    c.out -= dt; c.wheel = c.drift = 0; c.yaw += wrap(road - c.yaw) * dt * 4; const v = mix(c.sp, 24, dt * 2.4); c.vx = Math.sin(road) * v; c.vz = Math.cos(road) * v; const d = across(c.x, c.z); c.vx -= clamp(d * .7, -10, 10); if (c.out <= 0) { c.out = 0; c.safe = 1.6; c.push = .5; if (c.me) say(g, 'upright') } }
   else {
     const heavy = c.heavy ? .85 : 1, line = c.me && g.line, k = clamp(c.sp / 16)
-    c.hold = !flying && Math.abs(c.wheel) > .62 && c.sp > 28 ? c.hold + dt : 0; const was = c.slide; c.slide = c.hold > .3 ? Math.min(1, c.slide + dt * 4) : Math.max(0, c.slide - dt * 4)
-    if (c.me && was > .35 && c.slide <= .35 && c.slideT > .55) { c.push = Math.max(c.push, .55); say(g, 'grip') } c.slideT = c.slide > .35 ? (c.slideT || 0) + dt : was > .35 ? c.slideT : 0
-    if (c.slide > .35 && c.me) c.charge = Math.min(100, c.charge + 15 * dt)
-    c.yaw -= c.wheel * (flying ? .5 : .92 + .42 * c.slide) * k * heavy * dt
+    c.hold = !flying && Math.abs(c.wheel) > .62 && c.sp > 28 ? c.hold + dt : 0
+    if (!c.me) c.slide = c.hold > .3 ? Math.min(1, c.slide + dt * 4) : Math.max(0, c.slide - dt * 4)
+    else { // your slide: hold a turn and it starts. Keep turning that way and it pays more and more. Let go and it kicks. A little hop does not end it
+      const dir = Math.sign(c.wheel), same = dir === c.drift && Math.abs(c.wheel) > .12; const tug = g.hill?.tug && g.hill.tug.st !== 'done'; if (tug) c.drift = 0; if (!tug && !c.drift && c.hold > .3) { c.drift = dir; c.heat = c.loose = 0; say(g, 'drift') }
+      if (c.drift) { c.loose = same || flying && c.airT < .9 ? 0 : c.loose + dt; if (!flying) { const n = tier(c.heat); if (same) c.heat += dt; c.charge = Math.min(100, c.charge + 15 * dt); if (tier(c.heat) > n) say(g, 'spark', {n: n + 1}) }
+        if (c.loose > .12 || dir === -c.drift && Math.abs(c.wheel) > .12 || c.sp < 24) { const n = tier(c.heat); if (n) { c.push = Math.max(c.push, KICK[n]); g.stats.drifts++; g.stats.kick = Math.max(g.stats.kick, n); say(g, 'grip', {n}) } c.drift = 0 } }
+      c.slide = c.drift && !flying ? Math.min(1, c.slide + dt * 4) : Math.max(0, c.slide - dt * 4) }
+    c.yaw -= c.wheel * (flying ? .5 : .92 + (c.me ? -.2 : .42) * c.slide) * k * heavy * dt
     let fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), f = c.vx * fx + c.vz * fz, l = c.vx * fz - c.vz * fx; const l0 = Math.abs(l); l *= Math.exp(-(flying ? .9 : c.knock ? 2.2 : 7 - 4.1 * c.slide) * dt)
     if (!flying) f = Math.sign(f || 1) * Math.sqrt(f * f + Math.max(0, l0 * l0 - l * l) * .85) // a turn costs a little, never pays
     c.boost = boost && c.charge > 0 ? 1 : 0; if (c.boost) c.charge = Math.max(0, c.charge - 30 * dt)
