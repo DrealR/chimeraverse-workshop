@@ -34,3 +34,10 @@ export const spark = n => { const f = [0, 392, 494, 659][n]; tone(f, f * 1.01, .
 export const draft = () => { hiss(300, 3000, .5, .3, {a: .12, wet: .3}); tone(220, 440, .4, .1, {type: 'triangle', a: .05, wet: .4}) }
 export const pass = () => tone(523, 659, .18, .09, {type: 'triangle', wet: .4}), out_ = () => { hiss(900, 160, 1.6, .5, {type: 'lowpass', a: .1, wet: .7}); [294, 440, 587].forEach((f, i) => tone(f, f, 2.6, .08, {type: 'triangle', a: .5, wait: i * .1, wet: .9})) }
 export const finish = first => { (first ? [392, 494, 587, 784, 988] : [392, 494, 587]).forEach((f, i) => tone(f, f, 1.8, .15, {type: 'triangle', a: .02, wait: i * .13, wet: .8})); hiss(400, 2600, 1.4, .3, {a: .4, wet: .6}) }
+// ---------- the ice ----------
+export const crack = k => { for (let i = 0; i < 4; i++) { hiss(4200 - i * 600, 1500, .07, .3 * k, {q: 3, wait: i * .07 + Math.random() * .03, a: .002, wet: .6}); tone(1500 - i * 260, 380, .12, .1 * k, {type: 'triangle', wait: i * .07, a: .003, wet: .7}) } tone(96, 40, .6, .3 * k, {wait: .1, wet: .5}) }
+export const roar = () => { hiss(60, 380, 2.4, .8, {type: 'lowpass', a: 1.1, wet: .5}); tone(44, 30, 2.6, .5, {a: .8}); for (let i = 0; i < 6; i++) tone(70 - i * 4, 28, .5, .25, {wait: .4 + i * .23, a: .05}) }
+export const bear = () => { tone(74, 128, .5, .4, {type: 'sawtooth', cut: 520, a: .12, wet: .5}); tone(128, 60, .8, .36, {type: 'sawtooth', cut: 460, wait: .5, a: .04, wet: .5}); hiss(180, 640, .9, .3, {a: .2, wet: .4}) }
+export const roll = () => hiss(260, 700, 1.3, .22, {type: 'lowpass', a: .4}), poof = () => { hiss(1400, 160, .5, .5, {type: 'lowpass', wet: .3}); tone(120, 46, .25, .4) }
+export const bell = () => { for (const [m, v] of [[1, .13], [2.01, .08], [2.76, .06], [5.4, .02]]) tone(523 * m, 521 * m, 1.6 / Math.sqrt(m), v, {a: .003, wet: .6}) }
+export const blow = () => { hiss(700, 3000, .7, .35, {a: .04, wet: .5}); tone(92, 150, .7, .2, {a: .1, wet: 1}) }
