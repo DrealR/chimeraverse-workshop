@@ -1,7 +1,7 @@
 // Sixty Seconds, drawn: the shield over the city, the practice rings, and the carrier's big shot
 import {T} from './robot/kit.mjs'
 import {shipPoint, V, clamp, mix} from './rules.mjs'
-export const R = 410, TOPS = 285
+import {R, TOPS} from './finale.mjs'
 export const makeSixty = (scene, small) => { const all = [], glow = () => new T.MeshBasicMaterial({color: '#fff', transparent: true, blending: T.AdditiveBlending, depthWrite: false})
   // the dome fills from the ground up, so you can see how much power it has from anywhere
   const dome = new T.Mesh(new T.SphereGeometry(1, small ? 40 : 64, small ? 16 : 26, 0, 6.2832, 0, 1.5708), new T.ShaderMaterial({uniforms: {k: {value: 0}, t: {value: 0}, hit: {value: 0}, on: {value: 1}}, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform float k,t,hit,on;varying vec3 p;
