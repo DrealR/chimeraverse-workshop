@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 16:17 UTC · A world knocks back
+
+**In rehearsal.** Choose Chai, Mei or Ra, watch her form from Frame Space, then name your home, choose a people and meet a second world. The story has 30 seats. In a local browser Sherlock Holmes took the controls and Ra caught the first solo crossing. He began at a distant outpost. A change now puts the chosen pilot at home in all 30 simulation checks. Next is another trip through the browser.
+
+In World Circuit, eight visitors from old stories can carry a moon made from actual encounters. In the separate Skybreak replay, Mica’s blades go dark, loose armor leaves and a single frame reaches the roof. Both are local tests. A shared-seat check after eleven seconds away failed on the next game package. We are checking the name on the suit and the exact frame on return before switching builds.
+
+[Play the current game](https://chimeraverse.org) · [Game source](https://github.com/DrealR/chimeraverse) · Harbor 53 is still on the station. [Report what you saw](https://github.com/DrealR/chimeraverse-workshop/issues).
+
 ## Dec 28 · 14:57 UTC · The fifth sky
 
 In the next copy, we watched a falling building in a small second view, took over Reemy during the round, moved, blocked and struck. Then we went to City and chose Lantern Reach as our birthplace. The picture stopped. We held the update.
