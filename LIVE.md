@@ -4,6 +4,16 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 17:20 UTC · A page in the wind
+
+**Playing now.** [Join the harbor](https://chimeraverse.org/join) or [start a fight](https://chimeraverse.org/chimeraverse). The website still runs Play 17. The next edition brings eight book travelers into World Circuit. Its 314 release checks and 180 gameplay checks passed on a local copy. The browser and invitation checks are still underway.
+
+**In rehearsal.** In Lantern Gambit, try a move, read the explanation, go back a move and try a second idea. On one screen we tried both replies to a pawn opening and revisited them after a reload. In Duel remix the defender can hold off a capture. Classic uses ordinary chess rules.
+
+The new city flight asks you to bring a lost page to its reader. Look for the twin radio masts of Spark City, the lantern houses, the bells and the copper sails. We checked 77 openings in both directions in the collision grid. Sealing a gate stopped even the guided pilot. The next check is what a pilot can actually see.
+
+[Report what happened](https://github.com/DrealR/chimeraverse-workshop/issues) · Include the place, your device and the last thing you pressed. Leave out room codes and invite links.
+
 ## Dec 28, 16:33 UTC · Two hands on the same bridge
 
 **Open now.** [Join the harbor](https://chimeraverse.org/join), choose a Chimera, then use **Invite → Start a room → Copy invite link**. Give the link to your builder. If they already have the page open, they can choose **I have a room code**. Keep the invite between you.
