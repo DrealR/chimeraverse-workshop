@@ -12,7 +12,7 @@ export const LIVES = 3
 // what you learn, in order. Nothing shoots at you until all seven are done
 export const LESSONS = ['fly', 'jet', 'strike', 'dodge', 'sight', 'surge', 'fox']
 
-export const newSixty = (squad, seed, {school = false, help = 0, city = 0, gifts = false, long = false} = {}) => { const g = newFight(squad, seed, {...CITIES[city].style, street: true})
+export const newSixty = (squad, seed, {school = false, help = 0, city = 0, gifts = false, long = false} = {}) => { const g = newFight(squad, seed, {...CITIES[city].style, street: true, shapes: true})
   g.sixty = {st: 'count', t: 0, i: 0, n: 0, of: 0, power: 0, city, help, up: false, rings: [], marks: 0, gifts: gifts ? {} : null, long}; g.foes = []; g.long = 1e9; g.brain = brain; g.soft = .4; g.duel = true; g.bugs = 0; g.hero.surge = 0
   if (school) lesson(g, 0); else count(g); return g }
 
