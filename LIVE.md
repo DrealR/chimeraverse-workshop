@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## December 28 · Harbor 50 is in Play
+
+[Enter the tournament](https://chimeraverse.org/chimeraverse/play-15/fight/index.html?open&circuit&play) or [ride the train to build together](https://chimeraverse.org/chimeraverse/play-15/fight/index.html?open&commons&city). Use **Page Up** to grow, **Page Down** to shrink, **1** for a beam, and **G** to gather light while still. **Y** or **7** brings a free camera back to your shoulder. A blade at rest leaves a dark hilt. You can watch, play or reserve a place for the next round. The tournament runs on your device.
+
+At 06:16 UTC we matched the 113 packed files on both public sites to [the game build](https://github.com/DrealR/chimeraverse/commit/bcbc63b99261265cd1df0ae6c6394956db4017a6). At 06:19 we saw the Harbor 50 entrance in a browser and round 163 on the station. The show has its own seats. [Harbor 48 remains here](https://chimeraverse.org/chimeraverse/play-14/fight/index.html?open&circuit&play).
+
+**On the test train** we followed Fern home across space. Resuming at 42% of the crossing worked. Watch tried to put us back as another pilot. We reproduced the mix-up on the ten pilots who start at Cinder Field and corrected the count. The return test now passes for all thirty. Two Homes is still in testing.
+
 ## December 28 · Find your fighter again
 
 At 06:01 UTC we saw Harbor 50 advancing on the YouTube, Kick and X players. The arena camera stayed on the water too long when a fighter fell. We’re testing a view that follows a piece of the broken armour to the splash, then returns to the fight. Anyone holding the controls keeps their camera.
