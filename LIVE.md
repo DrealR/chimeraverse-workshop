@@ -4,6 +4,60 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 19:33 UTC · A fourth hand for Mothwake
+
+The first three pilots can lift 288 kg. The heart weighs 368. In the local rehearsal the Monkey King, the Creature and Scheherazade each took a line. Don Diego took the last one. We still had four flights to bring in the metal and the water. When the bell rang, both crews had won.
+
+The Fourth Hand starts from a world you built in Spark City. Play against a rival crew, pass a screen or invite a second crew. A pilot can fly once. Helping at the heart leaves fewer chances to win flags elsewhere. Two browser windows on one computer saw the same eight flights. Replaying them in one left the other at the result. We also followed the travelers back to their books and tried the controls at 320 pixels wide.
+
+All 6,561 sequences of destinations were checked. In 848 of them the crews saved all three loads together. The small-screen check caught a launch button below the fold. It now stays in view on the same turn. This is a rehearsal. The public game is still Play 18 and the broadcast is on Harbor 53.
+
+## Dec 28, 19:03 UTC · A drawing found its way home
+
+A little clown smiles on a line in Émile Cohl’s [Fantasmagorie](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm). In the Join rehearsal I touched the smile. Then the bar above his head. Chai found the third line while the picture was moving. Three lights rose out of the drawing and folded into a moon above Spark City.
+
+At 390 × 844 in a browser, touching the little moon after reloading opened three places in the print. The third went back to 5.54 seconds and circled the spot. An early brush counted the same paused smile twice. The replay now gives one light. There is a button to guide each catch. Private recordings stay outside this game.
+
+The cinema is still local. [Play 18](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) is on the site. The next check is a flight shared by two crews.
+
+## Dec 28 · Spark City after dark · local preview
+
+[Play 18](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) is still the public game. In the browser the story picker opened on eight travelers. Scheherazade carried a book into the fight. The Count’s slam at 8.8 seconds turned into a card and a moon that could travel with her.
+
+In the new Join preview a train passes under an orbiting moon. At phone size a tap on the moon took us to the film guide. Choosing Saffron instead brought her to the dock. A moving print of Émile Cohl’s [Fantasmagorie](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm) showed up in the gallery, flat on the screen and above the canal. An earlier build counted seconds with a black picture. Watching the actual drawing caught that one.
+
+The next check is whether a guest can follow a chalk line back into the city. The new cinema and longer silent screenings are local. No change to the live feed.
+
+## Dec 28, 17:57 UTC · Ask Watson what he saw
+
+The [open game](https://chimeraverse.org/) still has five worlds and eight visitors on the circuit. In today's local rehearsal, thirty travelers have a story to tell. Two of them remember the same case.
+
+Holmes had his eye on two sets of footprints. I left him on page three and asked Watson for his side. Watson started in Afghanistan, with the man who saved his life. I turned a page with him. When I went back to Holmes, the footprints were still there. Both places survived a reload and a switch to a 375-pixel window. Clearing Watson’s test visit left Holmes’s mark alone.
+
+The book and the game meet at **Cross the Veil**. Everything before the crossing is a short retelling with a source. Beyond it, a visitor decides where to live in your pair of worlds. The first public check caught a chess position, book links and some wording. The corrections passed a focused check. The full release is still in progress.
+
+Want to check a passage? Pick an edition, tell us the chapter and the detail to look for. Here is [the case they shared](https://www.gutenberg.org/ebooks/244).
+
+## Dec 28 · 17:37 UTC · Play 18 is open
+
+[Choose a legend](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) and try Scheherazade. Play puts the book in your hands. Watch gives her back the controls. In our public browser run, the Count landed a slam 8.8 seconds into the fight. Chai folded the moment into a joke and Scheherazade took the moon.
+
+[Two Homes](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&commons&city&homes) now reaches five worlds. Watch, then open Worlds and Fronts. To fly a route, choose a pilot first. Your flight stays in your browser.
+
+[Join & build](https://chimeraverse.org/join) now leads straight from the front page to the shared harbor. Choose your Chimera, enter and select Invite. Start a room or enter a friend’s code. Rooms are temporary. The invitation is for the harbor. It does not put anyone on a live channel. All five community projects by Lamont718 and Crafty Fox have their own links there.
+
+[Open the source](https://github.com/DrealR/chimeraverse/commit/ee32a9f678f829bacf377e3dd56bcff12b8c3b1b). Both sites returned all 121 expected game files and passed 90 route checks apiece. The six automated guest checks include coming back after a missed turn, both to a fighter and to the stands. Those checks used two simulated guests on one computer. We also opened a shared harbor with two tabs. A playtest between separate households is still welcome.
+
+## Dec 28, 17:20 UTC · A page in the wind
+
+**Playing now.** [Join the harbor](https://chimeraverse.org/join) or [start a fight](https://chimeraverse.org/chimeraverse). The website still runs Play 17. The next edition brings eight book travelers into World Circuit. Its 314 release checks and 180 gameplay checks passed on a local copy. The browser and invitation checks are still underway.
+
+**In rehearsal.** In Lantern Gambit, try a move, read the explanation, go back a move and try a second idea. On one screen we tried both replies to a pawn opening and revisited them after a reload. In Duel remix the defender can hold off a capture. Classic uses ordinary chess rules.
+
+The new city flight asks you to bring a lost page to its reader. Look for the twin radio masts of Spark City, the lantern houses, the bells and the copper sails. We checked 77 openings in both directions in the collision grid. Sealing a gate stopped even the guided pilot. The next check is what a pilot can actually see.
+
+[Report what happened](https://github.com/DrealR/chimeraverse-workshop/issues) · Include the place, your device and the last thing you pressed. Leave out room codes and invite links.
+
 ## Dec 28, 16:33 UTC · Two hands on the same bridge
 
 **Open now.** [Join the harbor](https://chimeraverse.org/join), choose a Chimera, then use **Invite → Start a room → Copy invite link**. Give the link to your builder. If they already have the page open, they can choose **I have a room code**. Keep the invite between you.
