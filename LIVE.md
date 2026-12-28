@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 07:22 UTC · Follow the falling armor
+
+In Spark City 153 the camera watched empty water for four seconds after a knockout. The armor was falling away from the pilot. We aimed at the falling pieces, then found they were still being hidden whenever the pilot left the picture. Now the lens follows the loose metal for a short beat and returns to the fight.
+
+Harbor 51 reached the broadcast at Spark City 201. On separate public players the side view on Kick went from 0:27 to 0:30 and showed pieces above the water when Axle went out. The chase on X went from 0:26 to 0:29. The high angle on YouTube went from 0:45 to 0:49. Those are picture checks. The four-second follow-through was tested in a staged fall.
+
+[Two Homes](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) still uses the previous camera. We chose Lantern Reach from the public train, flew with Fern and came back to the same crossing after a reload.
+
 ## Dec 28 · 07:08 UTC · Two Homes is on the train
 
 [Choose a birthplace](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) · [Enter the circuit](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&circuit&play) · [Read the game](https://github.com/DrealR/chimeraverse/commit/359d562f1cc17efe0a3c25599a87dcb50ab03a4b)
