@@ -1,4 +1,4 @@
-// Sixty Seconds: why you fight, how you learn, and whether you won. No drawing in here.
+// Hold the Sky: why you fight, how you learn, and whether you won. No drawing in here.
 // Mister Due wants the day too. The city's shield has no power, and every machine you smash gives it some.
 // Beat six waves and it is full, so his shot bounces back at him. Then finale.mjs: you finish his boss. No clock: you have three lives.
 import {newFight, spawn, ace, solid, add, V, dist, clamp, aimDir, say} from './rules.mjs'

@@ -1,4 +1,4 @@
-// Sixty Seconds: beat six waves to power the shield, then bring the boss down. The drawing, the controls and the sound around sixty.mjs and finale.mjs
+// Hold the Sky: beat six waves to power the shield, then bring the boss down. The drawing, the controls and the sound around sixty.mjs and finale.mjs
 import {T, clock} from './robot/kit.mjs'
 import {seaA} from './robot/sea.mjs'
 import {makeHero, YOURS, DROUGHT, SCALE} from './robot/hero.mjs'
