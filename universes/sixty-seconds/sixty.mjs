@@ -1,10 +1,11 @@
 // Sixty Seconds: why you fight, how you learn, and whether you won. No drawing in here.
 // Mister Due wants the day too. His carrier fires in sixty seconds. The city's shield has no power,
 // and every machine you smash gives it some. Fill it in time and the shot bounces back at him. Then finale.mjs: you finish the carrier.
-import {newFight, spawn, pack, ace, nudge, callShip, solid, add, V, dist, clamp, mix, aimDir, LONG, say} from './rules.mjs'
+import {newFight, spawn, pack, ace, nudge, solid, add, V, dist, clamp, mix, aimDir, LONG, say} from './rules.mjs'
 import {flock, flocks, bugs} from './flock.mjs'
 import {finale, inFinale} from './finale.mjs'
 import {startSight, endSight} from './sight.mjs'
+import {bring} from './bosses.mjs'
 import {CITIES, danger5} from './cities.mjs'
 export const NEED = {kill: .0062, bug: .0024, ace: .03, engine: .05, fall: -.03}
 // what you learn, in order. Nothing shoots at you until all seven are done
@@ -53,9 +54,9 @@ const charge = g => { const s = g.sixty, w = s.seen, d = k => { const n = g[k] -
   if (s.power >= 1) { s.up = true; say(g, 'shieldup', {t: g.t}) } else { const m = Math.floor(s.power * 4); if (m > s.marks) { s.marks = m; say(g, 'charged', {m}) } } }
 // the minute. Something new about every eight seconds, and nobody is left alone for three
 const from = (g, side) => { const h = g.hero, a = Math.atan2(h.aim.x, h.aim.z) + side; return V(clamp(h.p.x + Math.sin(a) * 120, -280, 280), clamp(h.p.y + 34, 60, 190), clamp(h.p.z + Math.cos(a) * 120, -280, 280)) }
-export const BEATS = [[5, g => flock(g, from(g, .3), 12)], [12, g => { ace(g); say(g, 'beat', {k: 'ace'}) }], [20, g => callShip(g)], [27, g => flock(g, from(g, -.4), 14)], [33, g => { ace(g); ace(g); say(g, 'beat', {k: 'aces'}) }], [38, g => { g.sixty.due = true }], [43, g => { flock(g, from(g, .5), 14); flock(g, from(g, -.5), 14); say(g, 'beat', {k: 'swarm'}) }], [50, g => { ace(g); say(g, 'beat', {k: 'last'}) }]]
+export const BEATS = [[5, g => flock(g, from(g, .3), 12)], [12, g => { ace(g); say(g, 'beat', {k: 'ace'}) }], [20, g => bring(g)], [27, g => flock(g, from(g, -.4), 14)], [33, g => { ace(g); ace(g); say(g, 'beat', {k: 'aces'}) }], [38, g => { g.sixty.due = true }], [43, g => { flock(g, from(g, .5), 14); flock(g, from(g, -.5), 14); say(g, 'beat', {k: 'swarm'}) }], [50, g => { ace(g); say(g, 'beat', {k: 'last'}) }]]
 const minute = (g, dt) => { if (g.sixty.due && !['dead', 'hurt'].includes(g.hero.st) && !g.hero.pin && !g.hero.ride) { g.sixty.due = false; startSight(g, 'line'); return } const n = g.foes.reduce((s, q) => s + (!q.bug && (q.kind === 'dart' || q.kind === 'claw')), 0), want = Math.round(mix(6, 22, clamp(g.t / 34)) * (g.squad ? 1.4 : 1) * (CITIES[g.sixty.city].want || 1)); danger5(g, dt); if ((g.next -= dt) < 0 && n < want) { pack(g, 5); g.next = .55 } while (g.beat < BEATS.length && g.t >= BEATS[g.beat][0]) BEATS[g.beat++][1](g); flocks(g, dt); nudge(g, dt) }
 const brain = (g, dt) => { const s = g.sixty; if (inFinale(g)) return finale(g, dt); if (s.st === 'count') { if (s.hold > 0) { s.hold -= dt; return } const n = Math.floor(s.t += dt); if (n > s.n) { s.n = n; if (n < 3) say(g, 'tick', {n: 3 - n}) } if (s.t >= 3) start(g); return } if (s.st !== 'fight') return teach(g, dt); charge(g); minute(g, dt) }
 // you win if the shield is up, or if there is no carrier left to fire
 export const saved = g => { charge(g); return g.sixty.up || !!g.shipDown || g.ship?.st === 'fall' }
-export {callShip}
+export {bring as callShip}

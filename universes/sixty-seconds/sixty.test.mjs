@@ -1,4 +1,8 @@
 import test from 'node:test'
+import * as R5 from './rules.mjs'
+import * as F5 from './finale.mjs'
+import * as Bo5 from './bosses.mjs'
+const B5 = {...Bo5, F: F5}
 import assert from 'node:assert/strict'
 import * as R from './rules.mjs'
 import {newSixty, saved, LESSONS} from './sixty.mjs'
@@ -34,3 +38,10 @@ const visit = (city, seed, every, off, help = 0) => { const g = newSixty(false, 
 test('every city can be won by an okay player, and by a slow one with help. Doing nothing never wins', () => { for (let c = 1; c < CITIES.length; c++) { let ok = 0, slow = 0; for (let s = 1; s < 4; s++) { ok += visit(c, s, 24, .5).won; slow += visit(c, s, 45, .9, 2).won } assert.ok(ok >= 2, `${CITIES[c].name} okay ${ok}`); assert.ok(slow >= 2, `${CITIES[c].name} slow ${slow}`); assert.equal(visit(c, 1, 0, 0).won, false) } })
 test('each city brings its own danger', () => { const o = CITIES.map((_, c) => visit(c, 2, 24, .5)); assert.ok(o[1].n.lance >= o[0].n.lance + 4, 'beams ' + o.map(x => x.n.lance)); assert.ok(o[2].n.swarm >= o[0].n.swarm + 4, 'swarms ' + o.map(x => x.n.swarm)); assert.ok(o[3].g.aces > o[0].g.aces, 'pilots ' + o.map(x => x.g.aces)); assert.ok(o[4].low > 600, 'leak ' + o.map(x => x.low)) })
 test('you always start in open air, with room behind you for the camera', () => { for (let c = 0; c < CITIES.length; c++) for (let s = 1; s < 40; s++) { const g = newSixty(false, s, {city: c}), p = g.hero.p; for (const z of [0, 12, 24, 36, 48]) assert.ok(!R.solid(g, R.V(p.x, p.y + 6, p.z + z))); g.city.towers.forEach((t, i) => assert.equal(t.id, i)) } })
+// ---------- five bosses ----------
+const look5 = (h, p) => { const d = R5.sub(p, h.p); return {yaw: Math.atan2(-d.x, -d.z), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z))} }
+const duel5 = (city, dodge, seed = 1) => { const g = newSixty(false, seed, {city}), h = g.hero, n = {big: 0, two: 0}; B5.F.startFinale(g); let i = 0, seen = 0; while (!g.over && i++ < 60 * 120) { h.help = true; const q = g.foes.filter(o => o.hp > 0 && o.kind !== 'ship' && !o.shut).sort((a, b) => R5.dist(a.p, h.p) - R5.dist(b.p, h.p))[0], T = q && R5.dist(q.p, h.p) < 110 ? q.p : B5.F.goal(g), far = T && R5.dist(T, h.p) > 105; R5.step(g, {...R5.idle(), ...(T ? look5(h, T) : {}), boost: !!far, strike: !far && i % 24 === 0, dodge: dodge && g.sixty.duck > 0 && ++seen > 14 && !(seen = 0)}); for (const e of g.events) { if (e.id === 'ouch' && e.big) n.big++; if (e.id === 'secondcore') n.two++ } } return {g, n} }
+test('every boss can be beaten, and it ends', () => { for (const c of [0, 1, 2, 3, 4]) { const {g, n} = duel5(c, true); assert.equal(g.sixty.st, 'won', B5.BOSSES[c].name); assert.ok(g.over); assert.equal(n.two, c === 4 ? 1 : 0) } })
+test('a boss that lands its big attack is one you did not dodge', () => { let hit = 0; for (const c of [2, 3, 4]) { assert.equal(duel5(c, true).n.big, 0, B5.BOSSES[c].name); hit += duel5(c, false).n.big } assert.ok(hit >= 3) })
+test('only the lit lantern can be hit, and there is always one', () => { const g = newSixty(false, 2, {city: 2}); B5.F.startFinale(g); for (let i = 0; i < 1200; i++) { R5.step(g, R5.idle()); if (g.sixty.st !== 'break') break; assert.equal(B5.parts(g).filter(q => !q.shut).length, 1) } })
+test('you are never left inside a boss', () => { for (const c of [0, 1, 2, 3, 4]) { const g = newSixty(false, 1, {city: c}); B5.F.startFinale(g); const p = B5.F.clearHull(g, R5.add(B5.hulls(g)[0].p, R5.V(3, 4, 5))); assert.ok(R5.dist(p, B5.hulls(g)[0].p) > 9) } })
