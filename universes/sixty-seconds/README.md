@@ -1,4 +1,6 @@
-# Sixty Seconds
+# Hold the Sky
+
+It was called Sixty Seconds until December 28, 2026. The folder and address keep the old name so links still work.
 
 A place in the Chimeraverse. A carrier is coming for a city by day. The shield can stop its shot, but it has no power, and every machine you smash gives it some. Beat six waves to fill it. There is no clock.
 

@@ -1,4 +1,4 @@
-// Sixty Seconds, drawn: the shield over the city, the practice rings, and the carrier's big shot
+// Hold the Sky, drawn: the shield over the city, the practice rings, and the carrier's big shot
 import {T} from './robot/kit.mjs'
 import {shipPoint, V, clamp, mix} from './rules.mjs'
 import {R, TOPS} from './finale.mjs'
