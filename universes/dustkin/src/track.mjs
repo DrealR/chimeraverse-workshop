@@ -50,6 +50,7 @@ export const COURSES = {
     crests: [[440, 5, 70, 46, .2], [600, 7, 80, 50, -.25], [770, 7.5, 80, 50, .3], [945, 9, 85, 56, -.2], [1110, 7, 75, 48, .25], [1310, 10.5, 95, 64, -.15], [1470, 6, 70, 50, .2], [3080, 5, 70, 60, .2], [3260, 6, 75, 60, -.2], [4120, 6, 70, 55, .2], [4330, 7, 80, 55, -.2], [4540, 7.5, 80, 60, .2]],
     rocks: [[520, -9, 2.4], [560, 12, 3], [690, 3, 2.2], [850, -12, 3.2], [880, 9, 2.2], [1040, -3, 2.6], [1190, 12, 3.4], [1215, -10, 2.4], [1420, 5, 2.6], [1960, -5, 2.2], [2110, 7, 2.6, 1], [2130, -6, 2.2, 1], [2350, -17, 2.8, 1], [2430, -6, 2.4, 1], [2510, -18, 3, 1], [2585, -8, 2.2, 1], [2745, 3, 2.4], [2960, -8, 2.6], [3030, 8, 3], [3140, -2, 2.6], [3200, 11, 2.6], [3330, -9, 3], [3390, 6, 2.4], [4200, 9, 2.6], [4250, -8, 2.8], [4420, 2, 2.4], [4470, -11, 2.8], [4640, 9, 2.4]],
     drops: [...row(300, 0), ...row(480, -4), ...row(640, 7, 4), ...row(800, 6, 4), ...row(985, 4), ...row(1150, -5), ...row(1350, -4, 4), ...row(1600, 0, 7, 14), ...row(1980, 5, 4), ...row(2160, -5, 4), ...row(2320, 13, 8, 26), ...row(2380, -11, 3), ...row(2550, -13, 3), ...row(2690, -5, 3), ...row(2920, 4), ...row(3100, 6, 4), ...row(3230, -5, 4), ...row(3360, -2, 4), ...row(3500, 0, 6, 15), ...row(4060, 0), ...row(4270, 4, 4), ...row(4390, -7, 4), ...row(4590, -3), ...row(4700, 5)],
+    ramps: [[225, -8], [1575, 8], [1735, -8], [4065, -8], [4745, 7]],
     posts: [[1080, 1], [2150, -1], [2335, 1], [2800, -1], [4270, 1]], whirls: [[3000, 1], [3170, -1], [3310, 1]]},
   forest: {id: 'forest', champ: 'Thorn', sprint: [68.6, 71.2], finish: 5250, end: 6050, lip: 4000, far: 4310, storm: [3080, 3800], shelf: [1660, 2000], canyon: [1480, 2260], wide: 15, verge: 4.5, shore: 0, hills: [320, 4940], ford: [850, 1350, 1.2], logs: [[925, 0], [985, 13], [1045, 25], [1105, 6], [1165, 18], [1230, 30]], vines: [[80, 9, 54], [163, -9, 51], [243, 8, 45]], duel: 3752, wreck: 330, giant: 905, takes: 3165, close: [1450, 3000],
     trees: [[620, 1], [2490, -1], [2655, 1], [2815, -1], [2965, 1], [4790, -1]],
@@ -58,6 +59,7 @@ export const COURSES = {
     crests: [[400, 5, 60, 40, .2], [545, 6.5, 70, 45, -.2], [745, 7, 70, 45, .2], [1432, 6, 45, 40, -.2], [2410, 7.5, 75, 50, .2], [2575, 8, 70, 48, -.2], [2735, 8, 70, 48, .2], [2895, 8, 70, 46, -.15], [3420, 5, 65, 50, .2], [3600, 6, 70, 50, -.2], [4500, 6.5, 70, 50, .2], [4680, 7, 75, 50, -.2], [4880, 7, 60, 50, .2]],
     rocks: [[470, -8, 2.2], [520, 9, 2.6], [715, -4, 2.2], [800, 8, 2.6], [1465, -7, 2.6], [1560, 5, 2.2, 1], [1615, -5, 2.4, 1], [1730, -16, 2.6, 1], [1810, -6, 2.2, 1], [1890, -15, 2.8, 1], [2080, 4, 2.4, 1], [2150, -5, 2.4], [2370, 7, 2.6], [3130, -8, 2.4], [4480, 8, 2.4], [4560, -7, 2.6], [4640, 5, 2.2], [4940, -6, 2.4], [5010, 7, 2.4]],
     drops: [...row(260, 0), ...row(420, 5), ...row(570, 7, 4), ...row(760, -5, 4), ...row(960, 0, 8, 16), ...row(1180, 6, 3), ...row(1395, -4, 3), ...row(1510, 0, 4), ...row(1690, 13, 8, 24), ...row(1760, -11, 3), ...row(1920, -12, 3), ...row(2100, -3, 4), ...row(2300, 0, 5), ...row(2440, -8, 4), ...row(2600, 8, 4), ...row(2765, -8, 4), ...row(2915, 8, 4), ...row(3050, 0, 4), ...row(3200, -4, 4), ...row(3340, 3, 4), ...row(3610, 0, 5), ...row(3860, 0, 6, 15), ...row(4420, 0), ...row(4600, -4, 3), ...row(4740, -8, 4), ...row(4900, 4, 4), ...row(5070, 0, 5)],
+    ramps: [[205, 7], [2325, -8], [3030, 7], [4400, -7], [5040, -7]],
     posts: [[660, 1], [1440, 1], [2090, 1], [3380, 1], [4590, 1]], whirls: [[3120, 0, 4], [3530, 0, -3], [3600, 0, 5], [4430, 0, -5]]},
   // the hills start at the very top. rolls: [from, to, how long one hill is, how high]. mills: [z, how fast the sails turn, where they start]
   hills: {id: 'hills', champ: 'Gale', sprint: [70.2, 73.4], finish: 5500, end: 6300, lip: 3500, far: 4400, storm: [9e4, 9.1e4], shelf: [-9e4, -8e4], canyon: [-9e4, -8e4], wide: 16, verge: 8, shore: 0, hills: [500, 5000], sky: 24, tug: 2790, climb: 4990, wreck: 1 / 0, giant: 1 / 0, takes: 1 / 0, close: [1900, 2780], trees: [],
@@ -67,13 +69,17 @@ export const COURSES = {
     crests: [[640, 6, 70, 48, .2], [800, 7, 75, 50, -.2], [2050, 5, 60, 45, 0]],
     rocks: [[560, 9, 2.4], [690, -9, 2.6], [735, 6, 2.2], [850, -7, 2.4], [2700, -8, 2.4], [2745, 7, 2.6], [4480, -8, 2.6], [4545, 7, 2.4], [4900, -9, 2.4]],
     drops: [...row(200, -8), ...row(330, 7), ...row(510, 0), ...row(660, 6, 4), ...row(820, -4, 4), ...row(1960, 0, 4), ...row(2080, 0, 5), ...row(2220, -7, 4), ...row(2350, 7, 4), ...row(2480, -6, 4), ...row(2620, 0, 5), ...row(3280, 0, 5), ...row(3400, 0, 5, 14), ...row(4430, 0, 5), ...row(4520, 0, 4), ...row(4880, 0, 4), ...row(5060, 7, 4), ...row(5200, -7, 4), ...row(5340, 5, 4)],
+    ramps: [[2060, 8], [2640, 8], [4440, 7], [4935, 8]],
     posts: [[560, 1], [735, -1], [2010, 1], [4590, 1], [4770, -1]], whirls: []}}
-export let ROCKS, DROPS, RINGS, POSTS, WHIRLS, TREES, VINES, MILLS, BALLOONS
+export const RAMP = {long: 13, high: 3.4, wide: 3.7}
+export let ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, TREES, VINES, MILLS, BALLOONS
 export const setCourse = id => {
   const C = COURSE = COURSES[id]; FINISH = C.finish; Z1 = C.end; LIP = C.lip; FAR = C.far; STORM = C.storm; SHELF = C.shelf; CANYON = C.canyon; CRESTS = C.crests; turn = table(C.turn); base = table(C.base)
   n = (Z1 - Z0) / STEP + 2; RX = new Float64Array(n); RA = new Float64Array(n); for (let i = 0; i < n; i++) { RA[i] = turn(Z0 + i * STEP) * Math.PI / 180; RX[i] = i ? RX[i - 1] + Math.tan((RA[i] + RA[i - 1]) / 2) * STEP : 0 }
   ROCKS = C.rocks.map(([z, d, r, fall], id) => { const x = at(d, z); return {id, z, d, r, x, y: land(x, z), fall: fall ? 1 : 0, t: 0} })
   DROPS = C.drops.map(([z, d]) => { const x = at(d, z); return {x, y: land(x, z) + 1.3, z, got: 0} })
+  // wooden ramps, with water hanging in the air just where you fly
+  RAMPS = (C.ramps || []).map(([z, d]) => ({z, d, x: at(d, z), y: land(at(d, z), z)})); for (const r of RAMPS) for (let k = 1; k < 5; k++) { const z = r.z + RAMP.long + k * 14, x = at(r.d, z), t = k * 14 / 58; DROPS.push({x, y: Math.max(land(x, z) + 1.3, r.y + RAMP.high + 15 * t - 12 * t * t + 1), z, got: 0}) }
   // two ways through the sky over the great jump: gold on the left, blue on the right. They float at the height you fly
   // boughs that reach out over the valley. Crafty swings from them
   VINES = (C.vines || []).map(([z, d, y]) => ({z: LIP + z, side: Math.sign(d), d, x: at(d, LIP + z), y: y - 10.6}))
