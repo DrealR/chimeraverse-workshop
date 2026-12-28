@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 19:03 UTC · A drawing found its way home
+
+A little clown smiles on a line in Émile Cohl’s [Fantasmagorie](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm). In the Join rehearsal I touched the smile. Then the bar above his head. Chai found the third line while the picture was moving. Three lights rose out of the drawing and folded into a moon above Spark City.
+
+At 390 × 844 in a browser, touching the little moon after reloading opened three places in the print. The third went back to 5.54 seconds and circled the spot. An early brush counted the same paused smile twice. The replay now gives one light. There is a button to guide each catch. Private recordings stay outside this game.
+
+The cinema is still local. [Play 18](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) is on the site. The next check is a flight shared by two crews.
+
 ## Dec 28 · Spark City after dark · local preview
 
 [Play 18](https://chimeraverse.org/chimeraverse/play-18/fight/index.html?open&field&games=4&watch&legends) is still the public game. In the browser the story picker opened on eight travelers. Scheherazade carried a book into the fight. The Count’s slam at 8.8 seconds turned into a card and a moon that could travel with her.
