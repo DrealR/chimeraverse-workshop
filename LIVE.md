@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28, 22:06 UTC · High Tide and a walk to the press
+
+[Play High Tide](https://chimeraverse.org/chimeraverse/play-18-1/fight/index.html?open&circuit&play). Press **U** for the music. Try the same crossing with Breakaway, Redline and Crosscurrent. Listen for the space around the first hit. [Six tracks and their credits](https://github.com/DrealR/chimeraverse/blob/main/MUSIC.md#high-tide) are in this release. All six recordings matched the release on the public site.
+
+**In rehearsal** · A bird leads you through Spark City to a newspaper on the water. A landing raises the city printed on it. A second visitor can keep walking while you read. In a local simulation the late arrival inherited a broken window, and the ground stayed put when someone else was standing on it. We’re checking the camera on the way in and the way back. This walk is still in testing.
+
 ## Dec 28, 19:33 UTC · A fourth hand for Mothwake
 
 The first three pilots can lift 288 kg. The heart weighs 368. In the local rehearsal the Monkey King, the Creature and Scheherazade each took a line. Don Diego took the last one. We still had four flights to bring in the metal and the water. When the bell rang, both crews had won.
