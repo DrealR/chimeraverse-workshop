@@ -1,18 +1,18 @@
 // Sixty Seconds: why you fight, how you learn, and whether you won. No drawing in here.
-// Mister Due wants the day too. His carrier fires in sixty seconds. The city's shield has no power,
-// and every machine you smash gives it some. Fill it in time and the shot bounces back at him. Then finale.mjs: you finish the carrier.
-import {newFight, spawn, pack, ace, nudge, solid, add, V, dist, clamp, mix, aimDir, LONG, say} from './rules.mjs'
+// Mister Due wants the day too. The city's shield has no power, and every machine you smash gives it some.
+// Beat six waves and it is full, so his shot bounces back at him. Then finale.mjs: you finish his boss. No clock: you have three lives.
+import {newFight, spawn, ace, solid, add, V, dist, clamp, aimDir, say} from './rules.mjs'
 import {flock, flocks, bugs} from './flock.mjs'
 import {finale, inFinale} from './finale.mjs'
 import {startSight, endSight} from './sight.mjs'
 import {bring} from './bosses.mjs'
 import {CITIES, danger5} from './cities.mjs'
-export const NEED = {kill: .0062, bug: .0024, ace: .03, engine: .05, fall: -.03}
+export const LIVES = 3
 // what you learn, in order. Nothing shoots at you until all seven are done
 export const LESSONS = ['fly', 'jet', 'strike', 'dodge', 'sight', 'surge', 'fox']
 
 export const newSixty = (squad, seed, {school = false, help = 0, city = 0} = {}) => { const g = newFight(squad, seed, {...CITIES[city].style, street: true})
-  g.sixty = {st: 'count', t: 0, i: 0, n: 0, of: 0, power: 0, city, help, up: false, seen: {kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0}, rings: [], marks: 0}; g.foes = []; g.long = 1e9; g.brain = brain; g.soft = .4; g.duel = true; g.bugs = 0; g.hero.surge = 0
+  g.sixty = {st: 'count', t: 0, i: 0, n: 0, of: 0, power: 0, city, help, up: false, rings: [], marks: 0}; g.foes = []; g.long = 1e9; g.brain = brain; g.soft = .4; g.duel = true; g.bugs = 0; g.hero.surge = 0
   if (school) lesson(g, 0); else count(g); return g }
 
 // a clear spot in the air near p, so a ring or a practice machine is never inside a tower
@@ -46,17 +46,38 @@ const teach = (g, dt) => { const s = g.sixty, h = g.hero; s.t += dt
   if (s.n >= s.of) { s.wait = s.st === 'fox' ? 3 : s.st === 'surge' ? 1.6 : 1; s.rings = []; g.guide = null; say(g, 'learned', {i: s.i}) } else if (s.n > had && s.st === 'strike') say(g, 'ringed', {n: s.n}) }
 
 // three seconds to look at what is coming. They hold still until the clock starts
-export const count = g => { const s = g.sixty, h = g.hero; endSight(g); s.due = false; Object.assign(s, {st: 'count', hold: s.city ? 1.8 : 0, own: null, t: 0, n: 0, wait: 0, rings: []}); g.guide = null; g.foes = []; g.flocks = null; g.bolts = []; g.fox = null; h.hp = 100; h.edge = 0; h.surge = 35; h.calls = 0; h.aim ||= aimDir(0, 0); for (let i = 0; i < 5; i++) dummy(g, ahead(g, 96 + i % 2 * 20, (i - 2) * 18, 6 + i % 3 * 9), i % 3 ? 'dart' : 'claw'); say(g, 'counting') }
-const start = g => { const s = g.sixty; s.st = 'fight'; Object.assign(g, {t: 0, long: LONG, beat: 0, next: 0, pass: 0, score: 0, kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0, felled: 0, broke: 0, calm: 0, gap: 0}); g.hero.best = g.hero.chain = 0; s.seen = {kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0}; g.foes.forEach((q, i) => { q.st = 'hunt'; q.at = 0; q.cool = .8 + i * .3; q.who = null }); say(g, 'go') }
-const charge = g => { const s = g.sixty, w = s.seen, d = k => { const n = g[k] - w[k]; w[k] = g[k]; return n }, was = s.power, more = 1 + s.help * .2
-  const b = d('bugs'), k = d('kills') - b, a = d('aces'), e = d('engines'), f = d('falls'); if (s.up) return
-  s.power = clamp(s.power + (k * NEED.kill + b * NEED.bug + a * NEED.ace + e * NEED.engine) * more + f * NEED.fall); if (f) say(g, 'drained')
-  if (s.power >= 1) { s.up = true; say(g, 'shieldup', {t: g.t}) } else { const m = Math.floor(s.power * 4); if (m > s.marks) { s.marks = m; say(g, 'charged', {m}) } } }
-// the minute. Something new about every eight seconds, and nobody is left alone for three
+export const count = g => { const s = g.sixty, h = g.hero; endSight(g); s.due = false; Object.assign(s, {st: 'count', hold: s.city ? 1.8 : 0, own: null, t: 0, n: 0, wait: 0, rings: []}); g.guide = null; g.foes = []; g.flocks = null; g.bolts = []; g.fox = null; h.hp = 100; h.edge = 0; h.surge = 35; h.calls = 0; h.aim ||= aimDir(0, 0); for (let i = 0; i < 5; i++) dummy(g, ahead(g, 96 + i % 2 * 20, (i - 2) * 18, 6 + i % 3 * 9), i % 3 ? 'dart' : 'claw'); for (const q of g.foes) { q.shut = true; q.armor = 0 } say(g, 'counting') }
+const start = g => { const s = g.sixty; s.st = 'fight'; Object.assign(s, {wave: -1, rest: 0, crew: [], waves: CITIES[s.city].waves, lives: LIVES + s.help, last: 0}); Object.assign(g, {t: 0, long: 1e9, score: 0, kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0, felled: 0, broke: 0, calm: 0, gap: 0}); g.hero.best = g.hero.chain = 0; g.foes.forEach((q, i) => { q.st = 'hunt'; q.at = 0; q.cool = 1.2 + i * .5; q.who = null; q.shut = false; q.armor = undefined; meaty(q) }); say(g, 'go'); next(g) }
+// ---------- the waves ----------
+// No clock. Beat a wave, catch your breath, and the next one comes. Every machine in a wave carries its share of the shield
 const from = (g, side) => { const h = g.hero, a = Math.atan2(h.aim.x, h.aim.z) + side; return V(clamp(h.p.x + Math.sin(a) * 120, -280, 280), clamp(h.p.y + 34, 60, 190), clamp(h.p.z + Math.cos(a) * 120, -280, 280)) }
-export const BEATS = [[5, g => flock(g, from(g, .3), 12)], [12, g => { ace(g); say(g, 'beat', {k: 'ace'}) }], [20, g => bring(g)], [27, g => flock(g, from(g, -.4), 14)], [33, g => { ace(g); ace(g); say(g, 'beat', {k: 'aces'}) }], [38, g => { g.sixty.due = true }], [43, g => { flock(g, from(g, .5), 14); flock(g, from(g, -.5), 14); say(g, 'beat', {k: 'swarm'}) }], [50, g => { ace(g); say(g, 'beat', {k: 'last'}) }]]
-const minute = (g, dt) => { if (g.sixty.due && !['dead', 'hurt'].includes(g.hero.st) && !g.hero.pin && !g.hero.ride) { g.sixty.due = false; startSight(g, 'line'); return } const n = g.foes.reduce((s, q) => s + (!q.bug && (q.kind === 'dart' || q.kind === 'claw')), 0), want = Math.round(mix(6, 22, clamp(g.t / 34)) * (g.squad ? 1.4 : 1) * (CITIES[g.sixty.city].want || 1)); danger5(g, dt); if ((g.next -= dt) < 0 && n < want) { pack(g, 5); g.next = .55 } while (g.beat < BEATS.length && g.t >= BEATS[g.beat][0]) BEATS[g.beat++][1](g); flocks(g, dt); nudge(g, dt) }
-const brain = (g, dt) => { const s = g.sixty; if (inFinale(g)) return finale(g, dt); if (s.st === 'count') { if (s.hold > 0) { s.hold -= dt; return } const n = Math.floor(s.t += dt); if (n > s.n) { s.n = n; if (n < 3) say(g, 'tick', {n: 3 - n}) } if (s.t >= 3) start(g); return } if (s.st !== 'fight') return teach(g, dt); charge(g); minute(g, dt) }
-// you win if the shield is up, or if there is no carrier left to fire
-export const saved = g => { charge(g); return g.sixty.up || !!g.shipDown || g.ship?.st === 'fall' }
+const WORTH = q => q.kind === 'ace' ? 3 : q.bug ? .35 : 1
+// everything that is new since `had` joins the wave
+const join = (g, had, part) => { const s = g.sixty, all = g.foes.filter(q => !had.has(q) && q.kind !== 'ship' && q.kind !== 'engine'), sum = all.reduce((n, q) => n + WORTH(q), 0) || 1; for (const q of all) { q.gain = part * WORTH(q) / sum; s.crew.push(q) } }
+const next = g => { const s = g.sixty, h = g.hero, i = ++s.wave, w = s.waves[i] || {m: 3, extra: 1}, first = i === 0; s.at = 0; s.now = w; s.slow = null; h.hp = 100; g.soft = (s.city ? .38 : .3) + Math.min(i, 5) * .07; // hits get harder wave by wave
+  const had = new Set(first ? [] : g.foes), part = (w.extra ? .1 : 1 / s.waves.length) / (w.then ? 2 : 1); s.then = w.then; s.part = part
+  if (w.boss) { bring(g); for (const q of g.foes) if (q.kind === 'engine') { q.shut = true; q.armor = 0 } } // nobody can break the boss before the shield is up
+  if (w.sight) { s.due = true; s.half = part; return } fill(g, w, first); join(g, had, part); say(g, 'wave', {n: Math.min(i + 1, s.waves.length), of: s.waves.length, w}) }
+const fill = (g, w, first) => { if (!first) for (let k = 0; k < (w.m || 0); k++) dummy(g, ahead(g, 92 + k % 2 * 18, (k - (w.m - 1) / 2) * 20, 6 + k % 3 * 9), k % 3 ? 'dart' : 'claw').st = 'hunt'; for (const q of g.foes) if (q.max < 30 && q.hp > 0) meaty(q); g.foes.forEach((q, k) => { if (q.st === 'hunt' && q.cool > 1e3) q.cool = 1 + k * .4 }); for (let k = 0; k < (w.ace || 0); k++) ace(g); if (w.bugs) flock(g, from(g, w.side ?? .35), w.bugs) }
+// it takes a whole combo to break one, so every one of them is a fight
+const HP = 60, meaty = q => { if (!q.bug && (q.kind === 'dart' || q.kind === 'claw')) q.hp = q.max = HP }
+// one or two come at you at a time. The rest circle and wait their turn
+const turns = g => { const s = g.sixty, on = q => q.hp > 0 && !q.bug && ['wind', 'lunge', 'fire'].includes(q.st), most = (s.wave < 2 ? 1 : 2) + g.mates.length, free = most - g.foes.filter(on).length; let n = 0; for (const q of g.foes.filter(q => !q.bug && q.st === 'hunt' && q.kind !== 'ship' && q.kind !== 'engine' && !(q.cool > .05)).sort((a, b) => dist(a.p, g.hero.p) - dist(b.p, g.hero.p))) if (n++ >= free) q.cool = .3 + n * .1 }
+const waves = (g, dt) => { const s = g.sixty, h = g.hero; s.at += dt
+  if (g.falls > s.last) { s.last = g.falls; s.lives--; say(g, 'life', {left: s.lives}); if (s.lives <= 0) { s.lost = 1.6 } }
+  if (s.lost > 0) { if ((s.lost -= dt) <= 0) { g.over = true; say(g, 'over') } return }
+  if (s.up) { if ((s.rest -= dt) <= 0) { g.over = true; say(g, 'over') } return }
+  if (s.due) { if (s.at > .8 && !['dead', 'hurt'].includes(h.st) && !h.pin && !h.ride) { s.due = false; s.half /= 2; startSight(g, 'line'); join(g, new Set(g.foes.filter(q => !g.sight.guns.includes(q))), s.half); s.slow = true } return }
+  if (s.slow) { s.slow = null; const had = new Set(g.foes); fill(g, s.now); join(g, had, s.half); say(g, 'wave', {n: s.wave + 1, of: s.waves.length, w: s.now}) }
+  if (!s.crew.length) { h.safe = Math.max(h.safe, .1); if (g.ship) g.ship.cool = Math.max(g.ship.cool, 2.5) } // nothing hurts you while you catch your breath
+  s.crew = s.crew.filter(q => { if (q.hp > 0 && g.foes.includes(q)) return true; s.power = Math.min(1, s.power + q.gain); return false }); const m = Math.floor(s.power * 4 + .001); if (m > s.marks && m < 4) { s.marks = m; say(g, 'charged', {m}) }
+  if (s.power > .995) { s.power = 1; s.up = true; s.rest = 2.6; g.flocks = null; g.lances = []; say(g, 'shieldup', {t: g.t}); return }
+  if (CITIES[s.city].style) danger5(g, dt); flocks(g, dt); turns(g)
+  // some waves come in two groups
+  if (s.then && !s.crew.length) { if (!s.gap) s.gap = 1; if ((s.gap -= dt) <= 0) { s.gap = 0; const w = s.then, had = new Set(g.foes); s.then = null; fill(g, w); join(g, had, s.part); say(g, 'more') } return }
+  // a wave is over when it is empty. A slow one lets the next in, but never a crowd
+  if (!s.crew.length || s.at > 45 && s.crew.length < 3) { if (!s.rest) { s.rest = 2.4; h.hp = Math.max(h.hp, 60); if (s.waves[s.wave + 1]) say(g, 'cleared', {left: s.waves.length - s.wave - 1}) } if ((s.rest -= dt) <= 0) { s.rest = 0; next(g) } } }
+const brain = (g, dt) => { const s = g.sixty; if (inFinale(g)) return finale(g, dt); if (s.st === 'count') { if (s.hold > 0) { s.hold -= dt; return } const n = Math.floor(s.t += dt); if (n > s.n) { s.n = n; if (n < 3) say(g, 'tick', {n: 3 - n}) } if (s.t >= 3) start(g); return } if (s.st !== 'fight') return teach(g, dt); waves(g, dt) }
+// you win if the shield is up
+export const saved = g => g.sixty.up
 export {bring as callShip}
