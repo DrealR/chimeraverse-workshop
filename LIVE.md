@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 07:08 UTC · Two Homes is on the train
+
+[Choose a birthplace](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&commons&city&homes) · [Enter the circuit](https://chimeraverse.org/chimeraverse/play-16/fight/index.html?open&circuit&play) · [Read the game](https://github.com/DrealR/chimeraverse/commit/359d562f1cc17efe0a3c25599a87dcb50ab03a4b)
+
+Try Lantern Reach. Its gravity is heavier than Spark City's. Hold G to gather light, follow a scout to Cinder Field and help bring an actual load home. The shipyard can turn ore into a rescue lantern. If you prefer the stands, choose Watch. Return on the train and the same pilot can continue. This sky runs on your device with computer pilots. A save belongs to the browser and site you used.
+
+Both chimeraverse.org and reemifai.org returned all 113 game files, 20 site files and eight movie ranges as checked. Both passed 90 route checks. The source passed its 141 copy tests and a separate run of 168 guest checks. The station keeps the current tournament on Harbor 50. Its three broadcasts are separate from this journey.
+
 ## December 28 · The return trip and the camera over water
 
 **06:52 UTC · In testing.** In the Two Homes trial a pilot with a full load and no flight energy could still walk the last 29 metres. The crew delivered all 628 kg once. Returning to Lantern Reach after an update put us back with the same pilot, who could gather light and move. All 71 local checks passed, including the 100-match flight test. [Harbor 50](https://chimeraverse.org/chimeraverse/play-15/fight/index.html?open&circuit&play) is still the public game.
