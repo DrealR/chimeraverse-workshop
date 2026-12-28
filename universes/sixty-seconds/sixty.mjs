@@ -5,12 +5,13 @@ import {newFight, spawn, pack, ace, nudge, callShip, solid, add, V, dist, clamp,
 import {flock, flocks, bugs} from './flock.mjs'
 import {finale, inFinale} from './finale.mjs'
 import {startSight, endSight} from './sight.mjs'
+import {CITIES, danger5} from './cities.mjs'
 export const NEED = {kill: .0062, bug: .0024, ace: .03, engine: .05, fall: -.03}
 // what you learn, in order. Nothing shoots at you until all seven are done
 export const LESSONS = ['fly', 'jet', 'strike', 'dodge', 'sight', 'surge', 'fox']
 
-export const newSixty = (squad, seed, {school = false, help = 0} = {}) => { const g = newFight(squad, seed)
-  g.sixty = {st: 'count', t: 0, i: 0, n: 0, of: 0, power: 0, help, up: false, seen: {kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0}, rings: [], marks: 0}; g.foes = []; g.long = 1e9; g.brain = brain; g.soft = .4; g.duel = true; g.bugs = 0; g.hero.surge = 0
+export const newSixty = (squad, seed, {school = false, help = 0, city = 0} = {}) => { const g = newFight(squad, seed, {...CITIES[city].style, street: true})
+  g.sixty = {st: 'count', t: 0, i: 0, n: 0, of: 0, power: 0, city, help, up: false, seen: {kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0}, rings: [], marks: 0}; g.foes = []; g.long = 1e9; g.brain = brain; g.soft = .4; g.duel = true; g.bugs = 0; g.hero.surge = 0
   if (school) lesson(g, 0); else count(g); return g }
 
 // a clear spot in the air near p, so a ring or a practice machine is never inside a tower
@@ -44,7 +45,7 @@ const teach = (g, dt) => { const s = g.sixty, h = g.hero; s.t += dt
   if (s.n >= s.of) { s.wait = s.st === 'fox' ? 3 : s.st === 'surge' ? 1.6 : 1; s.rings = []; g.guide = null; say(g, 'learned', {i: s.i}) } else if (s.n > had && s.st === 'strike') say(g, 'ringed', {n: s.n}) }
 
 // three seconds to look at what is coming. They hold still until the clock starts
-export const count = g => { const s = g.sixty, h = g.hero; endSight(g); s.due = false; Object.assign(s, {st: 'count', t: 0, n: 0, wait: 0, rings: []}); g.guide = null; g.foes = []; g.flocks = null; g.bolts = []; g.fox = null; h.hp = 100; h.edge = 0; h.surge = 35; h.calls = 0; h.aim ||= aimDir(0, 0); for (let i = 0; i < 5; i++) dummy(g, ahead(g, 96 + i % 2 * 20, (i - 2) * 18, 6 + i % 3 * 9), i % 3 ? 'dart' : 'claw'); say(g, 'counting') }
+export const count = g => { const s = g.sixty, h = g.hero; endSight(g); s.due = false; Object.assign(s, {st: 'count', hold: s.city ? 1.8 : 0, own: null, t: 0, n: 0, wait: 0, rings: []}); g.guide = null; g.foes = []; g.flocks = null; g.bolts = []; g.fox = null; h.hp = 100; h.edge = 0; h.surge = 35; h.calls = 0; h.aim ||= aimDir(0, 0); for (let i = 0; i < 5; i++) dummy(g, ahead(g, 96 + i % 2 * 20, (i - 2) * 18, 6 + i % 3 * 9), i % 3 ? 'dart' : 'claw'); say(g, 'counting') }
 const start = g => { const s = g.sixty; s.st = 'fight'; Object.assign(g, {t: 0, long: LONG, beat: 0, next: 0, pass: 0, score: 0, kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0, felled: 0, broke: 0, calm: 0, gap: 0}); g.hero.best = g.hero.chain = 0; s.seen = {kills: 0, bugs: 0, aces: 0, engines: 0, falls: 0}; g.foes.forEach((q, i) => { q.st = 'hunt'; q.at = 0; q.cool = .8 + i * .3; q.who = null }); say(g, 'go') }
 const charge = g => { const s = g.sixty, w = s.seen, d = k => { const n = g[k] - w[k]; w[k] = g[k]; return n }, was = s.power, more = 1 + s.help * .2
   const b = d('bugs'), k = d('kills') - b, a = d('aces'), e = d('engines'), f = d('falls'); if (s.up) return
@@ -53,8 +54,8 @@ const charge = g => { const s = g.sixty, w = s.seen, d = k => { const n = g[k] -
 // the minute. Something new about every eight seconds, and nobody is left alone for three
 const from = (g, side) => { const h = g.hero, a = Math.atan2(h.aim.x, h.aim.z) + side; return V(clamp(h.p.x + Math.sin(a) * 120, -280, 280), clamp(h.p.y + 34, 60, 190), clamp(h.p.z + Math.cos(a) * 120, -280, 280)) }
 export const BEATS = [[5, g => flock(g, from(g, .3), 12)], [12, g => { ace(g); say(g, 'beat', {k: 'ace'}) }], [20, g => callShip(g)], [27, g => flock(g, from(g, -.4), 14)], [33, g => { ace(g); ace(g); say(g, 'beat', {k: 'aces'}) }], [38, g => { g.sixty.due = true }], [43, g => { flock(g, from(g, .5), 14); flock(g, from(g, -.5), 14); say(g, 'beat', {k: 'swarm'}) }], [50, g => { ace(g); say(g, 'beat', {k: 'last'}) }]]
-const minute = (g, dt) => { if (g.sixty.due && !['dead', 'hurt'].includes(g.hero.st) && !g.hero.pin && !g.hero.ride) { g.sixty.due = false; startSight(g, 'line'); return } const n = g.foes.reduce((s, q) => s + (!q.bug && (q.kind === 'dart' || q.kind === 'claw')), 0), want = Math.round(mix(6, 22, clamp(g.t / 34)) * (g.squad ? 1.4 : 1)); if ((g.next -= dt) < 0 && n < want) { pack(g, 5); g.next = .55 } while (g.beat < BEATS.length && g.t >= BEATS[g.beat][0]) BEATS[g.beat++][1](g); flocks(g, dt); nudge(g, dt) }
-const brain = (g, dt) => { const s = g.sixty; if (inFinale(g)) return finale(g, dt); if (s.st === 'count') { const n = Math.floor(s.t += dt); if (n > s.n) { s.n = n; if (n < 3) say(g, 'tick', {n: 3 - n}) } if (s.t >= 3) start(g); return } if (s.st !== 'fight') return teach(g, dt); charge(g); minute(g, dt) }
+const minute = (g, dt) => { if (g.sixty.due && !['dead', 'hurt'].includes(g.hero.st) && !g.hero.pin && !g.hero.ride) { g.sixty.due = false; startSight(g, 'line'); return } const n = g.foes.reduce((s, q) => s + (!q.bug && (q.kind === 'dart' || q.kind === 'claw')), 0), want = Math.round(mix(6, 22, clamp(g.t / 34)) * (g.squad ? 1.4 : 1) * (CITIES[g.sixty.city].want || 1)); danger5(g, dt); if ((g.next -= dt) < 0 && n < want) { pack(g, 5); g.next = .55 } while (g.beat < BEATS.length && g.t >= BEATS[g.beat][0]) BEATS[g.beat++][1](g); flocks(g, dt); nudge(g, dt) }
+const brain = (g, dt) => { const s = g.sixty; if (inFinale(g)) return finale(g, dt); if (s.st === 'count') { if (s.hold > 0) { s.hold -= dt; return } const n = Math.floor(s.t += dt); if (n > s.n) { s.n = n; if (n < 3) say(g, 'tick', {n: 3 - n}) } if (s.t >= 3) start(g); return } if (s.st !== 'fight') return teach(g, dt); charge(g); minute(g, dt) }
 // you win if the shield is up, or if there is no carrier left to fire
 export const saved = g => { charge(g); return g.sixty.up || !!g.shipDown || g.ship?.st === 'fall' }
 export {callShip}
