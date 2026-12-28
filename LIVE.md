@@ -4,6 +4,14 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 28 · 09:56 UTC · Two pilots in one field
+
+**Harbor 52 is on the broadcast.** In Lantern Reach round 294, [Kick](https://kick.com/dejibasho) moved from Arena to Side, [X](https://x.com/i/broadcasts/2BlNMmKdAVZgaA) followed a fighter in Chase and [YouTube](https://www.youtube.com/watch?v=FUwMhxKOpBE) looked down from High Angle. The first outgoing sample skipped a few frames during the change. The next sample drew about 30 frames per second on each view with no skips.
+
+**Local rehearsal.** Two windows of one browser played the same thirty. After a refresh the second player kept Latch II. When Latch II fell, the player chose Halo II and kept that fighter across a second refresh. We tested keys in a browser and simulated the controller separately. No cross-computer test here.
+
+If you can turn the camera but cannot move, check whether you are watching, out or held. The new cue shows the button to hold to break a grip. A test that expects uninterrupted hovering still fails when an opponent grabs the flyer. The separate escape replay released the pilot in 20 frames.
+
 ## Dec 28 · 08:45 UTC · A rescue can go both ways
 
 **In testing.** A beaten pilot can accept a lift from a rival lantern or wait for their own side. On the trip back, the Count reached a dark Spark City. This time he spent 8 MJ at the heart to bring it back. You can do that and still fly for the people who rescued you. Rejoining is a separate choice.
