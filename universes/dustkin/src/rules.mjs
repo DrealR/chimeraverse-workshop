@@ -16,9 +16,13 @@ export const RACERS = [
   {id: 'rattle', name: 'Rattle', grid: [-10, -7], top: 52.4}, {id: 'clover', name: 'Clover', grid: [24, 9], top: 52, high: 1}, {id: 'boone', name: 'Boone', grid: [24, -9], top: 52.3}]
 // a held slide pays in three steps: seconds held, then how long the kick lasts
 export const HEAT = [.45, .9, 1.4], KICK = [0, .6, 1.05, 1.7], tier = t => t > HEAT[2] ? 3 : t > HEAT[1] ? 2 : t > HEAT[0] ? 1 : 0
-export const newRace = (level = 0, crew = false) => {
-  const cars = RACERS.map((r, i) => { const z = START + r.grid[0], x = at(r.grid[1], z); return {...r, ...(i === 1 ? {name: COURSE.champ} : {}), i, me: !i, x, y: land(x, z), z, vx: 0, vy: 0, vz: 0, yaw: 0, sp: 0, wheel: 0, hold: 0, slide: 0, drift: 0, heat: 0, loose: 0, draft: 0, rolled: 0, airT: 0, ground: true, pitch: 0, roll: 0, squash: 0, sv: 0, charge: i ? 0 : 35, boost: 0, push: 0, out: 0, safe: 0, knock: 0, spin: 0, lane: r.grid[1] * .8, place: i + 1, time: 0, atk: null, hp: r.id === 'mirage' ? 9 : r.heavy ? 3 : 1, outMax: 1.15, wing: 0, trick: 0, flip: 0, stuck: 0} })
-  return {level, crew, lean: 0, wheel2: 0, pick: null, many: 0, stomp: null, t: 0, st: 'ready', count: 3.4, pace: 1, cars, me: cars[0], ev: [], line: null, cool: 0, can: null, helper: false, course: COURSE.id, rocks: ROCKS.map(r => ({...r, t: r.fall ? 0 : 9})), drops: DROPS.map(o => ({...o})), rings: RINGS.map(o => ({...o})), trees: TREES.map(o => ({...o})), logs: (COURSE.logs || []).map(([z, a]) => ({z, a, d: 0, up: 1})), herd: null, duel: null, hill: COURSE.id === 'hills' ? HILL.newHills() : null, ice: COURSE.id === 'ice' ? ICE.newIce() : null, hold: false, posts: POSTS, whirls: WHIRLS.map(w => ({...w})), whale: null, bombs: [], next: 5.5, last: '', slow: 0, over: null, maw: null, jumped: 0, ringRun: 0, stats: {slings: 0, swings: 0, knocks: 0, rings: 0, drops: 0, smashes: 0, dodges: 0, logs: 0, vines: 0, dives: 0, mills: 0, pulled: 0, surf: 0, snowed: 0, whales: 0, hops: 0, dips: 0, bank: 0, drifts: 0, kick: 0, drafts: 0, tricks: 0, piles: 0, stomps: 0, leaned: 0, air: 0, passed: 0, best: 6}}
+// the three cups. Cup 1 is a friendly race. In the next two a few of them race you all the way to the line: they save their boost, get in your way, and hit sooner
+export const HARD = [{chase: [], warn: .85, rest: 1, again: 0, sprint: 0}, {chase: ['pepper', 'juno'], warn: .75, rest: .8, again: .2, sprint: -1.6, tank: 2, hold: 1.1, wait: 3.2}, {chase: ['pepper', 'juno', 'rattle', 'boone'], warn: .66, rest: .65, again: .4, sprint: -.4, tank: 4.5, hold: 1.5, wait: 2.2}]
+// rule: what is different today. last: you start behind everybody. dry: no boost
+export const newRace = (level = 0, crew = false, rule = null) => {
+  const hard = HARD[level]
+  const cars = RACERS.map((r, i) => { const z = START + r.grid[0] - (rule === 'last' && !i ? 34 : 0), x = at(r.grid[1], z); return {...r, ...(i === 1 ? {name: COURSE.champ} : {}), i, me: !i, x, y: land(x, z), z, vx: 0, vy: 0, vz: 0, yaw: 0, sp: 0, wheel: 0, hold: 0, slide: 0, drift: 0, heat: 0, loose: 0, draft: 0, rolled: 0, airT: 0, ground: true, pitch: 0, roll: 0, squash: 0, sv: 0, charge: i ? 0 : 35, boost: 0, push: 0, out: 0, safe: 0, knock: 0, spin: 0, lane: r.grid[1] * .8, chase: hard.chase.indexOf(r.id) + 1, place: i + 1, time: 0, atk: null, hp: r.id === 'mirage' ? 9 : r.heavy ? 3 : 1, outMax: 1.15, wing: 0, trick: 0, flip: 0, stuck: 0} })
+  return {level, hard, rule, crew, lean: 0, wheel2: 0, pick: null, many: 0, stomp: null, t: 0, st: 'ready', count: 3.4, pace: 1, cars, me: cars[0], ev: [], line: null, cool: 0, can: null, helper: false, course: COURSE.id, rocks: ROCKS.map(r => ({...r, t: r.fall ? 0 : 9})), drops: DROPS.map(o => ({...o})), rings: RINGS.map(o => ({...o})), trees: TREES.map(o => ({...o})), logs: (COURSE.logs || []).map(([z, a]) => ({z, a, d: 0, up: 1})), herd: null, duel: null, hill: COURSE.id === 'hills' ? HILL.newHills() : null, ice: COURSE.id === 'ice' ? ICE.newIce() : null, hold: false, posts: POSTS, whirls: WHIRLS.map(w => ({...w})), whale: null, bombs: [], next: 5.5, last: '', slow: 0, over: null, maw: null, jumped: 0, ringRun: 0, stats: {slings: 0, swings: 0, knocks: 0, rings: 0, drops: 0, smashes: 0, dodges: 0, logs: 0, vines: 0, dives: 0, mills: 0, pulled: 0, surf: 0, snowed: 0, whales: 0, hops: 0, dips: 0, bank: 0, drifts: 0, kick: 0, drafts: 0, tricks: 0, piles: 0, stomps: 0, leaned: 0, air: 0, passed: 0, best: 6}}
 }
 const say = (g, k, more) => g.ev.push({k, ...more})
 
@@ -97,9 +101,10 @@ const drive = (g, c, steer, boost, dt) => {
 }
 
 // ---------- they fight back ----------
+const soon = (g, t) => g.hard.again && Math.random() < g.hard.again ? .7 : t * g.hard.rest // in the harder cups the next one sometimes comes right behind the first
 // a rival takes a big hit: most of them fly, the tough ones spin
 export const smash = (g, o, side = 1) => {
-  g.stats.smashes++; g.slow = .75; o.atk = null; o.hp--; g.me.charge = Math.min(100, g.me.charge + 16); g.cool = .5; g.next = g.clock + (overGap(g.me.z) ? .55 : 2.2)
+  g.stats.smashes++; g.slow = .75; o.atk = null; o.hp--; g.me.charge = Math.min(100, g.me.charge + 16); g.cool = .5; g.next = g.clock + (overGap(g.me.z) ? .55 : soon(g, 2.2))
   if (o.hp > 0) { o.knock = 1.5; o.spin = 1; o.vx += side * 13; if (o.id === 'mirage') o.tug = 1.2 } else { o.hp = o.heavy ? 2 : 1; o.out = o.outMax = 2; o.vy = 16; o.y += .4; o.ground = false; o.airT = .3; o.lane = side * 9
     // a pileup: whoever is right next to a flying car goes with it
     let n = 1; for (const e of g.cars) if (e !== o && !e.me && e.i !== 1 && !e.heavy && !e.out && !e.done && Math.abs(e.z - o.z) < 11 && Math.abs(e.x - o.x) < 7 && n < 4) { n++; e.atk = null; e.out = e.outMax = 1.7 + n * .1; e.vy = 12 + n * 2; e.y += .3; e.ground = false; e.airT = .3; g.stats.smashes++; say(g, 'thump', {car: e, pile: 1}) } if (n > 1) { g.stats.piles++; g.slow = 1; say(g, 'pile', {n}) } }
@@ -118,9 +123,9 @@ const fight = (g, dt) => {
   for (const o of g.cars) { const a = o.atk; if (!a) continue; a.t += dt; const lat = across(o.x, o.z) - d, dz = o.z - c.z, move = (want, v) => { const s = clamp((want - lat) * 5, -v, v) * dt, n = roadA(o.z); o.x += Math.cos(n) * s; o.z -= Math.sin(n) * s }
     if (o.out || c.out) { o.atk = null; g.next = g.clock + 1.5; continue }
     if (a.st === 'come') { const w = half(c.z) - 2; if (Math.abs(d + a.side * 6.4) > w) a.side *= -1; move(a.side * 6.4, 13); if (air) o.y += (c.y - o.y) * Math.min(1, dt * 4); if (Math.abs(dz) < 3 && Math.abs(lat - a.side * 6.4) < 1.6) { a.st = 'warn'; a.t = 0; say(g, 'warn', {car: o, side: a.side}) } else if (a.t > 5) { o.atk = null; g.next = g.clock + .6 } }
-    else if (a.st === 'warn') { move(a.side * (6.4 + Math.sin(a.t * 3.6) * 1.3), 9); if (air) o.y += (c.y - o.y) * Math.min(1, dt * 6); if (a.t > .85) { a.st = 'lunge'; a.t = 0; say(g, 'lunge', {car: o}) } }
-    else if (a.st === 'lunge') { move(a.side * 1.6, 21); if (Math.abs(lat) < 3.1 && Math.abs(dz) < 4.6) { const n = roadA(c.z); o.atk = null; g.next = g.clock + 2.6; rough(g, .2); c.vx -= Math.cos(n) * a.side * 12; c.vz += Math.sin(n) * a.side * 12; say(g, 'slammed', {car: o, side: a.side}) } else if (a.t > .55) { o.atk = null; o.knock = .9; o.spin = 1; g.next = g.clock + 2.2; g.stats.dodges++; c.charge = Math.min(100, c.charge + 18); say(g, 'dodged', {car: o}) } }
-    else if (a.t > .7) { o.atk = null; g.next = g.clock + 3; if (dz > 10) for (let i = 0; i < 3; i++) { const T0 = clamp(dz / 34, .8, 1.7), back = dz / T0, tx = roadX(c.z + c.vz * T0) + (d + (i - 1) * 7.5); g.bombs.push({x: o.x, y: o.y + 2, z: o.z - 2, vx: (tx - o.x) / T0, vy: 7 + i * 2, vz: c.vz - back, t: -i * .12, by: o, back: 0}) } say(g, 'throw', {car: o}) } }
+    else if (a.st === 'warn') { move(a.side * (6.4 + Math.sin(a.t * 3.6) * 1.3), 9); if (air) o.y += (c.y - o.y) * Math.min(1, dt * 6); if (a.t > g.hard.warn) { a.st = 'lunge'; a.t = 0; say(g, 'lunge', {car: o}) } }
+    else if (a.st === 'lunge') { move(a.side * 1.6, 21); if (Math.abs(lat) < 3.1 && Math.abs(dz) < 4.6) { const n = roadA(c.z); o.atk = null; g.next = g.clock + 2.6 * g.hard.rest; rough(g, .2); c.vx -= Math.cos(n) * a.side * 12; c.vz += Math.sin(n) * a.side * 12; say(g, 'slammed', {car: o, side: a.side}) } else if (a.t > .55) { o.atk = null; o.knock = .9; o.spin = 1; g.next = g.clock + soon(g, 2.2); g.stats.dodges++; c.charge = Math.min(100, c.charge + 18); say(g, 'dodged', {car: o}) } }
+    else if (a.t > .7) { o.atk = null; g.next = g.clock + 3 * g.hard.rest; if (dz > 10) for (let i = 0; i < 3; i++) { const T0 = clamp(dz / 34, .8, 1.7), back = dz / T0, tx = roadX(c.z + c.vz * T0) + (d + (i - 1) * 7.5); g.bombs.push({x: o.x, y: o.y + 2, z: o.z - 2, vx: (tx - o.x) / T0, vy: 7 + i * 2, vz: c.vz - back, t: -i * .12, by: o, back: 0}) } say(g, 'throw', {car: o}) } }
   for (const b of g.bombs) { b.t += dt; if (b.t < 0) { b.x = b.by.x; b.y = b.by.y + 2; b.z = b.by.z - 2; continue } if (b.back) { const o = b.by, m = Math.hypot(o.x - b.x, o.y + 1 - b.y, o.z - b.z) || 1, v = 95 * dt; if (m < 4 || o.out) { b.dead = 1; say(g, 'boom', {b, far: 1}); if (!o.out) smash(g, o, Math.random() < .5 ? 1 : -1); continue } b.x += (o.x - b.x) / m * v; b.y += (o.y + 1 - b.y) / m * v; b.z += (o.z - b.z) / m * v; continue }
     b.vy -= 30 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; const h = land(b.x, b.z) + .8; if (b.y < h) { b.y = h; b.vy = Math.max(8, Math.abs(b.vy) * .75); say(g, 'bounce', {b}) }
     if (Math.abs(b.z - c.z) < 2.8 && Math.abs(b.x - c.x) < 2.5 && Math.abs(b.y - c.y - 1) < 3) { b.dead = 1; if (!c.safe && !c.out) { rough(g, .3); c.vy = 8; c.ground = false; c.airT = .2; say(g, 'boom', {b, hit: 1}) } } else if (b.z < c.z - 7 || b.t > 6) { b.dead = 1; say(g, 'boom', {b, near: Math.abs(b.x - c.x) < 6}) } }
@@ -210,6 +215,11 @@ const draft = (g, dt) => {
   for (const o of g.cars) if (!o.me && !o.out && !(o.i === 1 && (g.hill?.alt > 3 || g.duel && g.duel.st !== 'done')) && o.z > c.z + 5 && o.z < c.z + 34 && Math.abs(across(o.x, o.z) - d) < 2.6 && (!g.wake || o.z < g.wake.z)) g.wake = o
   if (g.wake) { c.draft += dt; c.push = Math.max(c.push, .08); if (c.draft > .9) { c.draft = -1.6; c.push = 1.2; c.charge = Math.min(100, c.charge + 12); g.stats.drafts++; say(g, 'draft', {car: g.wake}) } } else c.draft = c.draft < 0 ? Math.min(0, c.draft + dt) : Math.max(0, c.draft - dt * 2) }
 
+// ---------- they get in your way: one move, then they have to hold their line for a while. Their wind pulls you along, and Crafty's line goes right around them ----------
+const guard = (g, o, ahead, dt) => {
+  const c = g.me, h = g.hard; o.rest = Math.max(0, (o.rest || 0) - dt)
+  if (o.block > 0) { o.block -= dt; if (o.block <= 0) o.rest = h.wait } else if (!o.rest && ahead > 9 && ahead < 34 && c.sp > o.sp + 2 && !g.line && c.z > 700 && !overGap(c.z)) { const d = across(c.x, c.z); if (Math.abs(across(o.x, o.z) - d) < 9) { o.block = h.hold; o.lane = clamp(d, -half(o.z) + 3, half(o.z) - 3); say(g, 'block', {car: o}) } } }
+
 // ---------- everybody, one frame ----------
 const p4 = z => z > FAR + 350
 const once = (g, I, dt) => {
@@ -218,7 +228,7 @@ const once = (g, I, dt) => {
   else if (g.st === 'race' && !c.done) g.clock += dt
   // two players: Crafty leans. While the owl has ICUFox, Crafty is the one at the wheel. If only ICUFox does anything, the buggy keeps to the middle and he swings the owl over
   const swap = g.crew && g.over && woods(); g.lean = g.crew && !swap ? I.lean || 0 : 0; g.wheel2 = swap ? I.steer : 0; if (g.wheel2) g.over.alone = 1; if (g.stomp && c.ground && (g.stomp.t -= dt) <= 0) g.stomp = null
-  g.hold = !!I.hold; c.brake = I.brake && !g.helper; drive(g, c, g.helper ? pilot(g, c) : swap ? I.lean || (g.over.alone ? clamp(wrap(c.yaw - roadA(c.z + 25)) * 2.2 - across(c.x, c.z) * .05, -.7, .7) : 0) : I.steer, I.boost && !c.out && !c.done && g.st === 'race', dt); pull(g, dt)
+  g.hold = !!I.hold; c.brake = I.brake && !g.helper; drive(g, c, g.helper || c.done ? pilot(g, c) : swap ? I.lean || (g.over.alone ? clamp(wrap(c.yaw - roadA(c.z + 25)) * 2.2 - across(c.x, c.z) * .05, -.7, .7) : 0) : I.steer, I.boost && !c.out && !c.done && g.st === 'race', dt); pull(g, dt)
   if (g.hill) HILL.tick(g, dt); if (g.ice) ICE.tick(g, dt, I)
   for (const l of g.logs) { const k = (l.a + g.t * 4.2) % 40; l.d = 20 - k; l.up = smooth(0, 4, k) * smooth(40, 36, k) }
   if (COURSE.duel && !g.duel && c.z > COURSE.duel && !g.over && !c.out && g.st === 'race') { g.duel = {st: 'turn', t: 0}; say(g, 'face') }
@@ -227,6 +237,11 @@ const once = (g, I, dt) => {
     if (o.id === 'mirage') { // she likes to stay where you can see her. On the last stretch it is a real race
       const p = c.z, want = p < COURSE.close[0] ? 80 : COURSE.duel && p > COURSE.duel - 330 && p < COURSE.duel ? 165 : p < COURSE.close[1] ? 95 : p < LIP - 310 ? 46 : p < FAR - 60 ? 4 : 34 + g.level * (g.hill ? 6 : 16); if (p > LIP - 80 && p < FAR - 50) o.lane = clamp(across(c.x, p) + (across(o.x, o.z) > across(c.x, p) ? 7 : -7), -14, 14); if (g.hill?.tug && g.hill.tug.st !== 'done' || g.ice?.slab && g.ice.slab.st !== 'done') top = clamp(58 + (24 - ahead) * 1.2, 30, 96); else top = p < FAR + 140 ? clamp(58 + (want - ahead) * .55, 36, 92) : (ahead > 0 ? COURSE.sprint[0] : COURSE.sprint[1]) + (g.hill ? 2 : .8) + g.level * (g.hill ? 3 : 4.2) - (g.hill?.down || g.ice?.down ? 1 : 0) }
     else { const want = Math.sin(g.t * .16 + o.i * 1.7) * 26 + 46 - o.i * 6 + (g.hill ? HILL.crowd(c.z) : g.ice ? ICE.crowd(c.z) : 0); const last = c.z > FINISH - 520; top += clamp((want - ahead) * .4, last ? -9 : -20, last ? 13 + g.level * 2 : 40); if (ahead < -8 && !last && !o.atk) top = Math.max(top, Math.min(86, c.sp + 13)) + (g.t < 9 ? 3 : 0) } // the pack stays around you: some just ahead, some on your tail
+    if (o.chase && !o.out && c.z > FINISH - 1100) { // these ones came to win. Near the end they stay with you, then they go
+      const go = c.z > FINISH - 560; top = go ? (ahead > 0 ? COURSE.sprint[0] : COURSE.sprint[1]) + g.hard.sprint - o.chase * .5 - (ahead > 45 ? 6 : 0) : clamp(c.sp + (16 - o.chase * 5 - ahead) * .5, 40, 90); if (go && !o.lit && ahead < 26 && ahead > -40) { o.lit = 1; o.push = 1.1; if (!g.rush) { g.rush = 1; say(g, 'rush', {car: o}) } }
+      if (go && ahead < -6 - o.chase * 4 && (o.tank ??= g.hard.tank) > 0) { o.tank -= dt; o.push = Math.max(o.push, .1); top = Math.max(top, c.sp + 4) } } // the boost they saved
+    if ((o.chase || g.level && o.i === 1 && c.z > FAR + 140) && !o.atk && !o.out) guard(g, o, ahead, dt)
+    if (g.level && o.i === 1 && !g.wind2 && c.z > FAR + 300 && c.z < FINISH - 160 && ahead < -4 && ahead > -40 && !o.out && !o.knock) { g.wind2 = 1; o.push = .7 + g.level * .35; say(g, 'wind2', {car: o}) } // pass her, and she shows you what she saved
     if (o.atk && o.atk.st !== 'aim') { o.top = c.sp + clamp((c.z + .6 - o.z) * 2.4, -32, 34); top = o.top; const f = Math.min(1, dt * 5), v = o.top; o.vx = mix(o.vx, Math.sin(o.yaw) * v, f); o.vz = mix(o.vz, Math.cos(o.yaw) * v, f) }
     if (c.done && !o.done) top = Math.max(top, 54); o.top += (top - o.top) * Math.min(1, dt * 1.5); if (Math.random() < dt * .22) o.lane = (Math.random() - .5) * 17
     drive(g, o, g.st === 'ready' ? 0 : pilot(g, o), false, dt)
@@ -249,6 +264,7 @@ const once = (g, I, dt) => {
   for (const o of g.cars) if (!o.done && o.z >= FINISH) { o.done = 1; o.time = g.clock ?? 0; o.end = g.cars.filter(q => q.done).length; if (o.me) say(g, 'finish', {place: o.end}) }
   const order = [...g.cars].sort((a, b) => (a.done && b.done ? a.end - b.end : a.done ? -1 : b.done ? 1 : b.z - a.z)); order.forEach((o, i) => { const was = o.place; o.place = i + 1; if (o.me && was !== o.place && g.st === 'race' && g.clock > 3 && !o.done) { say(g, was > o.place ? 'pass' : 'passed', {car: order[was > o.place ? i + 1 : i - 1]}); if (was > o.place) g.stats.passed++; g.stats.best = Math.min(g.stats.best, o.place) } })
   if (c.done && g.st === 'race' && g.t > (g.endT ??= g.t + 1.2)) g.st = 'over'
+  if (g.rule === 'dry') c.charge = 0
   g.can = chance(g); g.many = g.crew && g.can?.kind === 'sling' ? near(g).list.length : 0
 }
 // the real time since the last picture, cut into small equal parts, so it moves the same on every screen

@@ -35,7 +35,9 @@ Check the rules, from this folder:
 
 **Your ghost.** Your best run in each place is saved on your own device and races with you next time, see-through, never in the way. The number under your place says how far ahead or behind it you are.
 
-**The cup.** All four places in a row, points for every race (16 for first, down to 1), and the four champions racing as one team. Leave any time; it waits for you. Win it and your buggy is painted gold, and a faster cup opens. There are three.
+**The cup.** All four places in a row, points for every race (16 for first, down to 1), and the four champions racing as one team. Leave any time; it waits for you. Win it and your buggy is painted gold, and a faster cup opens. There are three. In cup 2 and cup 3 a few of them came to win (`HARD` in `rules.mjs`): they block your lane one move at a time, hit sooner, and burn the boost they saved on the last stretch. The champion has one more burst after you pass. Cup 1 stays friendly. Once a harder cup is open, Change cup on the front page goes between them.
+
+**Today’s challenge.** One a day, the same for everybody (`daily.mjs`). It counts one thing, or your place, for up to three stars. Stars are never lost, and each one goes on a pole on your buggy. Your ghost there is your own earlier try that day. 28 days go by before one comes back.
 
 **Two players, one buggy.** Not a split screen: one of you is ICUFox and drives, the other is Crafty on the back. Turn it on with Two players on the front page. It works in every place and in the cup.
 - ICUFox: A D steer, W boosts. Crafty: the arrow keys pick who to hook and lean him, Enter (or Space, Up, a click) throws. With two controllers the first is ICUFox and the second is Crafty. On a touch screen ICUFox has the left side and Crafty the right.
