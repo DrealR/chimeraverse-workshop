@@ -65,6 +65,7 @@ gl_FragColor=vec4(c,1.);}`})); dome.frustumCulled = false; dome.renderOrder = -5
   const glowMat = W.glow = new T.MeshBasicMaterial({vertexColors: true, toneMapped: false}), H1 = [[house(8, 10, '#fff3dc', '#c9552f'), panes(8, 10)], [house(10, 8, '#f3dfc0', '#4b7d93'), panes(10, 8)], [house(7, 7, '#ffe9d0', '#8a5aa8'), panes(7, 7)]], homes = [[], [], []], lights = []
   for (let i = 0; i < 30; i++) { const z = 560 + i * 158 + rnd() * 60, s = i % 2 ? 1 : -1, d = s * (half(z) + 34 + rnd() * 60), x = at(d, z); if (open(z - 20) || open(z + 20) || z > FINISH - 120) continue; homes[i % 3].push([x, land(x, z) - .5, z, 1.1 + rnd() * .3, roadA(z) + (rnd() - .5)]) }
   for (let i = 0; i < 34; i++) { const z = FINISH - 70 + (i % 17) * 17, s = i < 17 ? 1 : -1, d = s * (half(z) + 15 + (i * 7 % 3) * 13), x = at(d, z); homes[i % 3].push([x, land(x, z) - .5, z, 1.2 + rnd() * .5, roadA(z) + s * -.4 + (rnd() - .5) * .3]); lights.push(x, land(x, z) + 3.4, z, 2.2) }
+  W.inTheWay = homes.flat().map(([x, , z, s]) => [x, z, 7.5 * s])
   W.homes = H1.flatMap(([a, b], i) => [...lined(scene, a, soft, homes[i], 700), ...lined(scene, b, glowMat, homes[i], 700)])
   // ---------- windmills ----------
   const CL = [['#e2562f', '#fff6e0'], ['#17a79f', '#fff6e0'], ['#7a4fa3', '#ffd65a'], ['#e2562f', '#ffd65a']], turn = (R, i) => { const o = new T.Mesh(sailsGeo(R, CL[i % 4]), soft); o.castShadow = true; return o }
