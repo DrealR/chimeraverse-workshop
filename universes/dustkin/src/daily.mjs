@@ -8,7 +8,7 @@ export const DARES = {
   dry: {icon: 'draft', name: 'No boost today', say: 'The tank is empty today! Stay behind them for the wind, and use my line.', rule: 'dry', place: 1, of: place, need: [6, 3, 1]},
   slide: {icon: 'slip', name: 'Glowing slides', say: 'Hold a turn until the wheels glow, then let go. Today we count those.', of: g => g.stats.drifts, need: {desert: [3, 6, 9], forest: [4, 8, 12], hills: [1, 3, 5], ice: [3, 6, 9]}, one: 'line'},
   line: {icon: 'hook', name: 'Crafty’s line', say: 'Today I throw my line at everything!', of: lines, need: {desert: [3, 6, 9], forest: [4, 7, 10], hills: [2, 4, 7], ice: [2, 4, 6]}},
-  rush: {icon: 'cup', name: 'The fastest ones came', say: 'The fastest drivers came today. All of them want to win.', level: 2, place: 1, of: place, need: [5, 3, 1]},
+  rush: {icon: 'flag', name: 'The fastest ones came', say: 'The fastest drivers came today. All of them want to win.', level: 2, place: 1, of: place, need: [5, 3, 1]},
   own: {}}
 // every place has one that only happens there
 const OWN = {
