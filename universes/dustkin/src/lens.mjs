@@ -38,6 +38,8 @@ c=film(c*look.w);c=c*c*(3.-2.*c)*(look.y-1.)*2.+c*(1.-(look.y-1.)*2.);c=c*gain+l
 float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(max(c,0.)+(g-.5)/255.,1.);}`)
   const scene = new T.Scene, cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(tri, mEnd); quad.frustumCulled = false; scene.add(quad); scene.matrixWorldAutoUpdate = false
   const go = (m, to) => { quad.material = m; ren.setRenderTarget(to); ren.render(scene, cam) }
+  // the glass is ground while the world is still being built, so the first picture does not wait for it
+  L.early = () => { for (const [m, to] of [[mAo, ao], [mDown, down[0]], [mUp, up[0]], [mRay, ray], [mEnd, null]]) { quad.material = m; ren.setRenderTarget(to); ren.compile(scene, cam) } ren.setRenderTarget(null) }
   L.target = main; let W = 4, H = 4; L.size = (w, h) => { W = Math.max(8, Math.floor(w)); H = Math.max(8, Math.floor(h)); main.setSize(W, H); let a = W >> 1, b = H >> 1; ao.setSize(a, b); for (let i = 0; i < N; i++) { down[i].setSize(Math.max(1, a), Math.max(1, b)); up[i]?.setSize(Math.max(1, a), Math.max(1, b)); if (i === 1) ray.setSize(Math.max(1, a), Math.max(1, b)); a >>= 1; b >>= 1 } }
   L.draw = (world, eye) => {
     const auto = ren.autoClear; ren.info.autoReset = false; ren.info.reset(); ren.setRenderTarget(main); ren.render(world, eye); const calls = ren.info.render.calls, tris_ = ren.info.render.triangles; ren.shadowMap.autoUpdate = false; ren.autoClear = false

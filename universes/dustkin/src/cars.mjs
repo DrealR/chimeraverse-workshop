@@ -16,7 +16,10 @@ const wheel = (r, w, hub, paddle) => { const q = w * .5, l = [
   else for (let i = 0; i < 18; i++) { const a = i / 18 * 6.2832; for (const k of [1, -1]) l.push([at(at(box(w * .46, r * .1, r * .14), 0, 0, 0, 0, k * .5), k * w * .25, Math.cos(a + k * .08) * r * 1.0, Math.sin(a + k * .08) * r * 1.0, a + k * .08), '#2f2a27'], [at(box(w * .1, r * .13, r * .13), k * q * .98, Math.cos(a) * r * .92, Math.sin(a) * r * .92, a), '#2f2a27']) }
   return [fuse(l, 38), fuse(m, 38)] }
 const farWheel = (r, w, hub) => fuse([[drum(r, w * 1.9, 9).scale(1, .5, 1).rotateZ(Math.PI / 2), '#2a2624'], [drum(r * .56, w * 1.02, 8).rotateZ(Math.PI / 2), hub]], 38)
-const wheels = (root, spec, hub) => { const kind = new Map; return spec.map(([x, z, r, w, paddle]) => { const k = r + '/' + w; if (!kind.has(k)) kind.set(k, [...wheel(r, w, hub, paddle), farWheel(r, w, hub)]); const hold = group(root, x, r, z), [ti, ri, lo] = kind.get(k), o = new T.Mesh(ti, rubber), q = new T.Mesh(ri, dark); o.castShadow = true; o.add(q); hold.add(o); return {hold, o, q, hi: ti, lo, r, x, z, front: z > 0} }) }
+// the same tire is made once, however many cars wear it. Only the color of the rim is its own
+const TIRES = new Map, MARK = '#ff00ff'
+const tired = (r, w, hub, paddle) => { const k = r + '/' + w + '/' + (paddle ? 1 : 0), c = new T.Color(hub); if (!TIRES.has(k)) TIRES.set(k, wheel(r, w, MARK, paddle)); const [ti, rim] = TIRES.get(k), g = new T.BufferGeometry, C = rim.attributes.color.array.slice(); for (let i = 0; i < C.length; i += 3) if (C[i] > .99 && C[i + 1] < .01 && C[i + 2] > .99) { C[i] = c.r; C[i + 1] = c.g; C[i + 2] = c.b } g.setAttribute('position', rim.attributes.position); g.setAttribute('normal', rim.attributes.normal); g.setAttribute('color', new T.BufferAttribute(C, 3)); return [ti, g] }
+const wheels = (root, spec, hub) => { const kind = new Map; return spec.map(([x, z, r, w, paddle]) => { const k = r + '/' + w; if (!kind.has(k)) kind.set(k, [...tired(r, w, hub, paddle), farWheel(r, w, hub)]); const hold = group(root, x, r, z), [ti, ri, lo] = kind.get(k), o = new T.Mesh(ti, rubber), q = new T.Mesh(ri, dark); o.castShadow = true; o.add(q); hold.add(o); return {hold, o, q, hi: ti, lo, r, x, z, front: z > 0} }) }
 
 // ---------- a fox (or a hare): one head shape, dressed differently ----------
 export {mesh, group, fur, gloss, ear, eyes, tail, scarf}

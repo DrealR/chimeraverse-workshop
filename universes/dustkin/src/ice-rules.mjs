@@ -9,8 +9,10 @@ const sliding = g => g.ice.slab && g.ice.slab.st !== 'done'
 export const busy = (g, c) => c.z < COURSE.slope[1] + 60 || c.z > COURSE.slab - 240 && c.z < FAR + 80 || pipeAt(c.z + 70) > 0 || !!g.ice.ball
 // where the pack likes to be: ahead of you when there is snow to throw
 export const crowd = z => z < COURSE.slope[1] ? 34 : inSnow(z + 60) ? 40 : z > FINISH - 340 ? -55 : z > LIP - 60 && z < FAR + 60 ? -20 : -8
-// the slab lifts you while you are on it
-export const lift = (g, c) => c.me && g.ice.slab?.st === 'on' ? THICK + ARM * Math.sin(g.ice.slab.a) : 0
+// the slab lifts you while you are on it, and lets you down gently when it breaks
+export const lift = (g, c) => { const T = c.me && g.ice.slab; return !T || T.st === 'leap' ? 0 : (THICK + ARM * Math.sin(T.a)) * (T.st === 'on' ? 1 : 1 - smooth(0, .5, T.t)) }
+// your tires stay on the slab until she stamps
+export const seated = (g, c) => { const T = c.me && g.ice.slab; return !!T && (T.st === 'on' ? !T.air : T.st === 'done' && T.t < .6) }
 
 // ---------- steering for everyone who is not a person ----------
 export const lane = (g, c, want) => {
@@ -81,11 +83,11 @@ export const tick = (g, dt, I) => {
     for (const o of g.cars) if (!o.me && o.i !== 1 && o.z > c.z - 24 && o.z < c.z + 50) { const e = across(o.x, o.z), w = 18 - Math.abs(e); if (w > 0) { const s = (e < 0 ? -1 : 1) * Math.min(w, 26 * dt); o.x += Math.cos(a) * s; o.z -= Math.sin(a) * s } } // nobody else fits on the slab
     const q = c.z + ARM * 2, bd = across(bear.x, bear.z), hold = (z, y) => { bear.z = z; bear.x = at(bd + clamp((d * .6 - bd) * 4, -14, 14) * dt, z); bear.y = land(bear.x, z) + y; bear.vy = 0; bear.vz = c.vz; bear.vx = c.vx; bear.sp = c.sp; bear.yaw = a; bear.ground = true; bear.airT = 0; bear.knock = 0 }
     if (T.st === 'leap') { const k = clamp(T.t / 1.15); hold(c.z + mix(T.from, ARM * 2, smooth(0, 1, k)), 60 * k * (1 - k)); if (k >= 1) { T.st = 'on'; T.t = 0; T.to = .1; T.va = .9; c.vy = 10; c.y += .4; c.ground = false; c.airT = .2; say(g, 'slab') } }
-    else { T.va += ((T.to - T.a) * 110 - T.va * 9) * dt; T.a += T.va * dt; T.bv -= 42 * dt; T.by = Math.max(0, T.by + T.bv * dt); if (!T.by) T.bv = Math.max(0, T.bv); hold(q, THICK - ARM * Math.sin(T.a) + T.by); const wait = T.n ? .75 : .95; T.rear = T.air ? Math.max(0, T.rear - dt * 7) : smooth(wait - .45, wait - .06, T.t)
+    else { T.va += ((T.to - T.a) * 110 - T.va * 9) * dt; T.a += T.va * dt; T.bv -= 42 * dt; T.by = Math.max(0, T.by + T.bv * dt); if (!T.by) T.bv = Math.max(0, T.bv); hold(q, THICK - ARM * Math.sin(T.a) + T.by); const wait = T.n ? 1.6 : 1.4; T.rear = T.air ? Math.max(0, T.rear - dt * 7) : smooth(wait - .45, wait - .06, T.t)
       if (!T.air && T.t > wait && c.ground) { T.n++; T.air = 1; T.slam = T.both = 0; T.va = 1.2; c.vy = 16; c.y += .5; c.ground = false; c.airT = .2; say(g, 'stamp', {n: T.n}) }
       else if (T.air) { T.left = until(c, land(c.x, c.z) + lift(g, c), 24); if (g.crew && I.boost && !T.wasB && T.left < .55 && c.vy < 3) T.both = 1
         if (c.ground) { T.air = 0; T.t = 0; if (T.slam) { T.hit += T.both ? 2 : 1; T.va = -5.5; T.bv = 13; g.slow = Math.max(g.slow, .3); say(g, 'tip', {n: T.hit, both: T.both}) } else say(g, 'laugh') } } T.wasB = I.boost
-      const over = !T.air && (T.hit >= 2 || T.n >= 3 || c.z > COURSE.slab + 560); if (over) { T.st = 'done'; T.t = 0; T.z = c.z + ARM; if (T.hit >= 2) { H.down = 1; g.stats.pulled = 1; bear.out = bear.outMax = 2.2; bear.y += 2; bear.vy = 25; bear.ground = false; bear.airT = .3; bear.sp = 26; c.push = 1.6; c.charge = 100; g.slow = 1.1; say(g, 'fling') } else { bear.vz = 70; say(g, 'crumble') } } } } else if (T) T.t += dt
+      const over = !T.air && (T.hit >= 2 || T.n >= 3 || c.z > COURSE.slab + 700); if (over) { T.st = 'done'; T.t = 0; T.z = c.z + ARM; if (T.hit >= 2) { H.down = 1; g.stats.pulled = 1; bear.out = bear.outMax = 2.2; bear.y += 2; bear.vy = 25; bear.ground = false; bear.airT = .3; bear.sp = 26; c.push = 1.6; c.charge = 100; g.slow = 1.1; say(g, 'fling') } else { bear.vz = 70; say(g, 'crumble') } } } } else if (T) T.t += dt
   for (const w of H.old) w.dive += dt
   // the chute: the walls pull you back down, and the outside of every bend is the fast way
   if (pipeAt(c.z) > .3 && c.ground && !c.out) { const p = pipeAt(c.z), a = roadA(c.z), b = bend(c.z + 6), s = -d * p * .3 * dt; c.x += Math.cos(a) * s; c.z -= Math.sin(a) * s; const high = Math.abs(b) > .05 && d * -Math.sign(b) > 5; if (high) { c.push = Math.max(c.push, .15); c.charge = Math.min(100, c.charge + 14 * dt); g.stats.bank += dt; if (!H.told && g.stats.bank > .4) { H.told = 1; say(g, 'bank') } } }

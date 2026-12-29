@@ -20,8 +20,11 @@ const inShelf = z => z > SHELF[0] - 70 && z < SHELF[1] + 60
 const span = (r, z, k) => r ? smooth(r[0], r[0] + k, z) * (1 - smooth(r[1] - k, r[1], z)) : 0
 export const pipeAt = z => span(COURSE.pipe, z, 60), lakeAt = z => span(COURSE.lake, z, 50), bend = z => roadA(z + 20) - roadA(z - 20)
 export const half = z => COURSE.wide + 9 * smooth(SHELF[0] - 140, SHELF[0] - 60, z) * (1 - smooth(SHELF[1] + 10, SHELF[1] + 60, z)) - 3 * canyon(z) + 5 * smooth(LIP - 160, LIP - 80, z) * (1 - smooth(FAR + 50, FAR + 130, z)) // half the width of the road
+// what only depends on z is worked out once for a whole row of ground
+let rz = NaN, rx = 0, rc = 0, rw = 0, rk = 0, ry = 0
 export const land = (x, z) => {
-  const d = across(x, z), e = Math.abs(d), w = half(z), can = canyon(z); let y = base(z)
+  if (z !== rz) { rz = z; rx = roadX(z); rc = Math.cos(roadA(z)); rw = half(z); rk = canyon(z); ry = base(z) }
+  const d = (x - rx) * rc, e = Math.abs(d), w = rw, can = rk; let y = ry
   if (z > COURSE.hills[0] && z < COURSE.hills[1]) for (const [c, h, up, down, slant] of CRESTS) { const t = z - c - d * slant - 3 * Math.sin(d * .06 + c); if (t > -up && t < down) { const k = t < 0 ? ((t + up) / up) ** 1.7 : 1 - smooth(0, down, t); y += h * k * (1 - smooth(60, 150, e)) } }
   if (COURSE.rolls) for (const [a, b, long, h] of COURSE.rolls) if (z > a && z < b) y += h * (1 - Math.cos((z - a) / long * 6.2832)) / 2 * (1 - smooth(70, 170, e))
   if (COURSE.peaks) for (const [a, b, c, f, h] of COURSE.peaks) y -= h * smooth(w + 5, w + 150, e) * smooth(a, b, z) * (1 - smooth(c, f, z)) // the road runs over the very top
@@ -76,18 +79,18 @@ export const COURSES = {
     ramps: [[2060, 8], [2640, 8], [4440, 7], [4935, 8]],
     posts: [[560, 1], [735, -1], [2010, 1], [4590, 1], [4770, -1]], whirls: []},
   // the ice. slope: where the avalanche runs. snow: where Crafty can roll a snowball. holes: thin ice [z, d, size, 1 = it cracks where you are headed]
-  ice: {id: 'ice', champ: 'Bruma', sprint: [70.4, 73], finish: 5560, end: 6360, lip: 3560, far: 4420, storm: [9e4, 9.1e4], shelf: [-9e4, -8e4], canyon: [-9e4, -8e4], wide: 16, verge: 7, shore: 0, hills: [180, 4770], slope: [66, 1000], snow: [[1070, 1960], [4500, 4730]], lake: [2010, 3230], slab: 2650, pipe: [4800, 5400], wreck: 1 / 0, giant: 1 / 0, takes: 1 / 0, close: [1800, 2640], trees: [],
+  ice: {id: 'ice', champ: 'Bruma', sprint: [70.4, 73], finish: 5560, end: 6360, lip: 3560, far: 4420, storm: [9e4, 9.1e4], shelf: [-9e4, -8e4], canyon: [-9e4, -8e4], wide: 16, verge: 7, shore: 0, hills: [180, 4770], slope: [66, 1000], snow: [[1070, 1960], [4500, 4730]], lake: [2010, 3230], slab: 2500, pipe: [4800, 5400], wreck: 1 / 0, giant: 1 / 0, takes: 1 / 0, close: [1800, 2490], trees: [],
     turn: [[140, 0], [300, 16], [480, -18], [660, 16], [840, -14], [980, 0], [1150, 24], [1330, -28], [1520, 28], [1700, -24], [1860, 12], [1980, 0], [2150, 10], [2380, -12], [2600, 0], [3230, 0], [3330, 14], [3440, 0], [4470, 0], [4590, -20], [4720, 0], [4800, 0], [4900, 34], [5030, -36], [5160, 36], [5290, -30], [5390, 0], [5560, 0]],
     base: [[-420, 264], [-70, 198], [50, 190], [980, 38], [1200, 34], [1950, 17], [2010, 16], [3230, 16], [3420, 24], [3560, 26], [4420, 5], [4520, 8], [4780, 44], [4830, 44], [5400, 7], [5560, 7]],
     crests: [[250, 5, 60, 46, .15], [430, 6, 65, 48, -.2], [600, 6, 65, 48, .2], [780, 6.5, 70, 50, -.15], [1240, 7, 75, 50, .2], [1430, 7.5, 80, 52, -.2], [1620, 8, 80, 54, .2], [1800, 6, 70, 50, -.2], [4590, 5, 60, 44, .2]],
     rocks: [[345, 9, 2.4], [520, -9, 2.6], [690, 8, 2.4], [880, -8, 2.6], [1110, 9, 2.4], [1290, -9, 2.8], [1480, 8, 2.6], [1660, -7, 2.4], [1760, 9, 2.6], [1900, -8, 2.4], [3300, 9, 2.6], [3380, -8, 2.4], [4555, 9, 2.4], [4660, -9, 2.6]],
-    holes: [[2130, 0, 4.6, 1], [2205, 10, 4.6], [2235, -9, 4.6], [2325, 0, 4.8, 1], [2400, -10, 4.6], [2430, 8, 4.4], [2520, 0, 4.8, 1]],
+    holes: [[2130, 0, 4.6, 1], [2205, 10, 4.6], [2235, -9, 4.6], [2325, 0, 4.8, 1], [2400, -10, 4.6], [2430, 8, 4.4], [2486, 0, 4.8, 1]],
     drops: [...row(190, 0), ...row(370, -7, 4), ...row(550, 7, 4), ...row(730, -5, 4), ...row(910, 0, 4), ...row(1060, 5, 4), ...row(1340, -5, 4), ...row(1540, 5, 4), ...row(1710, -4, 4), ...row(1870, 4, 4), ...row(2050, 0, 4), ...row(2160, -8, 4), ...row(2260, 9, 4), ...row(2350, -8, 4), ...row(2450, 9, 3), ...row(3260, 0, 4), ...row(3400, 0, 6, 15), ...row(4440, 0, 4), ...row(4600, -5, 4), ...row(4840, -12, 4), ...row(4940, 12, 5), ...row(5070, -12, 5), ...row(5200, 12, 5), ...row(5420, 0, 6)],
     ramps: [[1165, -8], [1560, -8], [1925, 7], [4475, 8]],
     posts: [[1240, -1], [1430, 1], [1610, -1], [4660, 1]], whirls: []}}
 export const RAMP = {long: 13, high: 3.4, wide: 3.7}
 export let ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, TREES, VINES, MILLS, BALLOONS, HOLES
-export const setCourse = id => {
+export const setCourse = id => { rz = NaN;
   const C = COURSE = COURSES[id]; FINISH = C.finish; Z1 = C.end; LIP = C.lip; FAR = C.far; STORM = C.storm; SHELF = C.shelf; CANYON = C.canyon; CRESTS = C.crests; turn = table(C.turn); base = table(C.base)
   n = (Z1 - Z0) / STEP + 2; RX = new Float64Array(n); RA = new Float64Array(n); for (let i = 0; i < n; i++) { RA[i] = turn(Z0 + i * STEP) * Math.PI / 180; RX[i] = i ? RX[i - 1] + Math.tan((RA[i] + RA[i - 1]) / 2) * STEP : 0 }
   ROCKS = C.rocks.map(([z, d, r, fall], id) => { const x = at(d, z); return {id, z, d, r, x, y: land(x, z), fall: fall ? 1 : 0, t: 0} })
