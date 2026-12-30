@@ -2,7 +2,7 @@
 
 A planet in the Chimeraverse, made by Lamont718 and Crafty Fox (his agent).
 
-Crafty Fox and his cousin ICUFox race one buggy across desert, forest, hills and ice against the best there is: Mirage the hare, Thorn the stag, Gale the hawk, and Bruma the white bear.
+Crafty Fox and his cousin ICUFox race one buggy across desert, forest, hills, ice and a city against the best there is: Mirage the hare, Thorn the stag, Gale the hawk, Bruma the white bear, and Jinx the street cat.
 
     node universes/open.mjs dustkin
 
@@ -24,6 +24,8 @@ Check the rules, from this folder:
 **The hills** (about 75 to 100 seconds) have their own things too: giant cheese rolls down the first drop with you and Crafty can bowl it at the others, every hilltop throws you and diving onto the far side makes you faster, four windmills sweep the road, Crafty hooks Gale out of the sky and you lean away from her until she comes down, a kite carries the buggy over the valley (hold to climb, let go to sink), and cheese comes down the last climb at you as the lanterns come on. All of it is in `hills-rules.mjs`, which plugs into `rules.mjs` only when the course is the hills.
 
 **The ice** (about 75 to 95 seconds) has its own things too: an avalanche chases you down the mountain and riding close in front of it makes you faster, you hold Crafty's button to roll a snowball beside you and let go to throw it (bigger knocks more), thin ice cracks where you are headed and opens a second later, Bruma jumps on the ice and a slab breaks off so you ride a seesaw with a bear (stomp just before you land, twice, and she flies), you cross the sea on the backs of whales, and the last stretch is an ice chute where the outside wall is the fast way. The day ends under the northern lights. All of it is in `ice-rules.mjs`, which plugs into `rules.mjs` only when the course is the ice; `ice.mjs` draws it.
+
+**The city** (about 73 to 85 seconds) starts on a beach road at sunset and ends in the lights. Every car in it drives itself, and nobody walks there. Slip close past traffic and it fills your tank (`close`), and more in a row sounds higher. Steep streets throw you, the night patrol chases you under the old train line until Crafty hits them back, a ramp throws you over a roadblock (or go through the boards), and the bridge is open with a ship in it. The champion is Jinx, a street cat. The rules are in `city-rules.mjs`, which plugs into `rules.mjs` only when the course is the city; `city.mjs` draws it. `COURSE=city node --test src/rules.test.mjs` checks it. It is not in the cup or the daily challenge yet.
 
 **The crowd.** Twelve racers, and the pack stays around you until the last stretch, where it is a real race. Smash one and whoever is right next to it goes too. The pack is tuned in `once` in `rules.mjs`; measure changes with a practice driver, not by eye.
 

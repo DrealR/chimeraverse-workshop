@@ -9,7 +9,8 @@ export const MOOD = {
   desert: {lift: [.0, .002, .012], gain: [1.05, 1.0, .95], sat: .98, con: 1.06, glow: .45, rays: .5, exp: .84},
   forest: {lift: [.0, .008, .01], gain: [1.02, 1.02, .95], sat: 1.0, con: 1.06, glow: .65, rays: .75, exp: .95},
   hills: {lift: [.004, .002, .01], gain: [1.03, 1.0, .97], sat: 1.0, con: 1.05, glow: .4, rays: .45, exp: .86},
-  ice: {lift: [.004, .008, .02], gain: [1.01, 1.0, 1.02], sat: 1.04, con: 1.06, glow: .5, rays: .45, exp: .84}
+  ice: {lift: [.004, .008, .02], gain: [1.01, 1.0, 1.02], sat: 1.04, con: 1.06, glow: .5, rays: .45, exp: .84},
+  city: {lift: [.008, .002, .016], gain: [1.03, 1.0, .98], sat: 1.05, con: 1.07, glow: .62, rays: .6, exp: .9}
 }
 export const makeLens = ren => {
   const L = {on: HDR, shade: true, calm: false, speed: 0, mood: MOOD.desert, samples: 4}; if (!HDR) { L.size = () => {}; L.draw = (s, c) => { ren.setRenderTarget(null); ren.render(s, c) }; L.into = () => null; return L }

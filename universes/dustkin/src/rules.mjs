@@ -2,6 +2,7 @@
 import {COURSE, VINES, TREES, treeOver, FALL, STORM, clamp, mix, smooth, land, roadX, roadA, across, at, half, bounds, overGap, stormAt, canyon, START, FINISH, LIP, FAR, SHELF, lakeAt, ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, RAMP} from './track.mjs'
 import * as HILL from './hills-rules.mjs'
 import * as ICE from './ice-rules.mjs'
+import * as CITY from './city-rules.mjs'
 export const G = 24, TOP = 54, FAST = 77
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), B = {lo: 0, hi: 0, wall: false}
 // who is racing: where they line up, how fast they like to go, which way they take in the canyon
@@ -22,7 +23,7 @@ export const HARD = [{chase: [], warn: .85, rest: 1, again: 0, sprint: 0}, {chas
 export const newRace = (level = 0, crew = false, rule = null) => {
   const hard = HARD[level]
   const cars = RACERS.map((r, i) => { const z = START + r.grid[0] - (rule === 'last' && !i ? 34 : 0), x = at(r.grid[1], z); return {...r, ...(i === 1 ? {name: COURSE.champ} : {}), i, me: !i, x, y: land(x, z), z, vx: 0, vy: 0, vz: 0, yaw: 0, sp: 0, wheel: 0, hold: 0, slide: 0, drift: 0, heat: 0, loose: 0, draft: 0, rolled: 0, airT: 0, ground: true, pitch: 0, roll: 0, squash: 0, sv: 0, charge: i ? 0 : 35, boost: 0, push: 0, out: 0, safe: 0, knock: 0, spin: 0, lane: r.grid[1] * .8, chase: hard.chase.indexOf(r.id) + 1, place: i + 1, time: 0, atk: null, hp: r.id === 'mirage' ? 9 : r.heavy ? 3 : 1, outMax: 1.15, wing: 0, trick: 0, flip: 0, stuck: 0} })
-  return {level, hard, rule, crew, lean: 0, wheel2: 0, pick: null, many: 0, stomp: null, t: 0, st: 'ready', count: 3.4, pace: 1, cars, me: cars[0], ev: [], line: null, cool: 0, can: null, helper: false, course: COURSE.id, rocks: ROCKS.map(r => ({...r, t: r.fall ? 0 : 9})), drops: DROPS.map(o => ({...o})), rings: RINGS.map(o => ({...o})), trees: TREES.map(o => ({...o})), logs: (COURSE.logs || []).map(([z, a]) => ({z, a, d: 0, up: 1})), herd: null, duel: null, hill: COURSE.id === 'hills' ? HILL.newHills() : null, ice: COURSE.id === 'ice' ? ICE.newIce() : null, hold: false, posts: POSTS, whirls: WHIRLS.map(w => ({...w})), whale: null, bombs: [], next: 5.5, last: '', slow: 0, over: null, maw: null, jumped: 0, ringRun: 0, stats: {slings: 0, swings: 0, knocks: 0, rings: 0, drops: 0, smashes: 0, dodges: 0, logs: 0, vines: 0, dives: 0, mills: 0, pulled: 0, surf: 0, snowed: 0, whales: 0, hops: 0, dips: 0, bank: 0, drifts: 0, kick: 0, drafts: 0, tricks: 0, piles: 0, stomps: 0, leaned: 0, air: 0, passed: 0, best: 6}}
+  return {level, hard, rule, crew, lean: 0, wheel2: 0, pick: null, many: 0, stomp: null, t: 0, st: 'ready', count: 3.4, pace: 1, cars, me: cars[0], ev: [], line: null, cool: 0, can: null, helper: false, course: COURSE.id, rocks: ROCKS.map(r => ({...r, t: r.fall ? 0 : 9})), drops: DROPS.map(o => ({...o})), rings: RINGS.map(o => ({...o})), trees: TREES.map(o => ({...o})), logs: (COURSE.logs || []).map(([z, a]) => ({z, a, d: 0, up: 1})), herd: null, duel: null, hill: COURSE.id === 'hills' ? HILL.newHills() : null, ice: COURSE.id === 'ice' ? ICE.newIce() : null, city: COURSE.city ? CITY.newCity() : null, hold: false, posts: POSTS, whirls: WHIRLS.map(w => ({...w})), whale: null, bombs: [], next: 5.5, last: '', slow: 0, over: null, maw: null, jumped: 0, ringRun: 0, stats: {slings: 0, swings: 0, knocks: 0, rings: 0, drops: 0, smashes: 0, dodges: 0, logs: 0, vines: 0, dives: 0, mills: 0, pulled: 0, surf: 0, snowed: 0, whales: 0, hops: 0, dips: 0, bank: 0, drifts: 0, kick: 0, drafts: 0, tricks: 0, piles: 0, stomps: 0, leaned: 0, close: 0, busted: 0, air: 0, passed: 0, best: 6}}
 }
 const say = (g, k, more) => g.ev.push({k, ...more})
 
@@ -41,6 +42,7 @@ export const pilot = (g, c) => {
   if (c.me && g.helper) { const o = g.rings.find(o => !o.got && o.high && o.z > c.z + 6); if (overGap(c.z) && o) lane = (o.x - roadX(o.z)) }
   if (g.hill) { const s = HILL.steer(g, c); if (s !== null) return s; lane = HILL.lane(g, c, lane) }
   if (g.ice) lane = ICE.lane(g, c, lane)
+  if (g.city) lane = CITY.lane(g, c, lane)
   const err = wrap(Math.atan2(at(lane, zt) - c.x, zt - c.z) - c.yaw); return clamp(-err * 2.7, -1, 1)
 }
 
@@ -112,7 +114,7 @@ export const smash = (g, o, side = 1) => {
 }
 const rough = (g, k) => { const c = g.me; if (c.out || c.safe) return; c.vx *= 1 - k; c.vz *= 1 - k; c.safe = 1.1; if (g.line) { g.line = null; g.cool = .6 } }
 const fight = (g, dt) => {
-  const c = g.me, d = across(c.x, c.z); if ((woods() || g.hill || g.ice) && c.z > LIP - 40) g.clash = 1; const busy = g.hill && HILL.busy(g, c) || g.ice && ICE.busy(g, c) || (g.duel && g.duel.st !== 'done') || woods() && (c.z > COURSE.duel - 230 && c.z < COURSE.duel + 30 || overGap(c.z) || c.z > COURSE.wreck - 60 && c.z < COURSE.wreck + 190) || g.cars.some(o => o.atk) || g.bombs.length || g.over, air = overGap(c.z)
+  const c = g.me, d = across(c.x, c.z); if ((woods() || g.hill || g.ice) && c.z > LIP - 40) g.clash = 1; const busy = g.hill && HILL.busy(g, c) || g.ice && ICE.busy(g, c) || g.city && CITY.busy(g, c) || (g.duel && g.duel.st !== 'done') || woods() && (c.z > COURSE.duel - 230 && c.z < COURSE.duel + 30 || overGap(c.z) || c.z > COURSE.wreck - 60 && c.z < COURSE.wreck + 190) || g.cars.some(o => o.atk) || g.bombs.length || g.over, air = overGap(c.z)
   if (g.st !== 'race' || c.done) { for (const o of g.cars) o.atk = null; g.bombs.length = 0; return }
   // somebody always has their eye on you
   if (!busy && !c.out && !g.line && g.clock > g.next && c.z < FINISH - 130 && !(c.z > LIP - 330 && c.z < LIP + 14) && !(c.z > COURSE.takes - 105 && c.z < COURSE.takes + 45) && !g.trees.some(t => t.z > c.z - 5 && t.z < c.z + 190) && !(c.z > SHELF[0] - 90 && c.z < SHELF[1]) || (air && !g.clash && !c.ground && c.z > LIP + 40)) {
@@ -150,6 +152,7 @@ export const chance = g => {
   const c = g.me; if (g.st !== 'race' || c.out || c.done || g.line) return null
   if (g.hill) { const a = HILL.chance(g); if (a !== undefined) return a }
   if (g.ice) { const a = ICE.chance(g); if (a !== undefined) return a }
+  if (g.city) { const a = CITY.chance(g); if (a) return a }
   if (g.over && woods()) return g.over.under && g.over.wait <= 0 && g.over.n < 4 ? {kind: 'pull'} : null
   if (g.duel && g.duel.st !== 'done') return null
   if (g.over) return g.over.wait > 0 || g.over.n >= 4 ? null : {kind: 'pull'}
@@ -173,7 +176,7 @@ const near = g => {
 export const aim = (g, dir) => { if (g.can?.kind !== 'sling') return null; const c = g.me, side = o => -wrap(Math.atan2(o.x - c.x, o.z - c.z) - c.yaw), L = near(g).list.sort((a, b) => side(a) - side(b)), i = L.indexOf(g.can.car); if (i < 0 || L.length < 2) return null; g.pick = L[clamp(i + dir, 0, L.length - 1)]; g.can = chance(g); return g.pick }
 export const crafty = g => {
   const a = chance(g), c = g.me; if (!a) return null
-  if (g.hill && HILL.act(g, a) || g.ice && ICE.act(g, a)) return a
+  if (g.hill && HILL.act(g, a) || g.ice && ICE.act(g, a) || g.city && CITY.act(g, a)) return a
   if (a.kind === 'pull' && woods()) { g.over.hold = Math.min(1, g.over.hold + .1); g.over.wait = .5; say(g, 'tug') }
   else if (a.kind === 'stomp') { const n = g.stomp.n; g.stomp = null; c.push = Math.max(c.push, KICK[n]) + .5; c.charge = Math.min(100, c.charge + 6 + n * 4); c.sv -= 7; g.stats.stomps++; say(g, 'stomp', {n, count: g.stats.stomps}) }
   else if (a.kind === 'vine') { const p = a.post; g.line = {kind: 'vine', post: p, t: 0, r: Math.hypot(c.x - p.x, c.y - p.y - 10.6, c.z - p.z)}; c.flip = 0; g.stats.vines++; say(g, 'vine', {n: g.stats.vines}) }
@@ -229,7 +232,7 @@ const once = (g, I, dt) => {
   // two players: Crafty leans. While the owl has ICUFox, Crafty is the one at the wheel. If only ICUFox does anything, the buggy keeps to the middle and he swings the owl over
   const swap = g.crew && g.over && woods(); g.lean = g.crew && !swap ? I.lean || 0 : 0; g.wheel2 = swap ? I.steer : 0; if (g.wheel2) g.over.alone = 1; if (g.stomp && c.ground && (g.stomp.t -= dt) <= 0) g.stomp = null
   g.hold = !!I.hold; c.brake = I.brake && !g.helper; drive(g, c, g.helper || c.done ? pilot(g, c) : swap ? I.lean || (g.over.alone ? clamp(wrap(c.yaw - roadA(c.z + 25)) * 2.2 - across(c.x, c.z) * .05, -.7, .7) : 0) : I.steer, I.boost && !c.out && !c.done && g.st === 'race', dt); pull(g, dt)
-  if (g.hill) HILL.tick(g, dt); if (g.ice) ICE.tick(g, dt, I)
+  if (g.hill) HILL.tick(g, dt); if (g.ice) ICE.tick(g, dt, I); if (g.city) CITY.tick(g, dt)
   for (const l of g.logs) { const k = (l.a + g.t * 4.2) % 40; l.d = 20 - k; l.up = smooth(0, 4, k) * smooth(40, 36, k) }
   if (COURSE.duel && !g.duel && c.z > COURSE.duel && !g.over && !c.out && g.st === 'race') { g.duel = {st: 'turn', t: 0}; say(g, 'face') }
   for (const o of g.cars) if (o.i === 1 && g.duel && g.duel.st !== 'done') face(g, o, dt); else if (!o.me) {
