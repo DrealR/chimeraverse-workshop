@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {PARTS, SLOTS, PLAIN, fitted, kitOf, all, next, BARS} from './parts.mjs'
 import {setCourse} from './track.mjs'
 setCourse(process.env.COURSE || 'desert'); const {newRace, step, pilot, crafty} = await import('./rules.mjs')
-const none = {races: 0, wins: 0, stars: 0, gold: false, beat: {}}, full = {races: 99, wins: 99, stars: 99, gold: true, beat: {desert: 1, forest: 1, hills: 1, ice: 1, city: 1}}
+const none = {races: 0, wins: 0, stars: 0, gold: false, beat: {}}, full = {races: 99, wins: 99, stars: 99, gold: true, tale: 1, beat: {desert: 1, forest: 1, hills: 1, ice: 1, city: 1}}
 test('you start with one of everything, and nothing on the buggy is locked', () => { assert.equal(all(none).length, 5); assert.equal(all(full).length, Object.values(PARTS).flat().length); const f = fitted({engine: 'heart', wheels: 'nope'}, none); assert.equal(f.engine.id, 'old'); assert.equal(f.wheels.id, 'mud'); assert.deepEqual(kitOf(f), PLAIN); assert.deepEqual(SLOTS.map(s => s[0]), Object.keys(PARTS)) })
 test('the first six races each bring something new', () => { let was = 5; for (let n = 1; n <= 6; n++) { const k = all({...none, races: n}).length; assert.ok(k > was, 'race ' + n); was = k } assert.equal(next(none).left, 1); assert.equal(next(full), null) })
 test('every part that drives differently gives something and takes something', () => { const good = {top: 1, pull: 1, boost: 1, burn: -1, turn: 1, heat: 1, hit: -1, fall: -1, draft: -1}; for (const p of Object.values(PARTS).flat()) if (p.kit) { const s = Object.entries(p.kit).map(([k, v]) => Math.sign(v - PLAIN[k]) * good[k]); assert.ok(s.includes(1) && s.includes(-1), p.name) } for (const [n, f] of BARS) assert.ok(Math.abs(f(PLAIN) - .5) < .001, n) })
