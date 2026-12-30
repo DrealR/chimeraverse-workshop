@@ -28,7 +28,7 @@ export const act = (g, a) => {
   if (a.kind !== 'bust') return false
   const q = a.cop, c = g.me; q.st = 'fly'; q.t = 0; q.vy = 17; q.vd = q.side * 15; g.slow = .7; g.cool = .5; g.city.wait = 1.1; c.charge = Math.min(100, c.charge + 18); g.stats.smashes++; g.stats.busted++; say(g, 'bust', {cop: q, side: -q.side, n: g.stats.busted}); return true
 }
-const slow = (g, k) => { const c = g.me; c.vx *= 1 - k; c.vz *= 1 - k; if (g.line) { g.line = null; g.cool = .6 } }
+const slow = (g, k) => { const c = g.me; k = Math.min(.6, k * c.kit.hit); c.vx *= 1 - k; c.vz *= 1 - k; if (g.line) { g.line = null; g.cool = .6 } }
 
 // ---------- everything, one small moment ----------
 export const tick = (g, dt) => {
@@ -50,7 +50,7 @@ export const tick = (g, dt) => {
       if (!o.me && lap < 1.7) { q.d = clamp(q.d - w * lap, -half(q.z) + .5, half(q.z) - .5); continue } // racers brush past, and the robot car gives way
       if (o.me && o.safe) { q.hit = .01; q.vd = -w * 9; q.w = -w * 5; q.vy = 5; continue }
       q.hit = .01; q.past = 1; q.vd = -w * (head ? 9 : 7); q.w = -w * (head ? 6 : 4.6); q.vy = head ? 8 : 6; q.v = head ? 10 : Math.max(q.v, o.sp * .8)
-      if (head) { o.out = o.outMax = 1.25; o.vy = 12; o.y += .4; o.ground = false; o.airT = .2; o.sp *= .55; if (o.me) { g.line = null; H.run = 0 } } else { o.vx *= .72; o.vz *= .72; o.safe = Math.max(o.safe, .9); if (o.me) { if (g.line) { g.line = null; g.cool = .6 } H.run = 0 } }
+      if (head) { o.out = o.outMax = 1.25; o.vy = 12; o.y += .4; o.ground = false; o.airT = .2; o.sp *= .55; if (o.me) { g.line = null; H.run = 0 } } else { { const k = 1 - Math.min(.6, .28 * o.kit.hit); o.vx *= k; o.vz *= k } o.safe = Math.max(o.safe, .9); if (o.me) { if (g.line) { g.line = null; g.cool = .6 } H.run = 0 } }
       if (o.me) say(g, 'traffic', {q, head}); else if (Math.abs(o.z - c.z) < 110) say(g, 'fender', {car: o, q, head}) } }
   if (H.cars.some(q => q.z < c.z - 130 || Math.abs(q.d) > 78 || q.z > c.z + 700)) H.cars = H.cars.filter(q => !(q.z < c.z - 130 || Math.abs(q.d) > 78 || q.z > c.z + 700))
   // ---------- the night patrol: robot cars that want everybody to go home ----------

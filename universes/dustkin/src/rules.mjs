@@ -3,6 +3,7 @@ import {COURSE, VINES, TREES, treeOver, FALL, STORM, clamp, mix, smooth, land, r
 import * as HILL from './hills-rules.mjs'
 import * as ICE from './ice-rules.mjs'
 import * as CITY from './city-rules.mjs'
+import {PLAIN} from './parts.mjs'
 export const G = 24, TOP = 54, FAST = 77
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), B = {lo: 0, hi: 0, wall: false}
 // who is racing: where they line up, how fast they like to go, which way they take in the canyon
@@ -20,9 +21,9 @@ export const HEAT = [.45, .9, 1.4], KICK = [0, .6, 1.05, 1.7], tier = t => t > H
 // the three cups. Cup 1 is a friendly race. In the next two a few of them race you all the way to the line: they save their boost, get in your way, and hit sooner
 export const HARD = [{chase: [], warn: .85, rest: 1, again: 0, sprint: 0}, {chase: ['pepper', 'juno'], warn: .75, rest: .8, again: .2, sprint: -1.6, tank: 2, hold: 1.1, wait: 3.2}, {chase: ['pepper', 'juno', 'rattle', 'boone'], warn: .66, rest: .65, again: .4, sprint: -.4, tank: 4.5, hold: 1.5, wait: 2.2}]
 // rule: what is different today. last: you start behind everybody. dry: no boost
-export const newRace = (level = 0, crew = false, rule = null) => {
+export const newRace = (level = 0, crew = false, rule = null, kit = null) => {
   const hard = HARD[level]
-  const cars = RACERS.map((r, i) => { const z = START + r.grid[0] - (rule === 'last' && !i ? 34 : 0), x = at(r.grid[1], z); return {...r, ...(i === 1 ? {name: COURSE.champ} : {}), i, me: !i, x, y: land(x, z), z, vx: 0, vy: 0, vz: 0, yaw: 0, sp: 0, wheel: 0, hold: 0, slide: 0, drift: 0, heat: 0, loose: 0, draft: 0, rolled: 0, airT: 0, ground: true, pitch: 0, roll: 0, squash: 0, sv: 0, charge: i ? 0 : 35, boost: 0, push: 0, out: 0, safe: 0, knock: 0, spin: 0, lane: r.grid[1] * .8, chase: hard.chase.indexOf(r.id) + 1, place: i + 1, time: 0, atk: null, hp: r.id === 'mirage' ? 9 : r.heavy ? 3 : 1, outMax: 1.15, wing: 0, trick: 0, flip: 0, stuck: 0} })
+  const cars = RACERS.map((r, i) => { const z = START + r.grid[0] - (rule === 'last' && !i ? 34 : 0), x = at(r.grid[1], z); return {...r, ...(i === 1 ? {name: COURSE.champ} : {}), i, me: !i, kit: i ? PLAIN : {...PLAIN, ...kit}, x, y: land(x, z), z, vx: 0, vy: 0, vz: 0, yaw: 0, sp: 0, wheel: 0, hold: 0, slide: 0, drift: 0, heat: 0, loose: 0, draft: 0, rolled: 0, airT: 0, ground: true, pitch: 0, roll: 0, squash: 0, sv: 0, charge: i ? 0 : 35, boost: 0, push: 0, out: 0, safe: 0, knock: 0, spin: 0, lane: r.grid[1] * .8, chase: hard.chase.indexOf(r.id) + 1, place: i + 1, time: 0, atk: null, hp: r.id === 'mirage' ? 9 : r.heavy ? 3 : 1, outMax: 1.15, wing: 0, trick: 0, flip: 0, stuck: 0} })
   return {level, hard, rule, crew, lean: 0, wheel2: 0, pick: null, many: 0, stomp: null, t: 0, st: 'ready', count: 3.4, pace: 1, cars, me: cars[0], ev: [], line: null, cool: 0, can: null, helper: false, course: COURSE.id, rocks: ROCKS.map(r => ({...r, t: r.fall ? 0 : 9})), drops: DROPS.map(o => ({...o})), rings: RINGS.map(o => ({...o})), trees: TREES.map(o => ({...o})), logs: (COURSE.logs || []).map(([z, a]) => ({z, a, d: 0, up: 1})), herd: null, duel: null, hill: COURSE.id === 'hills' ? HILL.newHills() : null, ice: COURSE.id === 'ice' ? ICE.newIce() : null, city: COURSE.city ? CITY.newCity() : null, hold: false, posts: POSTS, whirls: WHIRLS.map(w => ({...w})), whale: null, bombs: [], next: 5.5, last: '', slow: 0, over: null, maw: null, jumped: 0, ringRun: 0, stats: {slings: 0, swings: 0, knocks: 0, rings: 0, drops: 0, smashes: 0, dodges: 0, logs: 0, vines: 0, dives: 0, mills: 0, pulled: 0, surf: 0, snowed: 0, whales: 0, hops: 0, dips: 0, bank: 0, drifts: 0, kick: 0, drafts: 0, tricks: 0, piles: 0, stomps: 0, leaned: 0, close: 0, busted: 0, air: 0, passed: 0, best: 6}}
 }
 const say = (g, k, more) => g.ev.push({k, ...more})
@@ -60,16 +61,16 @@ const drive = (g, c, steer, boost, dt) => {
     if (!c.me) c.slide = c.hold > .3 ? Math.min(1, c.slide + dt * 4) : Math.max(0, c.slide - dt * 4)
     else { // your slide: hold a turn and it starts. Keep turning that way and it pays more and more. Let go and it kicks. A little hop does not end it
       const dir = Math.sign(c.wheel), same = dir === c.drift && Math.abs(c.wheel) > .12; const tug = g.hill?.tug && g.hill.tug.st !== 'done' || g.ice?.slab && g.ice.slab.st !== 'done'; if (tug) c.drift = 0; if (!tug && !c.drift && c.hold > .3) { c.drift = dir; c.heat = c.loose = 0; say(g, 'drift') }
-      if (c.drift) { c.loose = same || flying && c.airT < .9 ? 0 : c.loose + dt; if (!flying) { const n = tier(c.heat); if (same) { const with_ = g.crew && g.lean * c.drift > .3; c.heat += dt * (with_ ? 1.6 : 1); if (with_) g.stats.leaned += dt } c.charge = Math.min(100, c.charge + 15 * dt); if (tier(c.heat) > n) say(g, 'spark', {n: n + 1}) }
+      if (c.drift) { c.loose = same || flying && c.airT < .9 ? 0 : c.loose + dt; if (!flying) { const n = tier(c.heat); if (same) { const with_ = g.crew && g.lean * c.drift > .3; c.heat += dt * (with_ ? 1.6 : 1) * c.kit.heat; if (with_) g.stats.leaned += dt } c.charge = Math.min(100, c.charge + 15 * dt); if (tier(c.heat) > n) say(g, 'spark', {n: n + 1}) }
         if (c.loose > .12 || dir === -c.drift && Math.abs(c.wheel) > .12 || c.sp < 24) { const n = tier(c.heat); if (n) { c.push = Math.max(c.push, KICK[n]); g.stats.drifts++; g.stats.kick = Math.max(g.stats.kick, n); say(g, 'grip', {n}); if (g.crew) g.stomp = {t: .85, n} } c.drift = 0 } }
       c.slide = c.drift && !flying ? Math.min(1, c.slide + dt * 4) : Math.max(0, c.slide - dt * 4) }
-    c.yaw -= c.wheel * (flying ? .5 : .92 + (c.me ? -.2 : .42) * c.slide) * k * heavy * dt
+    c.yaw -= c.wheel * (flying ? .5 : .92 + (c.me ? -.2 : .42) * c.slide) * k * heavy * c.kit.turn * dt
     let fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), f = c.vx * fx + c.vz * fz, l = c.vx * fz - c.vz * fx; const l0 = Math.abs(l); l *= Math.exp(-(flying ? .9 : c.knock ? 2.2 : (7 - 4.1 * c.slide) * (g.ice ? 1 - .5 * lakeAt(c.z) : 1)) * dt)
     if (!flying) f = Math.sign(f || 1) * Math.sqrt(f * f + Math.max(0, l0 * l0 - l * l) * .85) // a turn costs a little, never pays
-    c.boost = boost && c.charge > 0 ? 1 : 0; if (c.boost) c.charge = Math.max(0, c.charge - 30 * dt)
-    let top = c.top + (c.boost ? 21 : 0) + (c.push > 0 ? 15 : 0) - (c.knock ? 22 : 0) - (c.tug ? 9 : 0) - (c.brake ? 34 : 0); if (line && g.line.kind === 'sling') top = Math.max(top, Math.min(88, g.line.car.sp + 24)); if (line && g.line.kind === 'swing') top += 13; if (line && g.line.kind === 'vine') top = 80; if (c.me && g.hill) top += Math.min(3, g.hill.flow) * 2.5; if (g.hill && c.z > 100 && c.z < 470) top = Math.max(top, 71); if (g.ice && c.z > COURSE.slope[0] && c.z < COURSE.slope[1]) top = Math.max(top, c.push > 0 || c.boost ? 78 : 66)
+    c.boost = boost && c.charge > 0 ? 1 : 0; if (c.boost) c.charge = Math.max(0, c.charge - 30 * c.kit.burn * dt)
+    let top = c.top + c.kit.top + (c.boost ? 21 + c.kit.boost : 0) + (c.push > 0 ? 15 : 0) - (c.knock ? 22 : 0) - (c.tug ? 9 : 0) - (c.brake ? 34 : 0); if (line && g.line.kind === 'sling') top = Math.max(top, Math.min(88, g.line.car.sp + 24)); if (line && g.line.kind === 'swing') top += 13; if (line && g.line.kind === 'vine') top = 80; if (c.me && g.hill) top += Math.min(3, g.hill.flow) * 2.5; if (g.hill && c.z > 100 && c.z < 470) top = Math.max(top, 71); if (g.ice && c.z > COURSE.slope[0] && c.z < COURSE.slope[1]) top = Math.max(top, c.push > 0 || c.boost ? 78 : 66)
     if (c.z > LIP - 125 && c.z < LIP) top = Math.max(top, 69); if (c.z >= LIP && overGap(c.z)) top = c.me && woods() ? c.push > 0 || line ? 78 : 54 : c.me && g.ice ? (c.push > 0 ? 82 : 62) - (c.tug ? 14 : 0) : Math.max(top, 64); if (c.done) top = c.z > FINISH + 120 ? 0 : 26
-    f += (top - f) * (1 - Math.exp(-(top > f ? (c.boost || c.push || line || top > 80 ? 1.5 : .62) : c.brake || c.done ? 1.1 : .5) * dt)); if (g.st === 'ready') f = 0
+    f += (top - f) * (1 - Math.exp(-(top > f ? (c.boost || c.push || line || top > 80 ? 1.5 : .62) * c.kit.pull : c.brake || c.done ? 1.1 : .5) * dt)); if (g.st === 'ready') f = 0
     const off = Math.abs(across(c.x, c.z)) - half(c.z); if (off > 0 && !flying) f *= Math.exp(-clamp(off / 16) * .5 * dt) // deep sand
     c.vx = fx * f + fz * l; c.vz = fz * f - fx * l
   }
@@ -82,7 +83,7 @@ const drive = (g, c, steer, boost, dt) => {
   // up and down
   const h = L(c.x, c.z), e = 1, hx = (L(c.x + e, c.z) - L(c.x - e, c.z)) / (2 * e), hz = (L(c.x, c.z + e) - L(c.x, c.z - e)) / (2 * e), slope = clamp(c.vx * hx + c.vz * hz, -34, 24)
   const gap = overGap(c.z) && c.y > -60, glide = gap && !c.ground, vine = c.me && woods(), kite = c.me && g.hill && glide; c.wing = clamp(c.wing + (glide && !vine && (!c.me || g.winged) ? 3 : -2.4) * dt)
-  const sea = g.ice && glide; if (sea && c.me) ICE.fly(g, c, dt); else if (kite) HILL.fly(g, c, dt); else c.vy -= G * (glide ? vine || sea ? .7 : mix(.5, .3, c.wing) : c.vy < 0 && c.flip > 0 ? .85 : 1) * dt
+  const sea = g.ice && glide; if (sea && c.me) ICE.fly(g, c, dt); else if (kite) HILL.fly(g, c, dt); else c.vy -= G * (glide ? vine || sea ? .7 : mix(.5, .3, c.wing) : c.vy < 0 && c.flip > 0 ? .85 : 1) * (glide || c.airT < .2 || overGap(c.z) ? 1 : c.kit.fall) * dt
   if (glide && vine) { // no wing here. If no bough catches you, the treetops do: springy, slow, and never a fall
     const need = mix(13, 1, clamp((c.z - LIP) / (FAR - LIP))); if (!g.line && c.y < need && c.vy < 0) { c.y = need; c.vy = 15; c.tug = .7; c.airT = Math.max(c.airT, .3); say(g, 'boughs') } }
   else if (sea) { if (!c.me) ICE.skim(g, c) }
@@ -112,7 +113,7 @@ export const smash = (g, o, side = 1) => {
     let n = 1; for (const e of g.cars) if (e !== o && !e.me && e.i !== 1 && !e.heavy && !e.out && !e.done && Math.abs(e.z - o.z) < 11 && Math.abs(e.x - o.x) < 7 && n < 4) { n++; e.atk = null; e.out = e.outMax = 1.7 + n * .1; e.vy = 12 + n * 2; e.y += .3; e.ground = false; e.airT = .3; g.stats.smashes++; say(g, 'thump', {car: e, pile: 1}) } if (n > 1) { g.stats.piles++; g.slow = 1; say(g, 'pile', {n}) } }
   say(g, 'smash', {car: o, side, big: o.out > 0})
 }
-const rough = (g, k) => { const c = g.me; if (c.out || c.safe) return; c.vx *= 1 - k; c.vz *= 1 - k; c.safe = 1.1; if (g.line) { g.line = null; g.cool = .6 } }
+const rough = (g, k) => { const c = g.me; if (c.out || c.safe) return; k = Math.min(.6, k * c.kit.hit); c.vx *= 1 - k; c.vz *= 1 - k; c.safe = 1.1; if (g.line) { g.line = null; g.cool = .6 } }
 const fight = (g, dt) => {
   const c = g.me, d = across(c.x, c.z); if ((woods() || g.hill || g.ice) && c.z > LIP - 40) g.clash = 1; const busy = g.hill && HILL.busy(g, c) || g.ice && ICE.busy(g, c) || g.city && CITY.busy(g, c) || (g.duel && g.duel.st !== 'done') || woods() && (c.z > COURSE.duel - 230 && c.z < COURSE.duel + 30 || overGap(c.z) || c.z > COURSE.wreck - 60 && c.z < COURSE.wreck + 190) || g.cars.some(o => o.atk) || g.bombs.length || g.over, air = overGap(c.z)
   if (g.st !== 'race' || c.done) { for (const o of g.cars) o.atk = null; g.bombs.length = 0; return }
@@ -216,7 +217,7 @@ const face = (g, o, dt) => {
 const draft = (g, dt) => {
   const c = g.me, d = across(c.x, c.z); g.wake = null; if (g.st !== 'race' || c.done || c.out || !c.ground || c.sp < 38 || g.over || g.line) { c.draft = Math.max(0, c.draft - dt * 2); return }
   for (const o of g.cars) if (!o.me && !o.out && !(o.i === 1 && (g.hill?.alt > 3 || g.duel && g.duel.st !== 'done')) && o.z > c.z + 5 && o.z < c.z + 34 && Math.abs(across(o.x, o.z) - d) < 2.6 && (!g.wake || o.z < g.wake.z)) g.wake = o
-  if (g.wake) { c.draft += dt; c.push = Math.max(c.push, .08); if (c.draft > .9) { c.draft = -1.6; c.push = 1.2; c.charge = Math.min(100, c.charge + 12); g.stats.drafts++; say(g, 'draft', {car: g.wake}) } } else c.draft = c.draft < 0 ? Math.min(0, c.draft + dt) : Math.max(0, c.draft - dt * 2) }
+  if (g.wake) { c.draft += dt; c.push = Math.max(c.push, .08); if (c.draft > .9 * c.kit.draft) { c.draft = -1.6; c.push = 1.2; c.charge = Math.min(100, c.charge + 12); g.stats.drafts++; say(g, 'draft', {car: g.wake}) } } else c.draft = c.draft < 0 ? Math.min(0, c.draft + dt) : Math.max(0, c.draft - dt * 2) }
 
 // ---------- they get in your way: one move, then they have to hold their line for a while. Their wind pulls you along, and Crafty's line goes right around them ----------
 const guard = (g, o, ahead, dt) => {

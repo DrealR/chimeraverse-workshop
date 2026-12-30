@@ -37,6 +37,10 @@ Check the rules, from this folder:
 
 **Your ghost.** Your best run in each place is saved on your own device and races with you next time, see-through, never in the way. The number under your place says how far ahead or behind it you are.
 
+**The garage.** Five things to change: engine, wheels, frame, paint and horn. Parts come from finishing races and from beating each champion, and nothing is ever sold. Every part that drives differently gives something and takes something. The list is in `parts.mjs`; the numbers go into `c.kit` in `rules.mjs`, and `bolt` in `cars.mjs` puts the part on the buggy where you can see it. In today's challenge everybody drives the plain buggy, whatever is bolted on. `COURSE=desert node --test src/parts.test.mjs` checks that no part is far better than the plain one.
+
+**The music.** One tune for each place, written for this game and played live by `music.mjs`, so it follows the race: it builds when you boost, the drums drop away while you fly, it goes under water when you tumble or stop, and the last stretch is faster. The Sound button goes round: sound, no music, muted. `score` in `sound.mjs` decides what the band does. `node --test src/music.test.mjs` checks that every tune fits its chords.
+
 **The cup.** All four places in a row, points for every race (16 for first, down to 1), and the four champions racing as one team. Leave any time; it waits for you. Win it and your buggy is painted gold, and a faster cup opens. There are three. In cup 2 and cup 3 a few of them came to win (`HARD` in `rules.mjs`): they block your lane one move at a time, hit sooner, and burn the boost they saved on the last stretch. The champion has one more burst after you pass. Cup 1 stays friendly. Once a harder cup is open, Change cup on the front page goes between them.
 
 **Today’s challenge.** One a day, the same for everybody (`daily.mjs`). It counts one thing, or your place, for up to three stars. Stars are never lost, and each one goes on a pole on your buggy. Your ghost there is your own earlier try that day. 28 days go by before one comes back.
