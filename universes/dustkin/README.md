@@ -17,7 +17,7 @@ Check the rules, from this folder:
 
 **The desert** (about 75 to 95 seconds): dunes and a sand whale, giant ribs, a canyon with a high road and a low road, a sandstorm, the great jump, and a sprint to the oasis.
 
-**Four places.** `setCourse('desert' | 'forest' | 'hills' | 'ice')` in `track.mjs` swaps the whole course: road, hills, rocks, champion. `world.mjs` draws the desert, `forest.mjs` the forest, `hills.mjs` the hills, `ice.mjs` the ice; each is built once, the first time you go there. The words for each place are in `TALK` in `play.mjs`.
+**Five places.** `setCourse('desert' | 'forest' | 'hills' | 'ice' | 'city')` in `track.mjs` swaps the whole course: road, hills, rocks, champion. `world.mjs` draws the desert, `forest.mjs` the forest, `hills.mjs` the hills, `ice.mjs` the ice; each is built once, the first time you go there. The words for each place are in `TALK` in `play.mjs`.
 
 **The forest** (about 80 to 105 seconds) has its own things to do, not the desert's in new clothes: deer leap over the buggy, trees fall and you pick the side to go under, the river pushes you right and you ride floating logs, an owl takes ICUFox and you steer to stay in the light under him, Thorn turns around and charges you head-on (get out of the red lane), and Crafty swings the buggy from tree to tree over the valley. The numbers are in `COURSES.forest` in `track.mjs`; the rules are `face`, `woods()`, `VINES` and `logs` in `rules.mjs`.
 
@@ -66,6 +66,6 @@ Check the rules, from this folder:
 
 **Files:** `track.mjs` the course (nothing drawn), `rules.mjs` the race (nothing drawn), `world.mjs` the desert, `cars.mjs` the machines and foxes, `fx.mjs` dust and the line, `sound.mjs` every sound, `play.mjs` camera, hands and words, `kit.mjs` shape tools. three.js is in `vendor/` under its MIT license.
 
-**Never:** steer by where the pointer sits; music; robotic voices.
+**Never:** steer by where the pointer sits; robotic voices.
 **Good to know:** progress stays in the browser. No accounts, no chat, nothing loaded from other sites.
 **Not tested:** a real phone, a real controller, the sound by ear, a real person.
