@@ -20,6 +20,11 @@ const inShelf = z => z > SHELF[0] - 70 && z < SHELF[1] + 60
 const span = (r, z, k) => r ? smooth(r[0], r[0] + k, z) * (1 - smooth(r[1] - k, r[1], z)) : 0
 export const pipeAt = z => span(COURSE.pipe, z, 60), lakeAt = z => span(COURSE.lake, z, 50), bend = z => roadA(z + 20) - roadA(z - 20)
 export const half = z => COURSE.wide + 9 * smooth(SHELF[0] - 140, SHELF[0] - 60, z) * (1 - smooth(SHELF[1] + 10, SHELF[1] + 60, z)) - 3 * canyon(z) + 5 * smooth(LIP - 160, LIP - 80, z) * (1 - smooth(FAR + 50, FAR + 130, z)) // half the width of the road
+// the city: water beside the bridge, a beach on the left at the start, and streets that cross every BLOCK
+export const BLOCK = 150, CROSS = 11, bayAt = z => COURSE.city ? smooth(LIP - 335, LIP - 285, z) * (1 - smooth(FAR + 150, FAR + 200, z)) : 0, beachAt = z => COURSE.city ? 1 - smooth(COURSE.beach - 60, COURSE.beach + 10, z) : 0
+export const crossing = z => { const k = Math.round(z / BLOCK) * BLOCK; return Math.abs(z - k) < CROSS && k > 60 && bayAt(k) < .01 && k < FINISH - 60 ? k : null }
+// the old train line: it comes in from the right, runs over the road, and leaves to the left
+export const railD = z => -190 * (1 - smooth(COURSE.rail[0], COURSE.rail[0] + 190, z)) + 210 * smooth(COURSE.rail[1] - 170, COURSE.rail[1] + 60, z)
 // what only depends on z is worked out once for a whole row of ground
 let rz = NaN, rx = 0, rc = 0, rw = 0, rk = 0, ry = 0
 export const land = (x, z) => {
@@ -29,6 +34,13 @@ export const land = (x, z) => {
   if (COURSE.rolls) for (const [a, b, long, h] of COURSE.rolls) if (z > a && z < b) y += h * (1 - Math.cos((z - a) / long * 6.2832)) / 2 * (1 - smooth(70, 170, e))
   if (COURSE.peaks) for (const [a, b, c, f, h] of COURSE.peaks) y -= h * smooth(w + 5, w + 150, e) * smooth(a, b, z) * (1 - smooth(c, f, z)) // the road runs over the very top
   if (z > LIP - 115 && z <= LIP + 1) y += 16 * clamp((z - LIP + 115) / 115) ** 1.9 * (1 - smooth(w + 2, w + 26, e)) // the ramp
+  if (COURSE.city) { // flat streets, no wild hills
+    const wet = bayAt(z), sand = d > 0 ? beachAt(z) : 0
+    if (sand) y = mix(y, -9, sand * smooth(w + 16, w + 125, e))
+    if (wet && e > w + 1.4) y = mix(y, -14, wet * smooth(w + 1.4, w + 2.6, e))
+    if (z > LIP + 1.5 && z < FAR) y = Math.min(y, mix(y, -14, smooth(LIP + 1.5, LIP + 4, z) * (1 - smooth(FAR - 3, FAR, z))))
+    return y
+  }
   if (e > w) {
     const f = ns(x * .011 + 3, z * .011), q = 1 - Math.abs(2 * f - 1), wild = smooth(w, w + 95, e), calm = 1 - .75 * smooth(120, -60, z) - .55 * smooth(FINISH - 250, FINISH - 50, z) - .43 * COURSE.shore * smooth(FINISH + 130, FINISH + 230, z), shore = 1 - COURSE.shore * smooth(FINISH + 130, FINISH + 230, z)
     y += wild * calm * (q * q * 34 + ns(x * .031, z * .031) * 9) * (1 - .5 * stormAt(z)) * (1 - can) + smooth(w, w + 40, e) * 3.5 * shore
@@ -43,7 +55,7 @@ export const land = (x, z) => {
 }
 export const overGap = z => z > LIP - 1 && z < FAR + 4
 // how far left and right you can go. On the low road the high one is a wall.
-export const bounds = (z, y, out) => { const w = half(z), c = canyon(z) > .3; const p = pipeAt(z) > .3; out.hi = c ? w - 1.2 : p ? w + 1.2 : w + COURSE.verge; out.lo = -out.hi; out.wall = c || p; if (z > SHELF[0] - 30 && z < SHELF[1] && y < land(at(8, z), z) - 4) out.hi = .4; return out }
+export const bounds = (z, y, out) => { const w = half(z), c = canyon(z) > .3; const p = pipeAt(z) > .3 || bayAt(z) > .2; out.hi = c || bayAt(z) > .2 ? w - 1.2 : p ? w + 1.2 : w + COURSE.verge; out.lo = -out.hi; out.wall = c || p; if (z > SHELF[0] - 30 && z < SHELF[1] && y < land(at(8, z), z) - 4) out.hi = .4; if (COURSE.city && bayAt(z) <= .2) { out.hi = w - .2; out.lo = -out.hi; out.wall = true } return out }
 
 // ---------- the places ----------
 // rocks: [z, d, size]. The ones with a 4th number come down the wall as you get near. drops of water fill your charge.
@@ -87,7 +99,16 @@ export const COURSES = {
     holes: [[2130, 0, 4.6, 1], [2205, 10, 4.6], [2235, -9, 4.6], [2325, 0, 4.8, 1], [2400, -10, 4.6], [2430, 8, 4.4], [2486, 0, 4.8, 1]],
     drops: [...row(190, 0), ...row(370, -7, 4), ...row(550, 7, 4), ...row(730, -5, 4), ...row(910, 0, 4), ...row(1060, 5, 4), ...row(1340, -5, 4), ...row(1540, 5, 4), ...row(1710, -4, 4), ...row(1870, 4, 4), ...row(2050, 0, 4), ...row(2160, -8, 4), ...row(2260, 9, 4), ...row(2350, -8, 4), ...row(2450, 9, 3), ...row(3260, 0, 4), ...row(3400, 0, 6, 15), ...row(4440, 0, 4), ...row(4600, -5, 4), ...row(4840, -12, 4), ...row(4940, 12, 5), ...row(5070, -12, 5), ...row(5200, 12, 5), ...row(5420, 0, 6)],
     ramps: [[1165, -8], [1560, -8], [1925, 7], [4475, 8]],
-    posts: [[1240, -1], [1430, 1], [1610, -1], [4660, 1]], whirls: []}}
+    posts: [[1240, -1], [1430, 1], [1610, -1], [4660, 1]], whirls: []},
+  // the city. traffic: where cars drive. chase: where the night patrol is after you. block: the roadblock, with a ramp in the middle
+  city: {id: 'city', city: 1, champ: 'Jinx', sprint: [70.8, 74], finish: 5340, end: 6140, lip: 3560, far: 3870, storm: [9e4, 9.1e4], shelf: [-9e4, -8e4], canyon: [-9e4, -8e4], wide: 16, verge: 1.2, shore: 0, hills: [1400, 2360], beach: 1260, rail: [2290, 3010], chase: [2340, 3075], block: 3104, traffic: [[230, 2900], [4120, 4860]], wreck: 1 / 0, giant: 1 / 0, takes: 1 / 0, close: [1500, 2360], trees: [],
+    turn: [[170, 0], [420, -14], [700, 15], [980, -12], [1230, 0], [1400, 22], [1620, -22], [1830, 16], [2060, -20], [2280, 0], [2480, 22], [2700, -24], [2900, 12], [3040, 0], [3230, 0], [3330, 10], [3440, 0], [3960, 0], [4110, -22], [4320, 26], [4520, -14], [4700, 18], [4880, -16], [5060, 0], [5340, 0]],
+    base: [[0, 4], [1240, 4], [1460, 13], [2260, 13], [2420, 6], [3200, 6], [3400, 11], [3560, 13], [3870, 3], [4080, 5], [5340, 6]],
+    crests: [[1500, 6.5, 80, 46, 0], [1690, 7.5, 80, 48, 0], [1880, 7.5, 80, 48, 0], [2070, 8, 80, 50, 0]],
+    rocks: [[560, 9, 2.2], [860, -9, 2.2], [1130, 0, 2.2], [1320, 8, 2.2], [2180, -8, 2.2], [3270, 8, 2.2], [4180, -9, 2.2], [4430, 8, 2.2], [4900, -8, 2.2]],
+    drops: [...row(190, 0), ...row(340, -8), ...row(500, 0, 4), ...row(660, -8, 4), ...row(800, 0, 5), ...row(1010, 8, 4), ...row(1200, -8, 4), ...row(1390, 0, 4), ...row(1590, 0, 4), ...row(1780, -8, 4), ...row(1970, 0, 4), ...row(2240, 0, 5), ...row(2480, 8, 4), ...row(2650, -8, 4), ...row(2820, 0, 5), ...row(3200, 0, 4), ...row(3370, 0, 6, 15), ...row(3990, 0, 5), ...row(4240, 0, 4), ...row(4380, -8, 4), ...row(4560, 0, 5), ...row(4740, 8, 4), ...row(4960, 0, 5)],
+    ramps: [[930, 8], [3074, 0], [4640, -8]],
+    posts: [[800, -1], [1470, -1], [1930, -1], [2560, -1], [4390, -1], [4760, -1]], whirls: []}}
 export const RAMP = {long: 13, high: 3.4, wide: 3.7}
 export let ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, TREES, VINES, MILLS, BALLOONS, HOLES
 export const setCourse = id => { rz = NaN;
@@ -104,6 +125,7 @@ export const setCourse = id => { rz = NaN;
   // the kite's road through the sky: hoops that rise and sink, and balloons where a lazy line would go
   if (C.rolls) { const hoop = i => C.sky + 40 + 17 * Math.sin(i * .85), side = i => 7 * Math.sin(i * .9); RINGS = Array.from({length: 9}, (_, i) => { const z = LIP + 110 + i * 82; return {x: at(side(i), z), z, y: hoop(i), high: 1, got: 0} }); BALLOONS = [1.5, 3.5, 5.5, 7.5].map((i, k) => { const z = LIP + 110 + i * 82; return {x: at(side(i) + (k % 2 ? 3 : -3), z), z, y: hoop(i) + (k % 2 ? -21 : 21), r: 8} }) } else BALLOONS = []
   if (C.slab) RINGS = []
+  if (C.city) for (const r of RINGS) r.y = 33 - Math.max(0, r.z - LIP - 160) * .07
   HOLES = (C.holes || []).map(([z, d, r, aim]) => ({z, d, r, aim: aim ? 1 : 0, x: at(d, z), y: land(at(d, z), z)}))
   MILLS = (C.mills || []).map(([z, turn, phase]) => ({z, turn, phase, x: at(0, z), y: land(at(0, z), z)}))
   POSTS = C.posts.map(([z, side]) => { const d = side * (half(z) + (canyon(z) > .3 ? .6 : 3)), x = at(d, z); return {z, side, x, y: land(x, z), top: 11} })

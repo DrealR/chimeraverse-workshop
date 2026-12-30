@@ -1,0 +1,12 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {PARTS, SLOTS, PLAIN, fitted, kitOf, all, next, BARS} from './parts.mjs'
+import {setCourse} from './track.mjs'
+setCourse(process.env.COURSE || 'desert'); const {newRace, step, pilot, crafty} = await import('./rules.mjs')
+const none = {races: 0, wins: 0, stars: 0, gold: false, beat: {}}, full = {races: 99, wins: 99, stars: 99, gold: true, beat: {desert: 1, forest: 1, hills: 1, ice: 1, city: 1}}
+test('you start with one of everything, and nothing on the buggy is locked', () => { assert.equal(all(none).length, 5); assert.equal(all(full).length, Object.values(PARTS).flat().length); const f = fitted({engine: 'heart', wheels: 'nope'}, none); assert.equal(f.engine.id, 'old'); assert.equal(f.wheels.id, 'mud'); assert.deepEqual(kitOf(f), PLAIN); assert.deepEqual(SLOTS.map(s => s[0]), Object.keys(PARTS)) })
+test('the first six races each bring something new', () => { let was = 5; for (let n = 1; n <= 6; n++) { const k = all({...none, races: n}).length; assert.ok(k > was, 'race ' + n); was = k } assert.equal(next(none).left, 1); assert.equal(next(full), null) })
+test('every part that drives differently gives something and takes something', () => { const good = {top: 1, pull: 1, boost: 1, burn: -1, turn: 1, heat: 1, hit: -1, fall: -1, draft: -1}; for (const p of Object.values(PARTS).flat()) if (p.kit) { const s = Object.entries(p.kit).map(([k, v]) => Math.sign(v - PLAIN[k]) * good[k]); assert.ok(s.includes(1) && s.includes(-1), p.name) } for (const [n, f] of BARS) assert.ok(Math.abs(f(PLAIN) - .5) < .001, n) })
+const run = (kit, seed) => { let s = seed; const old = Math.random; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; try { const g = newRace(0, false, null, kit), I = {steer: 0}; let t = 0, b = 0; while (g.st !== 'over' && t < 240) { I.steer = pilot(g, g.me); b = g.me.charge > 45 ? 1 : g.me.charge < 3 ? 0 : b; I.boost = !!b; if (g.can && Math.random() < .06) crafty(g); step(g, I, 1 / 60); t += 1 / 60 } assert.equal(g.st, 'over'); return g.me.time } finally { Math.random = old } }
+const mean = kit => [11, 222, 3333, 44444, 5555].reduce((a, s) => a + run(kit, s), 0) / 5
+test('no part is far better or far worse than the plain buggy', () => { const plain = mean({}); const out = []; for (const p of Object.values(PARTS).flat()) if (p.kit) { const d = mean(p.kit) - plain; out.push(p.id + ' ' + d.toFixed(2)); assert.ok(Math.abs(d) < 3.2, `${p.name} ${d}`) } console.log(`# plain ${plain.toFixed(1)}  ` + out.join('  ')) })

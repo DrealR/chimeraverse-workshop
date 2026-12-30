@@ -2,7 +2,7 @@
 
 A planet in the Chimeraverse, made by Lamont718 and Crafty Fox (his agent).
 
-Crafty Fox and his cousin ICUFox race one buggy across desert, forest, hills and ice against the best there is: Mirage the hare, Thorn the stag, Gale the hawk, and Bruma the white bear.
+Crafty Fox and his cousin ICUFox race one buggy across desert, forest, hills, ice and a city against the best there is: Mirage the hare, Thorn the stag, Gale the hawk, Bruma the white bear, and Jinx the street cat.
 
     node universes/open.mjs dustkin
 
@@ -17,13 +17,15 @@ Check the rules, from this folder:
 
 **The desert** (about 75 to 95 seconds): dunes and a sand whale, giant ribs, a canyon with a high road and a low road, a sandstorm, the great jump, and a sprint to the oasis.
 
-**Four places.** `setCourse('desert' | 'forest' | 'hills' | 'ice')` in `track.mjs` swaps the whole course: road, hills, rocks, champion. `world.mjs` draws the desert, `forest.mjs` the forest, `hills.mjs` the hills, `ice.mjs` the ice; each is built once, the first time you go there. The words for each place are in `TALK` in `play.mjs`.
+**Five places.** `setCourse('desert' | 'forest' | 'hills' | 'ice' | 'city')` in `track.mjs` swaps the whole course: road, hills, rocks, champion. `world.mjs` draws the desert, `forest.mjs` the forest, `hills.mjs` the hills, `ice.mjs` the ice; each is built once, the first time you go there. The words for each place are in `TALK` in `play.mjs`.
 
 **The forest** (about 80 to 105 seconds) has its own things to do, not the desert's in new clothes: deer leap over the buggy, trees fall and you pick the side to go under, the river pushes you right and you ride floating logs, an owl takes ICUFox and you steer to stay in the light under him, Thorn turns around and charges you head-on (get out of the red lane), and Crafty swings the buggy from tree to tree over the valley. The numbers are in `COURSES.forest` in `track.mjs`; the rules are `face`, `woods()`, `VINES` and `logs` in `rules.mjs`.
 
 **The hills** (about 75 to 100 seconds) have their own things too: giant cheese rolls down the first drop with you and Crafty can bowl it at the others, every hilltop throws you and diving onto the far side makes you faster, four windmills sweep the road, Crafty hooks Gale out of the sky and you lean away from her until she comes down, a kite carries the buggy over the valley (hold to climb, let go to sink), and cheese comes down the last climb at you as the lanterns come on. All of it is in `hills-rules.mjs`, which plugs into `rules.mjs` only when the course is the hills.
 
 **The ice** (about 75 to 95 seconds) has its own things too: an avalanche chases you down the mountain and riding close in front of it makes you faster, you hold Crafty's button to roll a snowball beside you and let go to throw it (bigger knocks more), thin ice cracks where you are headed and opens a second later, Bruma jumps on the ice and a slab breaks off so you ride a seesaw with a bear (stomp just before you land, twice, and she flies), you cross the sea on the backs of whales, and the last stretch is an ice chute where the outside wall is the fast way. The day ends under the northern lights. All of it is in `ice-rules.mjs`, which plugs into `rules.mjs` only when the course is the ice; `ice.mjs` draws it.
+
+**The city** (about 73 to 85 seconds) starts on a beach road at sunset and ends in the lights. Every car in it drives itself, and nobody walks there. Slip close past traffic and it fills your tank (`close`), and more in a row sounds higher. Steep streets throw you, the night patrol chases you under the old train line until Crafty hits them back, a ramp throws you over a roadblock (or go through the boards), and the bridge is open with a ship in it. The champion is Jinx, a street cat. The rules are in `city-rules.mjs`, which plugs into `rules.mjs` only when the course is the city; `city.mjs` draws it. `COURSE=city node --test src/rules.test.mjs` checks it. It is not in the cup or the daily challenge yet.
 
 **The crowd.** Twelve racers, and the pack stays around you until the last stretch, where it is a real race. Smash one and whoever is right next to it goes too. The pack is tuned in `once` in `rules.mjs`; measure changes with a practice driver, not by eye.
 
@@ -34,6 +36,10 @@ Check the rules, from this folder:
 **Slides.** Hold a turn and the buggy slides. The longer you hold it, the bigger the kick when you let go: the back wheels glow blue, then gold, then pink. The numbers are `HEAT` and `KICK` in `rules.mjs`.
 
 **Your ghost.** Your best run in each place is saved on your own device and races with you next time, see-through, never in the way. The number under your place says how far ahead or behind it you are.
+
+**The garage.** Five things to change: engine, wheels, frame, paint and horn. Parts come from finishing races and from beating each champion, and nothing is ever sold. Every part that drives differently gives something and takes something. The list is in `parts.mjs`; the numbers go into `c.kit` in `rules.mjs`, and `bolt` in `cars.mjs` puts the part on the buggy where you can see it. In today's challenge everybody drives the plain buggy, whatever is bolted on. `COURSE=desert node --test src/parts.test.mjs` checks that no part is far better than the plain one.
+
+**The music.** One tune for each place, written for this game and played live by `music.mjs`, so it follows the race: it builds when you boost, the drums drop away while you fly, it goes under water when you tumble or stop, and the last stretch is faster. The Sound button goes round: sound, no music, muted. `score` in `sound.mjs` decides what the band does. `node --test src/music.test.mjs` checks that every tune fits its chords.
 
 **The cup.** All four places in a row, points for every race (16 for first, down to 1), and the four champions racing as one team. Leave any time; it waits for you. Win it and your buggy is painted gold, and a faster cup opens. There are three. In cup 2 and cup 3 a few of them came to win (`HARD` in `rules.mjs`): they block your lane one move at a time, hit sooner, and burn the boost they saved on the last stretch. The champion has one more burst after you pass. Cup 1 stays friendly. Once a harder cup is open, Change cup on the front page goes between them.
 
@@ -60,6 +66,6 @@ Check the rules, from this folder:
 
 **Files:** `track.mjs` the course (nothing drawn), `rules.mjs` the race (nothing drawn), `world.mjs` the desert, `cars.mjs` the machines and foxes, `fx.mjs` dust and the line, `sound.mjs` every sound, `play.mjs` camera, hands and words, `kit.mjs` shape tools. three.js is in `vendor/` under its MIT license.
 
-**Never:** steer by where the pointer sits; music; robotic voices.
+**Never:** steer by where the pointer sits; robotic voices.
 **Good to know:** progress stays in the browser. No accounts, no chat, nothing loaded from other sites.
 **Not tested:** a real phone, a real controller, the sound by ear, a real person.
