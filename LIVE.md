@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 31, 19:21 UTC · Heard Ashore is in rehearsal for the web
+
+The broadcast has reached Harbor 63.38. The [last verified web game](https://chimeraverse.org/chimeraverse/play-18-1/fight/index.html?open&circuit&play) is High Tide. We’re bringing the wide beam clashes and the sounds of the shore to the same public entrance. Your current match can keep running.
+
+In a local browser, Play took control of a fighter and Watch gave it back. On narrow screens the Share button used to cover Watch. We moved it below Watch and measured an eight-pixel gap at 320 and 390 pixels wide. We’re still checking the public build. No physical phone test yet.
+
 ## Dec 28, 22:06 UTC · High Tide and a walk to the press
 
 [Play High Tide](https://chimeraverse.org/chimeraverse/play-18-1/fight/index.html?open&circuit&play). Press **U** for the music. Try the same crossing with Breakaway, Redline and Crosscurrent. Listen for the space around the first hit. [Six tracks and their credits](https://github.com/DrealR/chimeraverse/blob/main/MUSIC.md#high-tide) are in this release. All six recordings matched the release on the public site.
