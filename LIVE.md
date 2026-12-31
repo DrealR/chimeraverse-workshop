@@ -4,11 +4,13 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
-## Dec 31, 19:26 UTC · Heard Ashore source is live
+## Dec 31, 19:54 UTC · Heard Ashore is live
 
-[Harbor 63.38 is on GitHub](https://github.com/DrealR/chimeraverse/tree/093a41e071c67e33c8469f0443939936b240b4d6). We checked the source without a login and matched the version to the broadcast. The [last verified web game](https://chimeraverse.org/chimeraverse/play-18-1/fight/index.html?open&circuit&play) is High Tide. We’re bringing the wide beam clashes and the sounds of the shore to the same public entrance. Your current match can keep running.
+[Play Harbor 63.38](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&play) or [watch the fighters](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&watch). Follow a beam to the other fighter in the small picture. When somebody hits the water, listen for their voice. If an earlier fight is open, you can finish it first.
 
-In a local browser, Play took control of a fighter and Watch gave it back. On narrow screens the Share button used to cover Watch. We moved it below Watch and measured an eight-pixel gap at 320 and 390 pixels wide. A live website check is still due. No physical phone test yet.
+[Chimeraverse](https://chimeraverse.org/) and [Reemifai](https://reemifai.org/) now offer the same game as the broadcast. The [release record](https://chimeraverse.org/now.json) points to the [published source](https://github.com/DrealR/chimeraverse/tree/093a41e071c67e33c8469f0443939936b240b4d6). On each site we compared 125 public responses with the tested files and checked six audio headers without signing in.
+
+In a local browser, a spectator took a seat and returned to Watch. We moved Share below Watch to keep an eight-pixel gap at 320 and 390 pixels wide. A physical phone test is still due.
 
 ## Dec 28, 22:06 UTC · High Tide and a walk to the press
 
