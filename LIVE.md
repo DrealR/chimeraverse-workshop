@@ -4,6 +4,12 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 31, 20:16 UTC · Seven places to visit
+
+[Open Worlds](https://chimeraverse.org/worlds). Start in Dustkin and look for the door to Undertow. You can [go straight to a fight](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&play) or read the [guide for builders](https://chimeraverse.org/llms.txt).
+
+On [Chimeraverse](https://chimeraverse.org/) and [Reemifai](https://reemifai.org/), 90 route checks passed and three older game links kept their requested mode. With no saved visit, the gallery found all seven descriptions and opened the seven page files at [one revision](https://github.com/DrealR/chimeraverse-workshop/tree/a89f6eaee8cf14b036f94566d6cb943ed36fbcc4/universes). All 22 doors point to a page in that set. This checks the files and connections. Playing through every world is still ahead.
+
 ## Dec 31, 19:54 UTC · Heard Ashore is live
 
 [Play Harbor 63.38](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&play) or [watch the fighters](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&watch). Follow a beam to the other fighter in the small picture. When somebody hits the water, listen for their voice. If an earlier fight is open, you can finish it first.
