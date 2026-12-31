@@ -260,7 +260,8 @@ const once = (g, I, dt) => {
   for (const o of g.cars) o.y = Math.max(o.y, land(o.x, o.z)) // nobody is ever pushed into the sand
   // things on the road
   for (const r of g.rocks) { if (r.fall && !r.t && c.z > r.z - 175) { r.t = .001; say(g, 'slide', {r}) } if (r.fall && r.t > 0) r.t = Math.min(9, r.t + dt) }
-  for (const t of g.trees) { if (!t.t && c.z > t.z - 200 && g.st === 'race') { t.t = .001; say(g, 'timber', {t}) } if (t.t > 0 && t.t < 9) { const was = t.t; t.t += dt; if (was < FALL && t.t >= FALL) say(g, 'thud', {t}) } }
+  for (const [i, t] of g.trees.entries()) { if (!t.t && c.z > Math.max(t.z - 200, i ? g.trees[i - 1].z + 3 : -1e9) && g.st === 'race') { // one at a time: he never calls the next tree while this one is still in front of you
+    t.t = .001; say(g, 'timber', {t}) } if (t.t > 0 && t.t < 9) { const was = t.t; t.t += dt; if (was < FALL && t.t >= FALL) say(g, 'thud', {t}) } }
   for (const o of g.drops) if (!o.got && Math.abs(o.z - c.z) < 4 && Math.abs(o.x - c.x) < 3.6 && Math.abs(o.y - c.y - 1) < 4) { o.got = 1; g.stats.drops++; c.charge = Math.min(100, c.charge + 7); say(g, 'drop', {o}) }
   for (const o of g.rings) { o.y ??= 29 - Math.max(0, o.z - 3800) * .07; if (g.jumped === 1 && !o.got && !c.ground && !g.hill) o.y += (c.y + 1.2 - o.y) * Math.min(1, dt * 1.6); if (!o.got && Math.abs(o.z - c.z) < 2.5) { if (Math.abs(o.x - c.x) < 9 && !c.ground && (!g.hill || Math.abs(o.y - c.y - 1.2) < 9)) { o.got = 1; g.stats.rings++; c.charge = Math.min(100, c.charge + 14); say(g, 'ring', {o, n: g.stats.rings}) } } }
   for (const w of g.whirls) { const d = w.d + Math.sin(g.t * .55 + w.z) * 8 * w.way; w.x = at(d, w.z); w.y = land(w.x, w.z); for (const o of g.cars) if (!o.out && Math.abs(o.z - w.z) < 4 && Math.abs(o.x - w.x) < 5 && o.ground) { w.hit = 1; o.vy = w.way ? 15 : 19; o.y += .3; o.ground = false; o.airT = .1; if (o.me) { c.charge = Math.min(100, c.charge + 20); c.flip = 1; say(g, 'whirl', {w}) } } }
