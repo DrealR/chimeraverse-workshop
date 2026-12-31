@@ -1,5 +1,5 @@
 // The whole race, with nothing drawn. Same input, same race.
-import {COURSE, VINES, TREES, treeOver, FALL, STORM, clamp, mix, smooth, land, roadX, roadA, across, at, half, bounds, overGap, stormAt, canyon, START, FINISH, LIP, FAR, SHELF, lakeAt, ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, RAMP} from './track.mjs'
+import {COURSE, VINES, TREES, treeOver, LONG, FALL, STORM, clamp, mix, smooth, land, roadX, roadA, across, at, half, bounds, overGap, stormAt, canyon, START, FINISH, LIP, FAR, SHELF, lakeAt, ROCKS, DROPS, RINGS, POSTS, WHIRLS, RAMPS, RAMP} from './track.mjs'
 import * as HILL from './hills-rules.mjs'
 import * as ICE from './ice-rules.mjs'
 import * as CITY from './city-rules.mjs'
@@ -52,9 +52,9 @@ const GRIP = 1.8
 const drive = (g, c, steer, boost, dt) => {
   const road = roadA(c.z), up_ = g.ice ? ICE.lift(g, c) : 0, L = (x, z) => ground(g, x, z) + up_; c.safe = Math.max(0, c.safe - dt); c.knock = Math.max(0, c.knock - dt); c.push = Math.max(0, c.push - dt)
   c.wheel += (steer - c.wheel) * Math.min(1, dt * 9)
-  const flying = !c.ground && c.airT > .14
+  const flying = !c.ground && c.airT > .14; let tum = 0
   if (c.out > 0) { // tumbling: it rolls, the cousins land it back on its wheels, nothing is lost
-    c.out -= dt; c.wheel = c.drift = 0; c.yaw += wrap(road - c.yaw) * dt * 4; const v = mix(c.sp, 24, dt * 2.4); c.vx = Math.sin(road) * v; c.vz = Math.cos(road) * v; const d = across(c.x, c.z); c.vx -= clamp(d * .7, -10, 10); if (c.out <= 0) { c.out = 0; c.safe = 1.6; c.push = .5; if (c.me) say(g, 'upright') } }
+    c.out -= dt; c.wheel = c.drift = 0; c.yaw += wrap(road - c.yaw) * dt * 4; const v = mix(c.sp, 24, dt * 2.4); if (c.wood) tum = v; c.vx = Math.sin(road) * v; c.vz = Math.cos(road) * v; const d = across(c.x, c.z); c.vx -= clamp(d * .7, -10, 10); if (c.out <= 0) { c.out = c.wood = 0; c.safe = 1.6; c.push = .5; if (c.me) say(g, 'upright') } }
   else {
     const heavy = c.heavy ? .85 : 1, line = c.me && g.line, k = clamp(c.sp / 16)
     c.hold = !flying && Math.abs(c.wheel) > .62 && c.sp > 28 ? c.hold + dt : 0
@@ -74,7 +74,7 @@ const drive = (g, c, steer, boost, dt) => {
     const off = Math.abs(across(c.x, c.z)) - half(c.z); if (off > 0 && !flying) f *= Math.exp(-clamp(off / 16) * .5 * dt) // deep sand
     c.vx = fx * f + fz * l; c.vz = fz * f - fx * l
   }
-  c.tug = Math.max(0, (c.tug || 0) - dt); c.x += c.vx * dt; c.z += c.vz * dt; c.sp = Math.hypot(c.vx, c.vz)
+  c.tug = Math.max(0, (c.tug || 0) - dt); c.x += c.vx * dt; c.z += c.vz * dt; c.sp = tum || Math.hypot(c.vx, c.vz) // after a tree, the nudge back to the middle is not speed
   // the river pushes everybody to the right. On a log you ride with it, high and dry and fast
   if (wetAt(c.z) && c.ground) { const l = g.logs.find(l => l.up > .6 && Math.abs(c.z - l.z) < 12 && Math.abs(across(c.x, c.z) - l.d) < 2.7), a = roadA(c.z), v = l ? 4.2 : 6 + 4 * Math.sin(c.z * .03); c.x -= Math.cos(a) * v * dt; c.z += Math.sin(a) * v * dt; if (l) { c.push = Math.max(c.push, .25); if (c.me) { c.charge = Math.min(100, c.charge + 26 * dt); if (!l.rode) { l.rode = 1; g.stats.logs++; say(g, 'log', {l}) } } } }
   // the edges of the road: slide along them, never stop dead
@@ -96,8 +96,12 @@ const drive = (g, c, steer, boost, dt) => {
   // how it leans, dips and settles
   const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), up = c.airT > .14 ? Math.atan2(c.vy, c.sp + 14) * .55 : Math.atan(hx * fx + hz * fz), lean = c.airT > .14 ? c.wheel * .22 : Math.atan(hx * fz - hz * fx) - c.wheel * .07 * clamp(c.sp / 30), k = Math.min(1, dt * (c.airT > .14 ? 3.2 : 13))
   c.pitch += (up - c.pitch) * k; c.roll += (lean - c.roll) * k; c.sv += (-c.squash * 190 - c.sv * 15) * dt; c.squash = clamp(c.squash + c.sv * dt, -.42, .25); if (c.flip > 0) c.flip = Math.max(0, c.flip - dt / .85)
+  if (!c.done && c.i !== 1) for (const t of g.trees) if (t.t > FALL * .7 && Math.abs(t.z - c.z) < 3.7) { // a fallen tree is solid, always, even just after a crash: you stop against it and are thrown up and over
+    const s = (t.d - across(c.x, c.z)) * t.side, mid = t.y + treeOver(t, across(c.x, c.z)), thick = 1.45 - .75 * s / LONG, top = mid + thick + 2.6 * smooth(24, 31, s), dz = c.z - t.z; if (mid - thick > c.y + 2.3 || c.y > top - .1) continue
+    if (c.y > top - .8 && c.vy <= 0) { c.y = top; c.vy = 7; c.ground = false; continue } // coming down on top of it: it bounces off
+    c.x -= c.vx * dt; c.z -= c.vz * dt; if (Math.abs(dz) < 2) c.z += (dz > 0 ? 30 : -30) * dt; c.vy = Math.max(c.vy, Math.sqrt(2 * G * (top + 1.6 - c.y))); c.ground = false; c.airT = Math.max(c.airT, .2)
+    c.wood = 1; if (!c.out) { c.out = c.outMax = 1.3; c.sp *= .5; say(g, 'thump', {car: c}); if (c.me) { say(g, 'crash', {tree: 1}); g.line = null } } return }
   if (c.out || c.done) return
-  for (const t of g.trees) if (t.t > FALL * .7 && Math.abs(t.z - c.z) < 2.6 && !c.safe && c.i !== 1) { const h = t.y + treeOver(t, across(c.x, c.z)); if (h - 1.3 < c.y + 2.5 && c.y < h + 1) { c.out = c.outMax = 1.3; c.vy = 11; c.y = Math.max(c.y, Math.min(h + 1.4, c.y + 2)); c.ground = false; c.airT = .2; c.sp *= .5; say(g, 'thump', {car: c}); if (c.me) { say(g, 'crash', {tree: 1}); g.line = null } return } }
   c.stuck = g.st === 'race' && g.clock > 2 && c.sp < 13 && !c.brake ? c.stuck + dt : 0; if (c.stuck > .7) { c.stuck = 0; c.out = c.outMax = .8; c.vy = 9; c.ground = false; c.airT = .2; c.sp = 14; if (c.me) { g.line = null; say(g, 'hop') } return } // wedged against something: they hop it free
   for (const r of g.rocks) if (r.t > .8 && Math.abs(r.z - c.z) < 8) { const dx = c.x - r.x, dz = c.z - r.z, m = Math.hypot(dx, dz) || .01, R = r.r + 1.35; if (m > R || c.y > r.y + r.r * 1.25) continue; const nx = dx / m, nz = dz / m, vn = c.vx * nx + c.vz * nz; c.x = r.x + nx * R; c.z = r.z + nz * R; if (vn >= 0) continue
     if (-vn > c.sp * .74 && c.sp > 34 && !c.safe && c.id !== 'mirage') { c.out = c.outMax = 1.15; c.vy = 9; c.ground = false; c.airT = .2; c.sp *= .5; if (c.me) { say(g, 'crash'); g.line = null } } else { c.vx -= nx * vn * 1.35; c.vz -= nz * vn * 1.35; c.yaw += wrap(Math.atan2(c.vx, c.vz) - c.yaw) * .6; if (c.me) say(g, 'bump', {hard: -vn}) } }
