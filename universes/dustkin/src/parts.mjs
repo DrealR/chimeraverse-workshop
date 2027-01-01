@@ -22,7 +22,7 @@ export const PARTS = {
   paint: [
     {id: 'rust', name: 'Rust', ink: ['#db4a14', '#f2e2c4']}, {id: 'sea', name: 'Deep Sea', ink: ['#0f7f8c', '#fff1d6'], ...races(5)}, {id: 'berry', name: 'Berry', ink: ['#b3246b', '#ffe3c2'], ...races(8)}, {id: 'lime', name: 'Lime', ink: ['#7fae1c', '#20312a'], ...races(12)}, {id: 'night', name: 'Midnight', ink: ['#26264f', '#ffc83d'], how: 'Earn 6 stars', got: s => s.stars >= 6, near: s => [s.stars, 6]}, {id: 'gold', name: 'Cup Gold', ink: ['#ff9a0d', '#fff6dc'], how: 'Win the cup', got: s => s.gold}],
   honk: [
-    {id: 'beep', name: 'Beep beep', say: 'It honks when you pass somebody.'}, {id: 'duck', name: 'Rubber Duck', say: 'Squeak.', ...races(6)}, {id: 'truck', name: 'Big Truck', say: 'Everybody moves.', ...races(10)}, {id: 'band', name: 'Brass Band', say: 'Five notes. Very proud.', how: 'Win 3 races', got: s => s.wins >= 3, near: s => [s.wins, 3]}]}
+    {id: 'beep', name: 'Beep beep', say: 'It honks when you pass somebody.'}, {id: 'duck', name: 'Rubber Duck', say: 'Squeak.', ...races(6)}, {id: 'truck', name: 'Big Truck', say: 'Everybody moves.', ...races(10)}, {id: 'band', name: 'Brass Band', say: 'Five notes. Very proud.', how: 'Win 3 races', got: s => s.wins >= 3, near: s => [s.wins, 3]}, {id: 'bark', name: 'Dot’s Bark', say: 'Woof! Dot taught it to your horn.', how: 'Bring the stolen Cup home', got: s => !!s.tale}]}
 const first = slot => PARTS[slot][0]
 export const has = (p, s) => !p.got || p.got(s)
 export const all = s => Object.keys(PARTS).flatMap(k => PARTS[k].filter(p => has(p, s)).map(p => k + '.' + p.id))

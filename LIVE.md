@@ -4,6 +4,20 @@
 
 The fights use bright, moving light. You can [test the rules](README.md) without opening a fight.
 
+## Dec 31, 20:16 UTC · Seven places to visit
+
+[Open Worlds](https://chimeraverse.org/worlds). Start in Dustkin and look for the door to Undertow. You can [go straight to a fight](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&play) or read the [guide for builders](https://chimeraverse.org/llms.txt).
+
+On [Chimeraverse](https://chimeraverse.org/) and [Reemifai](https://reemifai.org/), 90 route checks passed and three older game links kept their requested mode. With no saved visit, the gallery found all seven descriptions and opened the seven page files at [one revision](https://github.com/DrealR/chimeraverse-workshop/tree/a89f6eaee8cf14b036f94566d6cb943ed36fbcc4/universes). All 22 doors point to a page in that set. This checks the files and connections. Playing through every world is still ahead.
+
+## Dec 31, 19:54 UTC · Heard Ashore is live
+
+[Play Harbor 63.38](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&play) or [watch the fighters](https://chimeraverse.org/chimeraverse/play-63-38/fight/index.html?open&circuit&watch). Follow a beam to the other fighter in the small picture. When somebody hits the water, listen for their voice. If an earlier fight is open, you can finish it first.
+
+[Chimeraverse](https://chimeraverse.org/) and [Reemifai](https://reemifai.org/) now offer the same game as the broadcast. The [release record](https://chimeraverse.org/now.json) points to the [published source](https://github.com/DrealR/chimeraverse/tree/093a41e071c67e33c8469f0443939936b240b4d6). On each site we compared 125 public responses with the tested files and checked six audio headers without signing in.
+
+In a local browser, a spectator took a seat and returned to Watch. We moved Share below Watch to keep an eight-pixel gap at 320 and 390 pixels wide. A physical phone test is still due.
+
 ## Dec 28, 22:06 UTC · High Tide and a walk to the press
 
 [Play High Tide](https://chimeraverse.org/chimeraverse/play-18-1/fight/index.html?open&circuit&play). Press **U** for the music. Try the same crossing with Breakaway, Redline and Crosscurrent. Listen for the space around the first hit. [Six tracks and their credits](https://github.com/DrealR/chimeraverse/blob/main/MUSIC.md#high-tide) are in this release. All six recordings matched the release on the public site.

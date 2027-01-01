@@ -101,7 +101,7 @@ export const COURSES = {
     ramps: [[1165, -8], [1560, -8], [1925, 7], [4475, 8]],
     posts: [[1240, -1], [1430, 1], [1610, -1], [4660, 1]], whirls: []},
   // the city. traffic: where cars drive. chase: where the night patrol is after you. block: the roadblock, with a ramp in the middle
-  city: {id: 'city', city: 1, champ: 'Jinx', sprint: [70.8, 74], finish: 5340, end: 6140, lip: 3560, far: 3870, storm: [9e4, 9.1e4], shelf: [-9e4, -8e4], canyon: [-9e4, -8e4], wide: 16, verge: 1.2, shore: 0, hills: [1400, 2360], beach: 1260, rail: [2290, 3010], chase: [2340, 3075], block: 3104, traffic: [[230, 2900], [4120, 4860]], wreck: 1 / 0, giant: 1 / 0, takes: 1 / 0, close: [1500, 2360], trees: [],
+  city: {id: 'city', city: 1, champ: 'Jinx', sprint: [71.3, 74.4], finish: 5340, end: 6140, lip: 3560, far: 3870, storm: [9e4, 9.1e4], shelf: [-9e4, -8e4], canyon: [-9e4, -8e4], wide: 16, verge: 1.2, shore: 0, hills: [1400, 2360], beach: 1260, rail: [2290, 3010], chase: [2340, 3075], block: 3104, traffic: [[230, 2900], [4120, 4860]], wreck: 1 / 0, giant: 1 / 0, takes: 1 / 0, close: [1500, 2360], trees: [],
     turn: [[170, 0], [420, -14], [700, 15], [980, -12], [1230, 0], [1400, 22], [1620, -22], [1830, 16], [2060, -20], [2280, 0], [2480, 22], [2700, -24], [2900, 12], [3040, 0], [3230, 0], [3330, 10], [3440, 0], [3960, 0], [4110, -22], [4320, 26], [4520, -14], [4700, 18], [4880, -16], [5060, 0], [5340, 0]],
     base: [[0, 4], [1240, 4], [1460, 13], [2260, 13], [2420, 6], [3200, 6], [3400, 11], [3560, 13], [3870, 3], [4080, 5], [5340, 6]],
     crests: [[1500, 6.5, 80, 46, 0], [1690, 7.5, 80, 48, 0], [1880, 7.5, 80, 48, 0], [2070, 8, 80, 50, 0]],

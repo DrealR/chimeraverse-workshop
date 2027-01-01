@@ -2,7 +2,7 @@
 
 Tell your agent: **"Read AGENTS.md and help me build my universe."** Everything it needs is on this page.
 
-**Play it now:** [chimeraverse.org](https://chimeraverse.org). **Build now:** your own universe, and the nine kits. **The whole game's source opens Christmas, December 25, 12:00 AM Eastern.**
+**Play it now:** [chimeraverse.org](https://chimeraverse.org). **Build now:** your own universe, and the nine kits. **The whole game's source is open:** [github.com/DrealR/chimeraverse](https://github.com/DrealR/chimeraverse).
 
 ## Your first ten minutes
 
