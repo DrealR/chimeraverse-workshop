@@ -1,0 +1,10 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {setCourse} from './track.mjs'
+setCourse(process.env.COURSE || 'desert'); const {newRace, step, pilot, crafty} = await import('./rules.mjs'), {makeTape, show, span, pace, angle, TITLE} = await import('./film.mjs')
+let seed = 5; Math.random = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
+const g = newRace(), I = {}, T = makeTape(); let most = 0, ms = 0, n = 0; while (g.st !== 'over') { I.steer = pilot(g, g.me); I.boost = g.me.charge > 40; if (g.can && Math.random() < .08) crafty(g); step(g, I, 1 / 60); const a = performance.now(); T.add(g); ms += performance.now() - a; n++; most = Math.max(most, T.ring.length) }
+const film = T.done()
+test('every race leaves a film of up to three shots, in order', () => { assert.ok(film.length >= 2 && film.length <= 3, film.length); for (const s of film) { assert.ok(TITLE[s.k], s.k); const [a, b] = span(s); assert.ok(a < s.t && s.t < b && b - a < 4.6) } for (let i = 1; i < film.length; i++) assert.ok(film[i].t > film[i - 1].t) })
+test('it keeps only a few seconds, and costs next to nothing', () => { assert.ok(most < 400, most); assert.ok(ms / n < 1.2, ms / n + ' ms'); if (process.env.SAY) console.log('ms a step', (ms / n).toFixed(3), 'frames', most) })
+test('a shot plays back smoothly, and touches nothing from the real race', () => { const real = JSON.stringify(g.me.x) + g.cars[3].z; for (const s of film) { const R = newRace(), [a, b] = span(s); let was = null, t = a, k = 0; while (t < b && k++ < 2000) { const ev = show(R, s, t, t - .004); assert.ok(Number.isFinite(R.me.x + R.me.y + R.me.z + R.me.yaw)); if (was !== null) assert.ok(Math.abs(R.me.z - was) < 4, 'no jumps ' + (R.me.z - was)); for (const e of ev) if (e.car) assert.ok(R.cars.includes(e.car)); was = R.me.z; assert.ok(pace(s, t) > .2 && pace(s, t) < 1); assert.ok(['wheel', 'front', 'side', 'line'].includes(angle(s, t))); t += pace(s, t) / 60 } assert.ok(k < 1999) } assert.equal(JSON.stringify(g.me.x) + g.cars[3].z, real) })

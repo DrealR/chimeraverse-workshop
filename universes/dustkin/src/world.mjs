@@ -87,7 +87,7 @@ c=mix(c,haze(fogc,d),dusty*.97);gl_FragColor=vec4(c,1.);}`})); dome.frustumCulle
 
   const vis = (list, z, back, front) => { for (const o of list) { const d = o.userData.z - z, s = (o.userData.size || 120) / 2; o.visible = d + s > -back && d - s < front; if (o.userData.lo) o.geometry = d - s > (lean.on ? 15 : 60) ? o.userData.lo : o.userData.hi } }
   W.update = (g, cam, dt, me) => {
-    const z = cam.position.z, st = stormAt(me.z), v = smooth(STORM[1] - 260, STORM[1] + 40, me.z), k = Math.min(1, dt * 2.5); eve.value += (v - eve.value) * (g.snap ? 1 : k); dusty.value += (st - dusty.value) * (g.snap ? 1 : k)
+    const z = cam.position.z, st = stormAt(me.z), v = W.dusk ? 1 : smooth(STORM[1] - 260, STORM[1] + 40, me.z), k = Math.min(1, dt * 2.5); eve.value += (v - eve.value) * (g.snap ? 1 : k); dusty.value += (st - dusty.value) * (g.snap ? 1 : k)
     fog.color.copy(day).lerp(dusk, eve.value).lerp(murk, dusty.value); fog.density = mix(.00062, .0115, dusty.value ** 1.5); const out = fog.color.clone().convertLinearToSRGB(); dome.material.uniforms.fogc.value.set(out.r, out.g, out.b); for (const o of W.wall) { o.material.uniforms.fogc.value.set(out.r, out.g, out.b); o.material.uniforms.see.value = 1 - smooth(.25, .8, dusty.value) } W.wall[0].visible = W.wall[1].visible = z < STORM[0] + 60; W.wall[2].visible = z > STORM[1] - 200
     sun.color.set('#fff0d2').lerp(new T.Color('#ffc393'), eve.value); sun.intensity = mix(mix(3.3, 3, eve.value), .7, dusty.value); sky.color.set('#bcd9f5').lerp(new T.Color('#c9a3d8'), eve.value).lerp(new T.Color('#e8ab6c'), dusty.value); sky.intensity = mix(1.5, 1.9, dusty.value); W.fogOut = out
     sun.target.position.set(me.x, me.y, me.z + 6); sun.position.copy(sun.target.position).addScaledVector(SUN, 100)
