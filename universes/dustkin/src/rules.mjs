@@ -240,7 +240,7 @@ const once = (g, I, dt) => {
   // two players: Crafty leans. While the owl has ICUFox, Crafty is the one at the wheel. If only ICUFox does anything, the buggy keeps to the middle and he swings the owl over
   const swap = g.crew && g.over && woods(); g.lean = g.crew && !swap ? I.lean || 0 : 0; g.wheel2 = swap ? I.steer : 0; if (g.wheel2) g.over.alone = 1; if (g.stomp && c.ground && (g.stomp.t -= dt) <= 0) g.stomp = null
   g.hold = !!I.hold; c.brake = I.brake && !g.helper; drive(g, c, g.helper || c.done ? pilot(g, c) : swap ? I.lean || (g.over.alone ? clamp(wrap(c.yaw - roadA(c.z + 25)) * 2.2 - across(c.x, c.z) * .05, -.7, .7) : 0) : I.steer, I.boost && !c.out && !c.done && g.st === 'race', dt); pull(g, dt)
-  if (g.hill) HILL.tick(g, dt); if (g.ice) ICE.tick(g, dt, I); if (g.city) CITY.tick(g, dt)
+  if (g.hill) HILL.tick(g, dt, grudge, even); if (g.ice) ICE.tick(g, dt, I); if (g.city) CITY.tick(g, dt)
   for (const l of g.logs) { const k = (l.a + g.t * 4.2) % 40; l.d = 20 - k; l.up = smooth(0, 4, k) * smooth(40, 36, k) }
   if (COURSE.duel && !g.duel && c.z > COURSE.duel && !g.over && !c.out && g.st === 'race') { g.duel = {st: 'turn', t: 0}; say(g, 'face') }
   for (const o of g.cars) if (o.i === 1 && g.duel && g.duel.st !== 'done') face(g, o, dt); else if (!o.me) {
